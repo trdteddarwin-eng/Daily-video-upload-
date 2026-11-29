@@ -1,13 +1,16 @@
 {
   "tiktok": {
-    "caption": "Your credit card has $1,200 in free benefits and you've probably never used a single one 👀 flip it over and call the number",
-    "hashtags": ["#creditcard", "#personalfinance", "#moneytips", "#creditcardhacks", "#financehacks", "#moneypsychology", "#financetok", "#moneymindset"]
+    "caption": "If you sold anything for $600 on Venmo, Etsy or PayPal — the IRS already knows. Here's the trap 50 million people walked into.",
+    "hashtags": ["#moneytips", "#taxadvice", "#personalfinance", "#sidehustle", "#irs", "#1099k", "#financialfreedom", "#learnontiktok"]
   },
   "youtube_short": {
-    "title": "Your Credit Card Has $1,200 in Hidden Benefits",
-    "title_alternatives": ["The $1,200 Your Credit Card Is Hiding From You", "Why You're Ignoring Free Money on Your Credit Card"],
-    "description": "Most credit card holders never use cell phone protection, travel delay insurance, purchase protection, or price protection — worth over $1,200 a year in free coverage. The move is simple: flip your card over, call the number on the back, and ask what benefits are included. Five minutes to find an invisible safety net. #creditcard #personalfinance #moneyhack #creditcardhacks #financetips #moneytips",
-    "tags": ["credit card", "personal finance", "money hacks", "credit card benefits", "travel insurance", "purchase protection", "phone insurance", "price protection", "finance tips", "money tips", "financial literacy", "hidden benefits", "credit card perks"]
+    "title": "The IRS $600 Rule That Blindsided 50M People",
+    "title_alternatives": [
+      "Sold Anything Online? The IRS Knows at $600",
+      "50 Million People Got a 1099-K and Didn't Plan For It"
+    ],
+    "description": "The IRS changed one rule and 50 million Americans had no idea it was coming. The 1099-K threshold dropped from $20,000 and 200 transactions all the way down to $600. Now the moment you hit that on Venmo, PayPal, Etsy, eBay, Airbnb, or Facebook Marketplace — they send a form straight to the IRS. On $3,200 in side income, you could owe $1,193 in taxes you never budgeted for. Here's exactly what to do about it. #personalfinance #taxes #sidehustle #1099k #irs",
+    "tags": ["personal finance", "taxes", "side hustle", "1099k", "IRS", "Venmo tax", "PayPal tax", "Etsy taxes", "money tips", "financial education"]
   },
-  "hook_line": "YOUR CARD HAS $1,200 YOU'VE NEVER USED"
+  "hook_line": "The IRS knows about your $600 — do you?"
 }

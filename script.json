@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "Your credit card has over twelve hundred dollars in free benefits — but 73% of cardholders have never filed a single claim. The money's just sitting there.",
-    "visual": "Dark background. Credit card SVG slides up from bottom with green glow. Dollar counter animates from $0 to $1,200. Text: '73% OF CARDHOLDERS NEVER CLAIM THEM'.",
-    "accent_color": "green"
+    "narration": "The IRS changed one rule and 50 million Americans never saw it coming. If you've ever sold anything online for over $600, you need to hear this right now.",
+    "visual": "Phone screen showing IRS notice with Form 1099-K and amount $3,200. Red warning badge with exclamation mark pulsing. Text overlay: THE $600 RULE.",
+    "accent_color": "red"
   },
   {
     "scene": 2,
-    "narration": "Number one: cell phone protection. Many premium cards cover up to $800 if your screen cracks or your phone's stolen — just pay your monthly bill with the card.",
-    "visual": "Light background. SVG phone with cracked red screen. Green shield animates sliding up over the phone with a checkmark. '$800' in large text.",
-    "accent_color": "green"
+    "narration": "The old rule said platforms only reported you if you made over $20,000 AND had 200-plus transactions. That kept almost everyone invisible to the IRS.",
+    "visual": "Two side-by-side boxes showing '$20,000 in earnings' and '200+ transactions' with green shield checkmark. Light background, clean layout showing the old safe threshold.",
+    "accent_color": "red"
   },
   {
     "scene": 3,
-    "narration": "Number two: travel delay insurance. Flight stuck over six hours? Your card can cover hotel and meals — up to $350 per ticket. Wild, right?",
-    "visual": "Dark background. Airplane SVG moves across frame toward a red clock showing delay. Hotel building animates rising up below. '$350' highlighted in green.",
-    "accent_color": "green"
+    "narration": "Then it changed. Now the second you hit $600 on any single app — in a whole year — they send a 1099-K straight to the IRS. That's it. Six hundred dollars.",
+    "visual": "Animated number dropping from $20,000 down to $600 in large red text. Dark background with IRS form outline appearing. '$600 PER PLATFORM, PER YEAR' label.",
+    "accent_color": "red"
   },
   {
     "scene": 4,
-    "narration": "Number three: purchase protection. Buy something and it breaks within 90 days — your card repairs or replaces it. No fighting with the store.",
-    "visual": "Light background. Shopping bag SVG drops in with an X mark inside (broken item). Green shield scales in over the bag with checkmark. '90-DAY COVERAGE'.",
-    "accent_color": "green"
+    "narration": "We're talking Venmo, PayPal, Etsy, eBay, Airbnb, Facebook Marketplace. Number four — if you sell, freelance, or rent anything on these apps, the IRS now knows.",
+    "visual": "Six colored platform label boxes (Venmo, PayPal, Etsy, eBay, Airbnb, FB Market) popping in one by one. IRS eye icon below on light background.",
+    "accent_color": "red"
   },
   {
     "scene": 5,
-    "narration": "Number four: price protection. If the price drops within 90 days of buying, your card refunds the difference. Average claim? Over $60 back in your pocket.",
-    "visual": "Dark background. Price tag SVG shows $199 animating down to $129. Down arrow appears. Green badge pops in showing 'YOU GET BACK $70'.",
-    "accent_color": "green"
+    "narration": "Here's the sting. That $3,200 in Etsy sales gets hit with 15.3% self-employment tax on top of your regular income tax — a $1,193 bill you never budgeted for.",
+    "visual": "Three animated bar charts: income $3,200 (green, full), SE tax $489 (red, partial), income tax $704 (orange, partial). Total owed box showing $1,193 in red.",
+    "accent_color": "red"
   },
   {
     "scene": 6,
-    "narration": "Here's the move: flip your card over and call the number on the back. Ask what benefits are included — five minutes to find an invisible safety net you've had for years.",
-    "visual": "Light background. Credit card SVG flips to show back with phone number. CTA box: 'FLIP YOUR CARD OVER / CALL THE NUMBER'. Phone icon and prompt text.",
-    "accent_color": "green"
+    "narration": "Track every payment, save 25 to 30 cents from each one, and file quarterly estimates if you owe over $1,000. Do this now — your future self will thank you.",
+    "visual": "Four checklist items animating in with red checkboxes: Track every payment, Save 25-30%, File quarterly estimates, Use separate savings account. Piggy bank at bottom.",
+    "accent_color": "red"
   }
 ]
