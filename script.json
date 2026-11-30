@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "The IRS changed one rule and 50 million Americans never saw it coming. If you've ever sold anything online for over $600, you need to hear this right now.",
-    "visual": "Phone screen showing IRS notice with Form 1099-K and amount $3,200. Red warning badge with exclamation mark pulsing. Text overlay: THE $600 RULE.",
-    "accent_color": "red"
+    "narration": "Everyone says don't buy a house in winter. But here's what they're missing — December is secretly one of the best months to buy. And the data proves it.",
+    "visual": "House silhouette (triangle roof + rectangle body) with a 'DECEMBER' tag below it, bold text overlay 'THE RULE EVERYONE FOLLOWS IS WRONG', dark background",
+    "accent_color": "blue"
   },
   {
     "scene": 2,
-    "narration": "The old rule said platforms only reported you if you made over $20,000 AND had 200-plus transactions. That kept almost everyone invisible to the IRS.",
-    "visual": "Two side-by-side boxes showing '$20,000 in earnings' and '200+ transactions' with green shield checkmark. Light background, clean layout showing the old safe threshold.",
-    "accent_color": "red"
+    "narration": "Home prices peak in June and fall through December. The gap is about 8%. On a $400,000 home, that's $32,000 in your pocket — just for shopping off-season.",
+    "visual": "Two animated bar charts side by side — tall red June bar and shorter blue December bar growing upward, price labels appear, '8% LESS IN DECEMBER' callout box, light background",
+    "accent_color": "blue"
   },
   {
     "scene": 3,
-    "narration": "Then it changed. Now the second you hit $600 on any single app — in a whole year — they send a 1099-K straight to the IRS. That's it. Six hundred dollars.",
-    "visual": "Animated number dropping from $20,000 down to $600 in large red text. Dark background with IRS form outline appearing. '$600 PER PLATFORM, PER YEAR' label.",
-    "accent_color": "red"
+    "narration": "And it gets better. During summer there are six buyers for every listing. In December, you're often the only one in the room. Less competition means more leverage.",
+    "visual": "Six red person silhouettes (circle head + body) crowded together labeled 'SUMMER', then one blue person alone labeled 'DECEMBER — THAT'S YOU', dark background",
+    "accent_color": "blue"
   },
   {
     "scene": 4,
-    "narration": "We're talking Venmo, PayPal, Etsy, eBay, Airbnb, Facebook Marketplace. Number four — if you sell, freelance, or rent anything on these apps, the IRS now knows.",
-    "visual": "Six colored platform label boxes (Venmo, PayPal, Etsy, eBay, Airbnb, FB Market) popping in one by one. IRS eye icon below on light background.",
-    "accent_color": "red"
+    "narration": "The sellers still on market in December have been waiting since August. They're motivated — often the only reason they haven't sold is price. So they'll budge.",
+    "visual": "House with a FOR SALE sign, a counter animating from 0 to 147 showing days listed, five month dots lighting up August through December, light background",
+    "accent_color": "blue"
   },
   {
     "scene": 5,
-    "narration": "Here's the sting. That $3,200 in Etsy sales gets hit with 15.3% self-employment tax on top of your regular income tax — a $1,193 bill you never budgeted for.",
-    "visual": "Three animated bar charts: income $3,200 (green, full), SE tax $489 (red, partial), income tax $704 (orange, partial). Total owed box showing $1,193 in red.",
-    "accent_color": "red"
+    "narration": "Run the math. Eight percent off a $400,000 home is $32,000. That's a year's salary for most Americans — just for buying when nobody else is looking.",
+    "visual": "Bold math calculation: '$400,000 × 8%' then equals sign springing in with '$32,000' in large text, 'a year's salary' callout box below, dark background",
+    "accent_color": "blue"
   },
   {
     "scene": 6,
-    "narration": "Track every payment, save 25 to 30 cents from each one, and file quarterly estimates if you owe over $1,000. Do this now — your future self will thank you.",
-    "visual": "Four checklist items animating in with red checkboxes: Track every payment, Save 25-30%, File quarterly estimates, Use separate savings account. Piggy bank at bottom.",
-    "accent_color": "red"
+    "narration": "So if you're planning to buy, don't wait for spring. Search December listings right now. The window closes January 1st — and so does your edge.",
+    "visual": "Smartphone with a house listing on screen, a progress bar labeled 'DECEMBER WINDOW CLOSING' shrinking toward Jan 1, 'FOLLOW FOR MORE' CTA button, light background",
+    "accent_color": "blue"
   }
 ]
