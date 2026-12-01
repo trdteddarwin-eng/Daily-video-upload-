@@ -1,9 +1,9 @@
 import React from 'react';
-import { AbsoluteFill, Series, useCurrentFrame, useVideoConfig, interpolate, spring, Easing } from 'remotion';
+import { AbsoluteFill, Series, useCurrentFrame, useVideoConfig, interpolate, spring } from 'remotion';
 
 const BG_DARK = '#121212';
 const BG_LIGHT = '#F5F5F5';
-const ACCENT = '#3B82F6';
+const ACCENT = '#10B981';
 const WHITE = '#F5F5F5';
 const BLACK = '#121212';
 const FONT = '"Arial Black", "Helvetica Neue", Arial, sans-serif';
@@ -31,111 +31,61 @@ const Scene1: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const houseScale = spring({ fps, frame, config: { stiffness: 60, damping: 14 }, delay: 15 });
-  const tagOpacity = interpolate(frame, [45, 70], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const textY = interpolate(frame, [65, 95], [40, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.out(Easing.cubic),
-  });
-  const textOpacity = interpolate(frame, [65, 95], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const footerOpacity = interpolate(frame, [100, 125], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const boxSpring = spring({ frame, fps, config: { damping: 14, stiffness: 100, mass: 1 } });
+  const boxY = interpolate(boxSpring, [0, 1], [-400, 0]);
+
+  const text1Opacity = interpolate(frame, [30, 50], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const text1Y = interpolate(frame, [30, 50], [40, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  const text2Opacity = interpolate(frame, [70, 90], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const text2Y = interpolate(frame, [70, 90], [40, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  const billData = [
+    { xOff: -60, startF: 20 },
+    { xOff: 20, startF: 35 },
+    { xOff: -20, startF: 50 },
+    { xOff: 60, startF: 42 },
+  ];
 
   return (
     <FadeScene bg={BG_DARK} dur={dur}>
-      {/* House SVG */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 220,
-          left: '50%',
-          transform: `translateX(-50%) scale(${houseScale})`,
-          transformOrigin: 'center bottom',
-        }}
-      >
-        <svg width="300" height="260" viewBox="0 0 300 260">
-          <polygon points="150,20 15,130 285,130" fill={ACCENT} />
-          <rect x="40" y="130" width="220" height="130" fill={WHITE} />
-          <rect x="120" y="175" width="60" height="85" fill={ACCENT} rx="4" />
-          <circle cx="172" cy="219" r="5" fill={BG_DARK} />
-          <rect x="58" y="148" width="58" height="50" fill={ACCENT} opacity="0.35" rx="4" />
-          <rect x="184" y="148" width="58" height="50" fill={ACCENT} opacity="0.35" rx="4" />
-        </svg>
-      </div>
-
-      {/* December tag */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 500,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          opacity: tagOpacity,
-        }}
-      >
-        <div
-          style={{
-            background: ACCENT,
-            paddingTop: 10,
-            paddingBottom: 10,
-            paddingLeft: 36,
-            paddingRight: 36,
-            borderRadius: 10,
-          }}
-        >
-          <p style={{ ...headline(38, WHITE) }}>DECEMBER</p>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 80px' }}>
+        <div style={{ transform: `translateY(${boxY}px)`, marginBottom: 32 }}>
+          <svg width="200" height="170" viewBox="0 0 200 170">
+            <rect x="15" y="75" width="170" height="85" rx="10" fill={ACCENT} />
+            <rect x="5" y="55" width="190" height="28" rx="8" fill="#059669" />
+            <rect x="82" y="62" width="36" height="8" rx="4" fill={BG_DARK} />
+            <path d="M100 130 C100 130 76 118 76 104 C76 97 82 93 88 95 C92 96 98 101 100 104 C102 101 108 96 112 95 C118 93 124 97 124 104 C124 118 100 130 100 130Z" fill="white" />
+            <text x="100" y="155" textAnchor="middle" fill="white" fontSize="13" fontFamily="Arial Black" letterSpacing="2">CHARITY</text>
+          </svg>
         </div>
-      </div>
 
-      {/* Main text */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 740,
-          left: 60,
-          right: 60,
-          opacity: textOpacity,
-          transform: `translateY(${textY}px)`,
-        }}
-      >
-        <p style={{ ...headline(76, WHITE), lineHeight: 1.1 }}>THE RULE</p>
-        <p style={{ ...headline(76, ACCENT), lineHeight: 1.1 }}>EVERYONE</p>
-        <p style={{ ...headline(76, WHITE), lineHeight: 1.1 }}>FOLLOWS</p>
-        <p style={{ ...headline(76, WHITE), lineHeight: 1.1 }}>IS WRONG</p>
-      </div>
+        {billData.map((b, i) => {
+          const bf = Math.max(0, frame - b.startF);
+          const by = interpolate(bf, [0, 45], [-100, 450], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+          const bo = interpolate(bf, [0, 5, 40, 45], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+          return (
+            <svg
+              key={i}
+              width="56"
+              height="28"
+              viewBox="0 0 56 28"
+              style={{ position: 'absolute', top: 0, left: `calc(50% + ${b.xOff}px - 28px)`, transform: `translateY(${by + 400}px)`, opacity: bo }}
+            >
+              <rect x="2" y="2" width="52" height="24" rx="4" fill="#16A34A" stroke="#15803D" strokeWidth="1.5" />
+              <text x="28" y="17" textAnchor="middle" fill="white" fontSize="13" fontFamily="Arial Black">$</text>
+            </svg>
+          );
+        })}
 
-      {/* Footer */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 1340,
-          left: 60,
-          right: 60,
-          opacity: footerOpacity,
-        }}
-      >
-        <p
-          style={{
-            fontFamily: FONT,
-            fontSize: 36,
-            color: WHITE,
-            opacity: 0.65,
-            textAlign: 'center' as const,
-            margin: 0,
-          }}
-        >
-          and the data proves it.
-        </p>
-      </div>
+        <div style={{ ...headline(50, WHITE), opacity: text1Opacity, transform: `translateY(${text1Y}px)`, marginBottom: 20, lineHeight: 1.1 }}>
+          YOU'RE DONATING<br />CASH TO CHARITY
+        </div>
+
+        <div style={{ ...headline(42, ACCENT), opacity: text2Opacity, transform: `translateY(${text2Y}px)`, lineHeight: 1.1 }}>
+          THAT'S A<br />$4,700 MISTAKE
+        </div>
+      </AbsoluteFill>
     </FadeScene>
   );
 };
@@ -144,125 +94,52 @@ const Scene2: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const juneSpring = spring({ fps, frame, config: { stiffness: 55, damping: 14 }, delay: 20 });
-  const decSpring = spring({ fps, frame, config: { stiffness: 55, damping: 14 }, delay: 55 });
+  const billSpring = spring({ frame, fps, config: { damping: 14, stiffness: 100, mass: 1 } });
+  const billX = interpolate(billSpring, [0, 1], [-600, 0]);
 
-  const juneH = interpolate(juneSpring, [0, 1], [0, 440]);
-  const decH = interpolate(decSpring, [0, 1], [0, 405]);
+  const stampFrame = Math.max(0, frame - 60);
+  const stampSpring = spring({ frame: stampFrame, fps, config: { damping: 10, stiffness: 220, mass: 0.8 } });
+  const stampY = interpolate(stampSpring, [0, 1], [-200, 0]);
+  const stampOpacity = interpolate(stampFrame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const labelOpacity = interpolate(frame, [80, 110], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const calloutOpacity = interpolate(frame, [115, 145], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const amountFrame = Math.max(0, frame - 90);
+  const amountProgress = interpolate(amountFrame, [0, 60], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const displayAmount = Math.round(10000 - amountProgress * 2400);
+
+  const titleOpacity = interpolate(frame, [15, 35], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const subOpacity = interpolate(frame, [100, 120], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
     <FadeScene bg={BG_LIGHT} dur={dur}>
-      {/* Title */}
-      <div style={{ position: 'absolute', top: 180, left: 60, right: 60 }}>
-        <p style={{ ...headline(60, BLACK) }}>JUNE vs</p>
-        <p style={{ ...headline(60, ACCENT) }}>DECEMBER</p>
-      </div>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 80px' }}>
+        <div style={{ ...headline(44, BLACK), opacity: titleOpacity, marginBottom: 50, lineHeight: 1.1 }}>
+          THE PROBLEM WITH<br />DONATING CASH
+        </div>
 
-      {/* Bar chart */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 480,
-          left: 100,
-          right: 100,
-          display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'space-around',
-          height: 460,
-        }}
-      >
-        {/* June bar */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div
-            style={{
-              width: 210,
-              height: juneH,
-              background: '#EF4444',
-              borderRadius: '10px 10px 0 0',
-            }}
-          />
-          <p style={{ ...headline(34, BLACK), marginTop: 14 }}>JUNE</p>
-          <p
-            style={{
-              fontFamily: FONT,
-              fontSize: 30,
-              color: '#EF4444',
-              margin: 0,
-              opacity: labelOpacity,
-            }}
-          >
-            $440K
-          </p>
+        <div style={{ transform: `translateX(${billX}px)`, position: 'relative', marginBottom: 40 }}>
+          <svg width="300" height="140" viewBox="0 0 300 140">
+            <rect x="5" y="5" width="290" height="130" rx="10" fill="#16A34A" stroke="#15803D" strokeWidth="2" />
+            <rect x="15" y="15" width="270" height="110" rx="6" fill="none" stroke="#22C55E" strokeWidth="1.5" />
+            <circle cx="150" cy="65" r="30" fill="#15803D" />
+            <text x="150" y="73" textAnchor="middle" fill="white" fontSize="28" fontFamily="Arial Black">$</text>
+            <text x="150" y="122" textAnchor="middle" fill="white" fontSize="22" fontFamily="Arial Black">{`$${displayAmount.toLocaleString()}`}</text>
+          </svg>
+          <div style={{ position: 'absolute', top: -20, left: '50%', transform: `translateX(-50%) translateY(${stampY}px)`, opacity: stampOpacity }}>
+            <svg width="140" height="62" viewBox="0 0 140 62">
+              <rect x="2" y="2" width="136" height="58" rx="6" fill="#EF4444" stroke="#DC2626" strokeWidth="2" />
+              <text x="70" y="28" textAnchor="middle" fill="white" fontSize="22" fontFamily="Arial Black" letterSpacing="4">TAX</text>
+              <text x="70" y="50" textAnchor="middle" fill="white" fontSize="13" fontFamily="Arial Black">UP TO 24%</text>
+            </svg>
+          </div>
         </div>
-        {/* December bar */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div
-            style={{
-              width: 210,
-              height: decH,
-              background: ACCENT,
-              borderRadius: '10px 10px 0 0',
-            }}
-          />
-          <p style={{ ...headline(34, BLACK), marginTop: 14 }}>DEC</p>
-          <p
-            style={{
-              fontFamily: FONT,
-              fontSize: 30,
-              color: ACCENT,
-              margin: 0,
-              opacity: labelOpacity,
-            }}
-          >
-            $405K
-          </p>
-        </div>
-      </div>
 
-      {/* Savings callout */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 1140,
-          left: 60,
-          right: 60,
-          opacity: calloutOpacity,
-        }}
-      >
-        <div
-          style={{
-            background: ACCENT,
-            borderRadius: 18,
-            paddingTop: 32,
-            paddingBottom: 32,
-            paddingLeft: 36,
-            paddingRight: 36,
-            textAlign: 'center' as const,
-          }}
-        >
-          <p style={{ ...headline(76, WHITE) }}>8% LESS</p>
-          <p
-            style={{
-              fontFamily: FONT,
-              fontSize: 34,
-              color: WHITE,
-              margin: 0,
-              marginTop: 8,
-            }}
-          >
-            = $32,000 on a $400K home
-          </p>
+        <div style={{ ...headline(36, '#EF4444'), opacity: titleOpacity, lineHeight: 1.2 }}>
+          IRS TAKES 24% FIRST
         </div>
-      </div>
+        <div style={{ ...headline(28, BLACK), opacity: subOpacity, marginTop: 20, lineHeight: 1.2 }}>
+          YOU'RE GIVING SHRUNKEN DOLLARS
+        </div>
+      </AbsoluteFill>
     </FadeScene>
   );
 };
@@ -271,154 +148,60 @@ const Scene3: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const titleOpacity = interpolate(frame, [5, 28], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const stockSpring = spring({ frame, fps, config: { damping: 14, stiffness: 100, mass: 1 } });
+  const stockX = interpolate(stockSpring, [0, 1], [-500, 0]);
 
-  const p1 = spring({ fps, frame, config: { stiffness: 80, damping: 14 }, delay: 22 });
-  const p2 = spring({ fps, frame, config: { stiffness: 80, damping: 14 }, delay: 36 });
-  const p3 = spring({ fps, frame, config: { stiffness: 80, damping: 14 }, delay: 50 });
-  const p4 = spring({ fps, frame, config: { stiffness: 80, damping: 14 }, delay: 64 });
-  const p5 = spring({ fps, frame, config: { stiffness: 80, damping: 14 }, delay: 78 });
-  const p6 = spring({ fps, frame, config: { stiffness: 80, damping: 14 }, delay: 92 });
-  const pYou = spring({ fps, frame, config: { stiffness: 60, damping: 12 }, delay: 118 });
+  const arrowProgress = interpolate(frame, [40, 110], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const summerSprings = [p1, p2, p3, p4, p5, p6];
+  const heartFrame = Math.max(0, frame - 85);
+  const heartSpring = spring({ frame: heartFrame, fps, config: { damping: 12, stiffness: 150, mass: 0.8 } });
+  const heartScale = interpolate(heartSpring, [0, 1], [0, 1]);
 
-  const decOpacity = interpolate(frame, [110, 140], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const footerOpacity = interpolate(frame, [150, 175], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const zeroOpacity = interpolate(frame, [115, 135], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const titleOpacity = interpolate(frame, [10, 30], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  const arrowEndX = 80 * arrowProgress;
 
   return (
     <FadeScene bg={BG_DARK} dur={dur}>
-      {/* Title */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 160,
-          left: 60,
-          right: 60,
-          opacity: titleOpacity,
-        }}
-      >
-        <p style={{ ...headline(70, WHITE), lineHeight: 1.1 }}>50% FEWER</p>
-        <p style={{ ...headline(70, ACCENT) }}>BUYERS</p>
-        <p
-          style={{
-            fontFamily: FONT,
-            fontSize: 32,
-            color: WHITE,
-            opacity: 0.6,
-            textAlign: 'center' as const,
-            margin: 0,
-            marginTop: 8,
-          }}
-        >
-          competing against you in December
-        </p>
-      </div>
-
-      {/* Summer — 6 people */}
-      <div style={{ position: 'absolute', top: 530, left: 0, right: 0 }}>
-        <p style={{ ...headline(30, WHITE), opacity: 0.5, marginBottom: 16 }}>SUMMER</p>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 10 }}>
-          {summerSprings.map((s, i) => (
-            <div
-              key={i}
-              style={{
-                transform: `scale(${s})`,
-                transformOrigin: 'bottom center',
-              }}
-            >
-              <svg width="78" height="130" viewBox="0 0 78 130">
-                <circle cx="39" cy="24" r="22" fill="#EF4444" />
-                <rect x="12" y="50" width="54" height="80" rx="12" fill="#EF4444" />
-              </svg>
-            </div>
-          ))}
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 60px' }}>
+        <div style={{ ...headline(44, WHITE), opacity: titleOpacity, marginBottom: 50, lineHeight: 1.1 }}>
+          DONATE THE STOCK<br />DIRECTLY
         </div>
-      </div>
 
-      {/* Divider */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 850,
-          left: 60,
-          right: 60,
-          height: 2,
-          background: WHITE,
-          opacity: 0.2,
-        }}
-      />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: 50 }}>
+          <div style={{ transform: `translateX(${stockX}px)` }}>
+            <svg width="160" height="120" viewBox="0 0 160 120">
+              <rect x="5" y="5" width="150" height="110" rx="8" fill="#1E3A5F" stroke={ACCENT} strokeWidth="2" />
+              <polyline points="20,85 40,70 60,75 80,55 100,60 120,40 140,45" stroke={ACCENT} strokeWidth="3" fill="none" strokeLinecap="round" />
+              <text x="80" y="108" textAnchor="middle" fill={ACCENT} fontSize="12" fontFamily="Arial Black" letterSpacing="2">STOCK</text>
+              <text x="80" y="30" textAnchor="middle" fill="white" fontSize="18" fontFamily="Arial Black">$20K</text>
+            </svg>
+          </div>
 
-      {/* December — 1 person */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 880,
-          left: 0,
-          right: 0,
-          opacity: decOpacity,
-        }}
-      >
-        <p style={{ ...headline(30, ACCENT), marginBottom: 16 }}>DECEMBER</p>
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <div
-            style={{
-              transform: `scale(${pYou})`,
-              transformOrigin: 'bottom center',
-            }}
-          >
-            <svg width="78" height="130" viewBox="0 0 78 130">
-              <circle cx="39" cy="24" r="22" fill={ACCENT} />
-              <rect x="12" y="50" width="54" height="80" rx="12" fill={ACCENT} />
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+            <svg width="80" height="30" viewBox="0 0 80 30">
+              <line x1="0" y1="15" x2={arrowEndX} y2="15" stroke={ACCENT} strokeWidth="4" strokeLinecap="round" />
+              {arrowProgress > 0.88 && (
+                <polygon points="70,8 80,15 70,22" fill={ACCENT} />
+              )}
+            </svg>
+            <div style={{ ...headline(16, '#EF4444'), opacity: zeroOpacity }}>NO TAX</div>
+          </div>
+
+          <div style={{ transform: `scale(${heartScale})` }}>
+            <svg width="130" height="120" viewBox="0 0 130 120">
+              <circle cx="65" cy="52" r="50" fill={ACCENT} />
+              <path d="M65 85 C65 85 36 68 36 47 C36 38 44 32 51 35 C55 37 62 44 65 49 C68 44 75 37 79 35 C86 32 94 38 94 47 C94 68 65 85 65 85Z" fill="white" />
+              <text x="65" y="112" textAnchor="middle" fill={ACCENT} fontSize="12" fontFamily="Arial Black" letterSpacing="1">CHARITY</text>
             </svg>
           </div>
         </div>
-        <p
-          style={{
-            fontFamily: FONT,
-            fontSize: 38,
-            color: ACCENT,
-            textAlign: 'center' as const,
-            marginTop: 20,
-            marginBottom: 0,
-          }}
-        >
-          that&apos;s you.
-        </p>
-      </div>
 
-      {/* Footer */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 1420,
-          left: 60,
-          right: 60,
-          opacity: footerOpacity,
-        }}
-      >
-        <p
-          style={{
-            fontFamily: FONT,
-            fontSize: 32,
-            color: WHITE,
-            opacity: 0.7,
-            textAlign: 'center' as const,
-            margin: 0,
-          }}
-        >
-          less competition = more leverage
-        </p>
-      </div>
+        <div style={{ ...headline(44, ACCENT), opacity: zeroOpacity, lineHeight: 1.1 }}>
+          IRS GETS ZERO<br />YOU DEDUCT FULL VALUE
+        </div>
+      </AbsoluteFill>
     </FadeScene>
   );
 };
@@ -427,158 +210,52 @@ const Scene4: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const houseScale = spring({ fps, frame, config: { stiffness: 50, damping: 14 }, delay: 10 });
-  const days = Math.floor(
-    interpolate(frame, [30, 165], [0, 147], {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    })
-  );
-  const daysProgress = interpolate(frame, [30, 165], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const textOpacity = interpolate(frame, [150, 180], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const titleOpacity = interpolate(frame, [10, 30], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const labelsOpacity = interpolate(frame, [100, 120], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const savingsOpacity = interpolate(frame, [140, 160], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const months = ['AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const bar1Spring = spring({ frame: Math.max(0, frame - 20), fps, config: { damping: 18, stiffness: 100, mass: 1 } });
+  const bar1H = interpolate(bar1Spring, [0, 1], [0, 200]);
+
+  const bar2Spring = spring({ frame: Math.max(0, frame - 55), fps, config: { damping: 18, stiffness: 100, mass: 1 } });
+  const bar2H = interpolate(bar2Spring, [0, 1], [0, 240]);
+
+  const bar1Total = Math.max(0, Math.floor(bar1H));
+  const bar1Tax = Math.max(0, Math.floor(bar1H * 0.24));
+  const bar1Donated = Math.max(0, Math.floor(bar1H * 0.76));
+  const bar2Total = Math.max(0, Math.floor(bar2H));
 
   return (
     <FadeScene bg={BG_LIGHT} dur={dur}>
-      {/* Title */}
-      <div style={{ position: 'absolute', top: 160, left: 60, right: 60 }}>
-        <p style={{ ...headline(66, BLACK) }}>MOTIVATED</p>
-        <p style={{ ...headline(66, ACCENT) }}>SELLERS</p>
-      </div>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 60px' }}>
+        <div style={{ ...headline(44, BLACK), opacity: titleOpacity, marginBottom: 40 }}>
+          THE NUMBERS
+        </div>
 
-      {/* House with FOR SALE sign */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 460,
-          left: '50%',
-          transform: `translateX(-50%) scale(${houseScale})`,
-          transformOrigin: 'center bottom',
-        }}
-      >
-        <svg width="320" height="300" viewBox="0 0 320 300">
-          <polygon points="160,20 20,130 300,130" fill={ACCENT} />
-          <rect x="40" y="130" width="240" height="150" fill={BLACK} />
-          <rect x="120" y="185" width="80" height="95" fill={ACCENT} rx="4" />
-          <circle cx="192" cy="233" r="6" fill={WHITE} />
-          <rect x="58" y="148" width="65" height="55" fill={ACCENT} opacity="0.3" rx="4" />
-          <rect x="197" y="148" width="65" height="55" fill={ACCENT} opacity="0.3" rx="4" />
-          <rect x="222" y="208" width="90" height="56" fill={WHITE} rx="5" />
-          <line x1="267" y1="264" x2="267" y2="295" stroke={BLACK} strokeWidth="4" />
-          <text x="267" y="232" textAnchor="middle" fontFamily="Arial Black" fontSize="11" fill={BLACK}>FOR</text>
-          <text x="267" y="250" textAnchor="middle" fontFamily="Arial Black" fontSize="11" fill={ACCENT}>SALE</text>
+        <svg width="860" height="320" viewBox="0 0 860 320">
+          <line x1="40" y1="300" x2="820" y2="300" stroke="#CBD5E1" strokeWidth="2" />
+          <rect x="100" y={300 - bar1Donated} width="180" height={bar1Donated} fill="#16A34A" rx="4" />
+          <rect x="100" y={300 - bar1Total} width="180" height={bar1Tax} fill="#EF4444" rx="4" />
+          <rect x="580" y={300 - bar2Total} width="180" height={bar2Total} fill={ACCENT} rx="4" />
+          <text x="190" y="290" textAnchor="middle" fill="white" fontSize="16" fontFamily="Arial Black" opacity={labelsOpacity}>$17,600</text>
+          <text x="670" y="290" textAnchor="middle" fill="white" fontSize="16" fontFamily="Arial Black" opacity={labelsOpacity}>$20,000</text>
         </svg>
-      </div>
 
-      {/* Days counter */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 850,
-          left: 0,
-          right: 0,
-          textAlign: 'center' as const,
-        }}
-      >
-        <p style={{ fontFamily: FONT, fontSize: 42, color: BLACK, margin: 0, opacity: 0.55 }}>
-          listed for
-        </p>
-        <p
-          style={{
-            fontFamily: FONT,
-            fontSize: 148,
-            color: '#EF4444',
-            margin: 0,
-            lineHeight: 1,
-          }}
-        >
-          {days}
-        </p>
-        <p style={{ ...headline(44, BLACK) }}>DAYS</p>
-      </div>
+        <div style={{ display: 'flex', gap: 220, marginBottom: 30, opacity: labelsOpacity }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+            <div style={{ ...headline(26, '#EF4444') }}>CASH PATH</div>
+            <div style={{ ...headline(18, BLACK) }}>$2,400 TO TAX</div>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+            <div style={{ ...headline(26, ACCENT) }}>STOCK PATH</div>
+            <div style={{ ...headline(18, BLACK) }}>ZERO TAX</div>
+          </div>
+        </div>
 
-      {/* Month progress dots */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 1210,
-          left: 80,
-          right: 80,
-          display: 'flex',
-          justifyContent: 'space-between',
-        }}
-      >
-        {months.map((month, i) => {
-          const isActive = daysProgress >= i / 4;
-          return (
-            <div key={i} style={{ textAlign: 'center' as const }}>
-              <div
-                style={{
-                  width: 50,
-                  height: 50,
-                  borderRadius: 25,
-                  background: isActive ? ACCENT : '#ccc',
-                  marginLeft: 'auto',
-                  marginRight: 'auto',
-                }}
-              />
-              <p
-                style={{
-                  fontFamily: FONT,
-                  fontSize: 24,
-                  color: isActive ? ACCENT : '#999',
-                  margin: '8px 0 0 0',
-                }}
-              >
-                {month}
-              </p>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Bottom text */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 1430,
-          left: 60,
-          right: 60,
-          opacity: textOpacity,
-        }}
-      >
-        <p
-          style={{
-            fontFamily: FONT,
-            fontSize: 36,
-            color: BLACK,
-            textAlign: 'center' as const,
-            margin: 0,
-          }}
-        >
-          Waiting since summer.
-        </p>
-        <p
-          style={{
-            fontFamily: FONT,
-            fontSize: 36,
-            color: ACCENT,
-            textAlign: 'center' as const,
-            fontWeight: 'bold',
-            marginTop: 10,
-            marginBottom: 0,
-          }}
-        >
-          They&apos;ll negotiate on price.
-        </p>
-      </div>
+        <div style={{ opacity: savingsOpacity, background: ACCENT, borderRadius: 16, padding: '18px 44px' }}>
+          <div style={{ ...headline(52, WHITE) }}>YOU SAVE $4,700</div>
+        </div>
+      </AbsoluteFill>
     </FadeScene>
   );
 };
@@ -587,182 +264,43 @@ const Scene5: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const dollarScale = spring({ fps, frame, config: { stiffness: 65, damping: 14 }, delay: 10 });
-  const line1Opacity = interpolate(frame, [18, 42], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const line2Opacity = interpolate(frame, [48, 72], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const dividerWidth = interpolate(frame, [55, 85], [0, 100], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const resultScale = spring({ fps, frame, config: { stiffness: 100, damping: 12 }, delay: 88 });
-  const calloutOpacity = interpolate(frame, [125, 155], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const phoneSpring = spring({ frame, fps, config: { damping: 14, stiffness: 100, mass: 1 } });
+  const phoneY = interpolate(phoneSpring, [0, 1], [600, 0]);
+
+  const step1Opacity = interpolate(frame, [40, 60], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const step2Opacity = interpolate(frame, [80, 100], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const step3Opacity = interpolate(frame, [120, 140], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const titleOpacity = interpolate(frame, [10, 30], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
     <FadeScene bg={BG_DARK} dur={dur}>
-      {/* Dollar sign icon */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 220,
-          left: '50%',
-          transform: `translateX(-50%) scale(${dollarScale})`,
-        }}
-      >
-        <svg width="200" height="200" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="88" fill="none" stroke={ACCENT} strokeWidth="8" />
-          <text
-            x="100"
-            y="134"
-            textAnchor="middle"
-            fontFamily="Arial Black"
-            fontSize="104"
-            fill={ACCENT}
-          >
-            $
-          </text>
-        </svg>
-      </div>
-
-      {/* Math lines */}
-      <div style={{ position: 'absolute', top: 560, left: 70, right: 70 }}>
-        <div style={{ opacity: line1Opacity }}>
-          <p
-            style={{
-              fontFamily: FONT,
-              fontSize: 50,
-              color: WHITE,
-              textAlign: 'center' as const,
-              margin: 0,
-            }}
-          >
-            $400,000 HOME
-          </p>
-          <p
-            style={{
-              fontFamily: FONT,
-              fontSize: 50,
-              color: ACCENT,
-              textAlign: 'center' as const,
-              margin: 0,
-              marginTop: 10,
-            }}
-          >
-            × 8% DISCOUNT
-          </p>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 80px' }}>
+        <div style={{ ...headline(44, WHITE), opacity: titleOpacity, marginBottom: 40, lineHeight: 1.1 }}>
+          HOW TO DO IT
         </div>
 
-        {/* Divider */}
-        <div
-          style={{
-            height: 3,
-            background: ACCENT,
-            opacity: line2Opacity,
-            marginTop: 26,
-            marginBottom: 26,
-            width: `${dividerWidth}%`,
-            marginLeft: 'auto',
-            marginRight: 'auto',
-          }}
-        />
-
-        <div style={{ opacity: line2Opacity }}>
-          <p
-            style={{
-              fontFamily: FONT,
-              fontSize: 44,
-              color: WHITE,
-              textAlign: 'center' as const,
-              margin: 0,
-            }}
-          >
-            you save
-          </p>
+        <div style={{ transform: `translateY(${phoneY}px)`, marginBottom: 50 }}>
+          <svg width="200" height="260" viewBox="0 0 200 260">
+            <rect x="10" y="5" width="180" height="250" rx="22" fill="#1E1E2E" stroke={ACCENT} strokeWidth="3" />
+            <rect x="20" y="25" width="160" height="210" rx="8" fill="#0F172A" />
+            <rect x="75" y="10" width="50" height="10" rx="5" fill={ACCENT} />
+            <text x="100" y="52" textAnchor="middle" fill={ACCENT} fontSize="12" fontFamily="Arial Black" letterSpacing="1">BROKERAGE APP</text>
+            <line x1="100" y1="65" x2="100" y2="215" stroke="#334155" strokeWidth="2" strokeDasharray="6,4" />
+            <circle cx="100" cy="90" r="14" fill={ACCENT} opacity={step1Opacity} />
+            <text x="100" y="95" textAnchor="middle" fill="white" fontSize="13" fontFamily="Arial Black" opacity={step1Opacity}>1</text>
+            <circle cx="100" cy="145" r="14" fill={ACCENT} opacity={step2Opacity} />
+            <text x="100" y="150" textAnchor="middle" fill="white" fontSize="13" fontFamily="Arial Black" opacity={step2Opacity}>2</text>
+            <circle cx="100" cy="200" r="14" fill={ACCENT} opacity={step3Opacity} />
+            <text x="100" y="205" textAnchor="middle" fill="white" fontSize="13" fontFamily="Arial Black" opacity={step3Opacity}>3</text>
+          </svg>
         </div>
-      </div>
 
-      {/* Result */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 960,
-          left: 60,
-          right: 60,
-          transform: `scale(${resultScale})`,
-          transformOrigin: 'center',
-        }}
-      >
-        <p
-          style={{
-            fontFamily: FONT,
-            fontSize: 148,
-            color: ACCENT,
-            textAlign: 'center' as const,
-            margin: 0,
-            lineHeight: 1,
-          }}
-        >
-          $32K
-        </p>
-      </div>
-
-      {/* Salary callout */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 1200,
-          left: 60,
-          right: 60,
-          opacity: calloutOpacity,
-        }}
-      >
-        <div
-          style={{
-            background: ACCENT,
-            borderRadius: 18,
-            paddingTop: 28,
-            paddingBottom: 28,
-            paddingLeft: 36,
-            paddingRight: 36,
-          }}
-        >
-          <p
-            style={{
-              fontFamily: FONT,
-              fontSize: 36,
-              color: WHITE,
-              textAlign: 'center' as const,
-              margin: 0,
-            }}
-          >
-            a year&apos;s salary for most Americans
-          </p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20, width: '100%' }}>
+          <div style={{ ...headline(28, WHITE), opacity: step1Opacity }}>1 — SELECT YOUR SHARES</div>
+          <div style={{ ...headline(28, WHITE), opacity: step2Opacity }}>2 — ENTER CHARITY DETAILS</div>
+          <div style={{ ...headline(28, ACCENT), opacity: step3Opacity }}>3 — CONFIRM TRANSFER</div>
         </div>
-      </div>
-
-      {/* Footer */}
-      <div style={{ position: 'absolute', top: 1500, left: 60, right: 60 }}>
-        <p
-          style={{
-            fontFamily: FONT,
-            fontSize: 32,
-            color: WHITE,
-            opacity: 0.6,
-            textAlign: 'center' as const,
-            margin: 0,
-          }}
-        >
-          just for buying when no one else does.
-        </p>
-      </div>
+      </AbsoluteFill>
     </FadeScene>
   );
 };
@@ -771,156 +309,79 @@ const Scene6: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const phoneScale = spring({ fps, frame, config: { stiffness: 60, damping: 14 }, delay: 10 });
-  const textOpacity = interpolate(frame, [45, 72], [0, 1], {
+  const calSpring = spring({ frame, fps, config: { damping: 14, stiffness: 100, mass: 1 } });
+  const calScale = interpolate(calSpring, [0, 1], [0.3, 1]);
+
+  const text1Opacity = interpolate(frame, [40, 60], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const text2Opacity = interpolate(frame, [80, 100], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const ctaOpacity = interpolate(frame, [120, 140], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  const pulse = interpolate(Math.sin(frame * 0.15), [-1, 1], [1.0, 1.08], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const barWidth = interpolate(frame, [80, 185], [100, 5], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const ctaOpacity = interpolate(frame, [60, 90], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+
+  // December 2026 starts on Tuesday (index 2)
+  const calDays: (number | null)[] = [
+    null, null, 1, 2, 3, 4, 5,
+    6, 7, 8, 9, 10, 11, 12,
+    13, 14, 15, 16, 17, 18, 19,
+    20, 21, 22, 23, 24, 25, 26,
+    27, 28, 29, 30, 31, null, null,
+  ];
+
+  const dayLabels = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
   return (
     <FadeScene bg={BG_LIGHT} dur={dur}>
-      {/* Phone SVG */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 190,
-          left: '50%',
-          transform: `translateX(-50%) scale(${phoneScale})`,
-        }}
-      >
-        <svg width="220" height="380" viewBox="0 0 220 380">
-          <rect x="10" y="10" width="200" height="360" rx="30" fill={BLACK} />
-          <rect x="22" y="50" width="176" height="280" rx="8" fill="#1a3560" />
-          <polygon points="110,78 62,128 158,128" fill={WHITE} />
-          <rect x="76" y="128" width="68" height="58" fill={WHITE} />
-          <rect x="99" y="152" width="22" height="34" fill={ACCENT} />
-          <text x="110" y="225" textAnchor="middle" fontFamily="Arial Black" fontSize="20" fill={ACCENT}>$405,000</text>
-          <text x="110" y="250" textAnchor="middle" fontFamily="Arial" fontSize="13" fill={WHITE}>3 bed · 2 bath</text>
-          <circle cx="110" cy="350" r="12" fill="#333" />
-        </svg>
-      </div>
-
-      {/* Main CTA text */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 680,
-          left: 60,
-          right: 60,
-          opacity: textOpacity,
-        }}
-      >
-        <p style={{ ...headline(76, BLACK), lineHeight: 1.1 }}>SEARCH</p>
-        <p style={{ ...headline(76, ACCENT), lineHeight: 1.1 }}>DECEMBER</p>
-        <p style={{ ...headline(76, BLACK), lineHeight: 1.1 }}>LISTINGS</p>
-        <p style={{ ...headline(76, BLACK), lineHeight: 1.1 }}>NOW</p>
-      </div>
-
-      {/* Window countdown bar */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 1090,
-          left: 70,
-          right: 70,
-          opacity: ctaOpacity,
-        }}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
-          <p style={{ fontFamily: FONT, fontSize: 26, color: BLACK, margin: 0 }}>TODAY</p>
-          <p style={{ fontFamily: FONT, fontSize: 26, color: '#EF4444', margin: 0 }}>JAN 1</p>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 80px' }}>
+        <div style={{ transform: `scale(${calScale})`, marginBottom: 40 }}>
+          <svg width="300" height="270" viewBox="0 0 300 270">
+            <rect x="5" y="5" width="290" height="260" rx="16" fill="white" stroke="#E2E8F0" strokeWidth="3" />
+            <rect x="5" y="5" width="290" height="62" rx="16" fill="#EF4444" />
+            <rect x="5" y="47" width="290" height="20" fill="#EF4444" />
+            <text x="150" y="43" textAnchor="middle" fill="white" fontSize="22" fontFamily="Arial Black" letterSpacing="2">DECEMBER</text>
+            {dayLabels.map((d, i) => (
+              <text key={i} x={30 + i * 36} y={90} textAnchor="middle" fill="#94A3B8" fontSize="13" fontFamily="Arial Black">{d}</text>
+            ))}
+            {calDays.map((day, idx) => {
+              if (day === null) return null;
+              const col = idx % 7;
+              const row = Math.floor(idx / 7);
+              const cx = 30 + col * 36;
+              const cy = 115 + row * 32;
+              const isDeadline = day === 31;
+              return (
+                <g key={idx}>
+                  {isDeadline && (
+                    <circle cx={cx} cy={cy - 7} r={14 * pulse} fill="#EF4444" />
+                  )}
+                  <text
+                    x={cx}
+                    y={cy}
+                    textAnchor="middle"
+                    fill={isDeadline ? 'white' : '#1E293B'}
+                    fontSize={isDeadline ? 15 : 13}
+                    fontFamily="Arial Black"
+                  >{day}</text>
+                </g>
+              );
+            })}
+          </svg>
         </div>
-        <div
-          style={{
-            height: 18,
-            background: '#ddd',
-            borderRadius: 9,
-            overflow: 'hidden',
-          }}
-        >
-          <div
-            style={{
-              height: '100%',
-              width: `${barWidth}%`,
-              background: ACCENT,
-              borderRadius: 9,
-            }}
-          />
-        </div>
-        <p
-          style={{
-            fontFamily: FONT,
-            fontSize: 28,
-            color: BLACK,
-            textAlign: 'center' as const,
-            marginTop: 14,
-            marginBottom: 0,
-          }}
-        >
-          DECEMBER WINDOW CLOSING
-        </p>
-      </div>
 
-      {/* Follow CTA */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 1340,
-          left: 60,
-          right: 60,
-          opacity: ctaOpacity,
-        }}
-      >
-        <div
-          style={{
-            background: ACCENT,
-            borderRadius: 18,
-            paddingTop: 28,
-            paddingBottom: 28,
-            paddingLeft: 40,
-            paddingRight: 40,
-          }}
-        >
-          <p style={{ ...headline(44, WHITE) }}>FOLLOW FOR MORE</p>
-          <p
-            style={{
-              fontFamily: FONT,
-              fontSize: 30,
-              color: WHITE,
-              textAlign: 'center' as const,
-              margin: 0,
-              marginTop: 8,
-              opacity: 0.85,
-            }}
-          >
-            money moves like this
-          </p>
+        <div style={{ ...headline(52, '#EF4444'), opacity: text1Opacity, lineHeight: 1.1, marginBottom: 20 }}>
+          DEADLINE:<br />DECEMBER 31ST
         </div>
-      </div>
 
-      {/* Footer */}
-      <div style={{ position: 'absolute', top: 1580, left: 60, right: 60 }}>
-        <p
-          style={{
-            fontFamily: FONT,
-            fontSize: 30,
-            color: BLACK,
-            opacity: 0.55,
-            textAlign: 'center' as const,
-            margin: 0,
-          }}
-        >
-          the window closes January 1st.
-        </p>
-      </div>
+        <div style={{ ...headline(30, BLACK), opacity: text2Opacity, marginBottom: 30, lineHeight: 1.2 }}>
+          TRANSFER MUST CLEAR<br />THIS YEAR
+        </div>
+
+        <div style={{ opacity: ctaOpacity, background: ACCENT, borderRadius: 50, padding: '20px 50px' }}>
+          <div style={{ ...headline(30, WHITE) }}>IF YOU'RE GIVING ANYWAY,<br />GIVE SMARTER</div>
+        </div>
+      </AbsoluteFill>
     </FadeScene>
   );
 };

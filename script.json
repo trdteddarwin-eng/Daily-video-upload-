@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "Everyone says don't buy a house in winter. But here's what they're missing — December is secretly one of the best months to buy. And the data proves it.",
-    "visual": "House silhouette (triangle roof + rectangle body) with a 'DECEMBER' tag below it, bold text overlay 'THE RULE EVERYONE FOLLOWS IS WRONG', dark background",
-    "accent_color": "blue"
+    "narration": "You write a check to charity every December feeling great about it. But you're leaving $4,700 on the table — and here's why.",
+    "visual": "Animated charity donation box SVG with dollar bills falling into the slot. Text overlay: 'THAT'S A $4,700 MISTAKE' in green on dark background",
+    "accent_color": "green"
   },
   {
     "scene": 2,
-    "narration": "Home prices peak in June and fall through December. The gap is about 8%. On a $400,000 home, that's $32,000 in your pocket — just for shopping off-season.",
-    "visual": "Two animated bar charts side by side — tall red June bar and shorter blue December bar growing upward, price labels appear, '8% LESS IN DECEMBER' callout box, light background",
-    "accent_color": "blue"
+    "narration": "When you sell stock and donate cash, the IRS takes up to 24 percent first. You're giving away shrunken dollars — but there's a smarter way.",
+    "visual": "Dollar bill SVG passing through a red TAX stamp, bill value shrinking from $10,000 to $7,600. Visual shows reduced amount on light background",
+    "accent_color": "green"
   },
   {
     "scene": 3,
-    "narration": "And it gets better. During summer there are six buyers for every listing. In December, you're often the only one in the room. Less competition means more leverage.",
-    "visual": "Six red person silhouettes (circle head + body) crowded together labeled 'SUMMER', then one blue person alone labeled 'DECEMBER — THAT'S YOU', dark background",
-    "accent_color": "blue"
+    "narration": "Donate appreciated stock directly to charity. The IRS gets zero. The charity gets the full value — and so does your tax deduction.",
+    "visual": "Stock certificate SVG with arrow bypassing a crossed-out tax stamp going directly to a charity heart icon. ZERO TAX label appears in green on dark background",
+    "accent_color": "green"
   },
   {
     "scene": 4,
-    "narration": "The sellers still on market in December have been waiting since August. They're motivated — often the only reason they haven't sold is price. So they'll budge.",
-    "visual": "House with a FOR SALE sign, a counter animating from 0 to 147 showing days listed, five month dots lighting up August through December, light background",
-    "accent_color": "blue"
+    "narration": "Number one: skip capital gains tax. Number two: deduct the full market value. On $20,000 of appreciated stock, that's $4,700 saved.",
+    "visual": "Side-by-side animated bar chart. CASH PATH bar shows $17,600 donated with red tax portion on top. STOCK PATH bar shows full $20,000. $4,700 SAVED callout appears on light background",
+    "accent_color": "green"
   },
   {
     "scene": 5,
-    "narration": "Run the math. Eight percent off a $400,000 home is $32,000. That's a year's salary for most Americans — just for buying when nobody else is looking.",
-    "visual": "Bold math calculation: '$400,000 × 8%' then equals sign springing in with '$32,000' in large text, 'a year's salary' callout box below, dark background",
-    "accent_color": "blue"
+    "narration": "Call your brokerage and request a stock transfer to a charity or donor-advised fund. It takes three to five days — so the clock is ticking.",
+    "visual": "SVG phone showing brokerage screen with 3 animated steps: Select Shares, Choose Charity, Confirm Transfer. Progress arrows animate on dark background",
+    "accent_color": "green"
   },
   {
     "scene": 6,
-    "narration": "So if you're planning to buy, don't wait for spring. Search December listings right now. The window closes January 1st — and so does your edge.",
-    "visual": "Smartphone with a house listing on screen, a progress bar labeled 'DECEMBER WINDOW CLOSING' shrinking toward Jan 1, 'FOLLOW FOR MORE' CTA button, light background",
-    "accent_color": "blue"
+    "narration": "The deadline is December 31st. The transfer must clear this year for this year's deduction. If you're giving anyway, give smarter.",
+    "visual": "December calendar SVG with the 31st circled in red with a pulsing ring. DEADLINE: DEC 31 text in red. GIVE SMARTER CTA button in green on light background",
+    "accent_color": "green"
   }
 ]
