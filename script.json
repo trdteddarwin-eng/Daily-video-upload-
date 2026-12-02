@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "You write a check to charity every December feeling great about it. But you're leaving $4,700 on the table — and here's why.",
-    "visual": "Animated charity donation box SVG with dollar bills falling into the slot. Text overlay: 'THAT'S A $4,700 MISTAKE' in green on dark background",
-    "accent_color": "green"
+    "narration": "Millions of people are about to write money goals for 2027. Four out of five will quit by February. Here's why your resolution is already working against you.",
+    "visual": "Dark background. A notepad SVG with '2027 GOALS' header. Three goals appear line by line — 'SAVE MORE', 'SPEND LESS', 'INVEST MONTHLY' — then each gets struck through with a red line. '80% QUIT BY FEBRUARY' stat appears large at the bottom in red.",
+    "accent_color": "amber"
   },
   {
     "scene": 2,
-    "narration": "When you sell stock and donate cash, the IRS takes up to 24 percent first. You're giving away shrunken dollars — but there's a smarter way.",
-    "visual": "Dollar bill SVG passing through a red TAX stamp, bill value shrinking from $10,000 to $7,600. Visual shows reduced amount on light background",
-    "accent_color": "green"
+    "narration": "Science calls it avoidance framing. When your goal is 'stop spending,' your brain hears punishment every single day. That's why avoidance goals fail three times faster than approach goals.",
+    "visual": "Light background. Two brain icons side by side — left labeled 'AVOID' in red with a failure bar filling to 100%, right labeled 'APPROACH' in green with a bar filling to only 33%. 'DEPRIVATION KILLS GOALS' text at the bottom.",
+    "accent_color": "amber"
   },
   {
     "scene": 3,
-    "narration": "Donate appreciated stock directly to charity. The IRS gets zero. The charity gets the full value — and so does your tax deduction.",
-    "visual": "Stock certificate SVG with arrow bypassing a crossed-out tax stamp going directly to a charity heart icon. ZERO TAX label appears in green on dark background",
-    "accent_color": "green"
+    "narration": "Specific goals backfire too. 'Save five hundred a month' makes you feel like a failure every time you save four-fifty. That fifty-dollar gap doesn't motivate you — it shuts you down.",
+    "visual": "Dark background. A wide progress bar fills to 90% in green, then a red gap lights up for the last 10%. '$450 ACTUAL' label below the fill, '$500 GOAL' label in red at the right end. A slumped person silhouette appears. 'THE $50 GAP THAT MAKES YOU QUIT' text.",
+    "accent_color": "amber"
   },
   {
     "scene": 4,
-    "narration": "Number one: skip capital gains tax. Number two: deduct the full market value. On $20,000 of appreciated stock, that's $4,700 saved.",
-    "visual": "Side-by-side animated bar chart. CASH PATH bar shows $17,600 donated with red tax portion on top. STOCK PATH bar shows full $20,000. $4,700 SAVED callout appears on light background",
-    "accent_color": "green"
+    "narration": "What actually works is identity. People who say 'I'm someone who automates savings' hit their targets two-and-a-half times more often than goal-setters. It's not willpower — it's who you decide to be.",
+    "visual": "Light background. A person silhouette with arms raised. Label below reads 'GOAL SETTER' in gray, then morphs to 'AUTOMATOR' in amber. A badge springs in showing '2.5x MORE LIKELY TO SUCCEED'. Quote at the bottom: 'I'm a person who automates savings.'",
+    "accent_color": "amber"
   },
   {
     "scene": 5,
-    "narration": "Call your brokerage and request a stock transfer to a charity or donor-advised fund. It takes three to five days — so the clock is ticking.",
-    "visual": "SVG phone showing brokerage screen with 3 animated steps: Select Shares, Choose Charity, Confirm Transfer. Progress arrows animate on dark background",
-    "accent_color": "green"
+    "narration": "The price of a failed resolution is about thirty-two hundred dollars a year. Not because you spend more — because drifting back to default spending quietly drains thousands before you notice.",
+    "visual": "Dark background. Piggy bank SVG with coin slot. Coins fall out from beneath it. A counter animates from $0 up to $3,200. 'COST OF GIVING UP' label above, 'FROM RETURNING TO DEFAULT SPENDING' label below.",
+    "accent_color": "amber"
   },
   {
     "scene": 6,
-    "narration": "The deadline is December 31st. The transfer must clear this year for this year's deduction. If you're giving anyway, give smarter.",
-    "visual": "December calendar SVG with the 31st circled in red with a pulsing ring. DEADLINE: DEC 31 text in red. GIVE SMARTER CTA button in green on light background",
-    "accent_color": "green"
+    "narration": "One move before January first: automate one financial action tonight. When it's automatic it's not a willpower test anymore. That's the resolution that actually sticks — follow for more money moves.",
+    "visual": "Light background. Phone SVG showing an auto-save app screen. Amount grows from $0 to $50/month on the phone display. A green checkmark circle springs in. 'AUTOMATED' label appears below the phone. Bottom CTA: 'AUTOMATE 1 THING BEFORE JAN 1' and 'WILLPOWER OPTIONAL'.",
+    "accent_color": "amber"
   }
 ]
