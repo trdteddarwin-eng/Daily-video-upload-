@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "Millions of people are about to write money goals for 2027. Four out of five will quit by February. Here's why your resolution is already working against you.",
-    "visual": "Dark background. A notepad SVG with '2027 GOALS' header. Three goals appear line by line — 'SAVE MORE', 'SPEND LESS', 'INVEST MONTHLY' — then each gets struck through with a red line. '80% QUIT BY FEBRUARY' stat appears large at the bottom in red.",
-    "accent_color": "amber"
+    "narration": "Banks are literally handing out free cash to steal you from competitors — most people have no idea this even exists, so let's break it down.",
+    "visual": "Dark background. Bank building SVG with columns, triangle pediment roof, and steps slides up from bottom. Dollar bills fall from top of screen in animated stream. '97% MISS THIS' springs in large below building. 'FREE MONEY FROM BANKS' in green text beneath.",
+    "accent_color": "green"
   },
   {
     "scene": 2,
-    "narration": "Science calls it avoidance framing. When your goal is 'stop spending,' your brain hears punishment every single day. That's why avoidance goals fail three times faster than approach goals.",
-    "visual": "Light background. Two brain icons side by side — left labeled 'AVOID' in red with a failure bar filling to 100%, right labeled 'APPROACH' in green with a bar filling to only 33%. 'DEPRIVATION KILLS GOALS' text at the bottom.",
-    "accent_color": "amber"
+    "narration": "These are called bank account signup bonuses. Chase, Citi, Wells Fargo — anywhere from two hundred to nine hundred dollars, just for opening an account.",
+    "visual": "Light background. Green debit card SVG slides in from left with chip and card number dots. Dark circle badge springs in showing '$400 BONUS' and 'JUST FOR SIGNING UP'. 'NUMBER ONE: FIND THE OFFER' text below.",
+    "accent_color": "green"
   },
   {
     "scene": 3,
-    "narration": "Specific goals backfire too. 'Save five hundred a month' makes you feel like a failure every time you save four-fifty. That fifty-dollar gap doesn't motivate you — it shuts you down.",
-    "visual": "Dark background. A wide progress bar fills to 90% in green, then a red gap lights up for the last 10%. '$450 ACTUAL' label below the fill, '$500 GOAL' label in red at the right end. A slumped person silhouette appears. 'THE $50 GAP THAT MAKES YOU QUIT' text.",
-    "accent_color": "amber"
+    "narration": "Here's the hack. Most bonuses require a direct deposit, but many banks count a Venmo or PayPal transfer as qualifying. That's your trigger.",
+    "visual": "Dark background. Phone SVG showing Venmo-style transfer app with $500 and SEND button. Arrow line draws itself from phone to small bank building icon. 'NUMBER TWO: TRIGGER THE BONUS' in white text. 'VENMO COUNTS AS DIRECT DEPOSIT' in green subtext.",
+    "accent_color": "green"
   },
   {
     "scene": 4,
-    "narration": "What actually works is identity. People who say 'I'm someone who automates savings' hit their targets two-and-a-half times more often than goal-setters. It's not willpower — it's who you decide to be.",
-    "visual": "Light background. A person silhouette with arms raised. Label below reads 'GOAL SETTER' in gray, then morphs to 'AUTOMATOR' in amber. A badge springs in showing '2.5x MORE LIKELY TO SUCCEED'. Quote at the bottom: 'I'm a person who automates savings.'",
-    "accent_color": "amber"
+    "narration": "Do six bonuses a year at four hundred dollars average — that's twenty-four hundred in free cash. Stack ten and you're at four thousand.",
+    "visual": "Light background. 6 vertical bars grow upward labeled Citi $700, Chase $600, US Bank $500, Wells $400, Discover $300, BofA $200. Dark box shows '$2,700 TOTAL PER YEAR' with counter animating from $0.",
+    "accent_color": "green"
   },
   {
     "scene": 5,
-    "narration": "The price of a failed resolution is about thirty-two hundred dollars a year. Not because you spend more — because drifting back to default spending quietly drains thousands before you notice.",
-    "visual": "Dark background. Piggy bank SVG with coin slot. Coins fall out from beneath it. A counter animates from $0 up to $3,200. 'COST OF GIVING UP' label above, 'FROM RETURNING TO DEFAULT SPENDING' label below.",
-    "accent_color": "amber"
+    "narration": "The only catch is a minimum balance — fifteen hundred to five thousand — parked for about ninety days. Keep rotating that same cash through each account.",
+    "visual": "Dark background. 10x9 grid of 90 calendar squares fills in with green checkmarks one by one. Lock SVG below with '$1,500 MIN' label, key SVG beside it with '$400 BONUS' label. 'PARK IT, COLLECT IT, ROTATE' text at bottom.",
+    "accent_color": "green"
   },
   {
     "scene": 6,
-    "narration": "One move before January first: automate one financial action tonight. When it's automatic it's not a willpower test anymore. That's the resolution that actually sticks — follow for more money moves.",
-    "visual": "Light background. Phone SVG showing an auto-save app screen. Amount grows from $0 to $50/month on the phone display. A green checkmark circle springs in. 'AUTOMATED' label appears below the phone. Bottom CTA: 'AUTOMATE 1 THING BEFORE JAN 1' and 'WILLPOWER OPTIONAL'.",
-    "accent_color": "amber"
+    "narration": "Google 'best bank bonuses' tonight, pick one offer, open the account. Twenty minutes of work for three to five hundred dollars in free cash. Follow for more.",
+    "visual": "Light background. 5-step checklist springs in one item at a time — each row has green checkmark circle. Steps cover: Google bonuses, open account, Venmo transfer, wait 90 days, collect $300-$500. Dark bar at bottom: 'FOLLOW FOR MORE FREE MONEY MOVES'.",
+    "accent_color": "green"
   }
 ]
