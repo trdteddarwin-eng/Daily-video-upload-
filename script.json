@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "Banks are literally handing out free cash to steal you from competitors — most people have no idea this even exists, so let's break it down.",
-    "visual": "Dark background. Bank building SVG with columns, triangle pediment roof, and steps slides up from bottom. Dollar bills fall from top of screen in animated stream. '97% MISS THIS' springs in large below building. 'FREE MONEY FROM BANKS' in green text beneath.",
+    "narration": "Nine out of ten renters will never ask if the rent can stay the same. That one five-minute conversation is worth fourteen thousand dollars — here's how.",
+    "visual": "Dark background. Large house SVG with green accent walls animates in. Person silhouette walks toward the front door. Big counter counts up from 60% to 92% in green. Caption: '5-minute call = $14,000'.",
     "accent_color": "green"
   },
   {
     "scene": 2,
-    "narration": "These are called bank account signup bonuses. Chase, Citi, Wells Fargo — anywhere from two hundred to nine hundred dollars, just for opening an account.",
-    "visual": "Light background. Green debit card SVG slides in from left with chip and card number dots. Dark circle badge springs in showing '$400 BONUS' and 'JUST FOR SIGNING UP'. 'NUMBER ONE: FIND THE OFFER' text below.",
+    "narration": "When your lease comes up, the average landlord raises rent a hundred and fifty dollars a month. Say nothing, and that's eighteen hundred dollars gone every single year.",
+    "visual": "Light background. Bar chart with 5 bars rising one by one — Year 1 through Year 5. Each bar represents rent from $1,800 up to $2,400. Last two bars turn red. Bottom label: '+$600/month in just 4 years'.",
     "accent_color": "green"
   },
   {
     "scene": 3,
-    "narration": "Here's the hack. Most bonuses require a direct deposit, but many banks count a Venmo or PayPal transfer as qualifying. That's your trigger.",
-    "visual": "Dark background. Phone SVG showing Venmo-style transfer app with $500 and SEND button. Arrow line draws itself from phone to small bank building icon. 'NUMBER TWO: TRIGGER THE BONUS' in white text. 'VENMO COUNTS AS DIRECT DEPOSIT' in green subtext.",
+    "narration": "Here's the thing — your landlord hates turnover. Finding a new tenant costs them over two thousand dollars in lost rent, fees, and cleaning. They'd rather keep you.",
+    "visual": "Dark background. White receipt card SVG slides in. Four line items appear one by one: Listing and marketing $800, Lost rent $1,000, Cleaning $650, Background checks $200. Total: $2,650 in green.",
     "accent_color": "green"
   },
   {
     "scene": 4,
-    "narration": "Do six bonuses a year at four hundred dollars average — that's twenty-four hundred in free cash. Stack ten and you're at four thousand.",
-    "visual": "Light background. 6 vertical bars grow upward labeled Citi $700, Chase $600, US Bank $500, Wells $400, Discover $300, BofA $200. Dark box shows '$2,700 TOTAL PER YEAR' with counter animating from $0.",
+    "narration": "So all you have to say is: I love it here, can we keep the same rate? That's the whole script. Seriously, that's it.",
+    "visual": "Light background. Phone SVG animates in with a call icon on screen. Green speech bubble pops up below: 'I love it here. Can we keep the same rate?' Text below: 'That's the whole script'.",
     "accent_color": "green"
   },
   {
     "scene": 5,
-    "narration": "The only catch is a minimum balance — fifteen hundred to five thousand — parked for about ninety days. Keep rotating that same cash through each account.",
-    "visual": "Dark background. 10x9 grid of 90 calendar squares fills in with green checkmarks one by one. Lock SVG below with '$1,500 MIN' label, key SVG beside it with '$400 BONUS' label. 'PARK IT, COLLECT IT, ROTATE' text at bottom.",
+    "narration": "Do this once a year for seven years and you've saved fourteen thousand dollars — from a fifteen-minute phone call. Wild, right?",
+    "visual": "Dark background. Seven green dollar bills stack up one by one, each labeled $2,000. Counter at bottom counts from zero to $14,000 in green. Label: '7 years. 7 calls. One result.'",
     "accent_color": "green"
   },
   {
     "scene": 6,
-    "narration": "Google 'best bank bonuses' tonight, pick one offer, open the account. Twenty minutes of work for three to five hundred dollars in free cash. Follow for more.",
-    "visual": "Light background. 5-step checklist springs in one item at a time — each row has green checkmark circle. Steps cover: Google bonuses, open account, Venmo transfer, wait 90 days, collect $300-$500. Dark bar at bottom: 'FOLLOW FOR MORE FREE MONEY MOVES'.",
+    "narration": "Your lease renewal is coming. Before you sign the automatic increase, make one call. The worst they say is no — and they usually don't.",
+    "visual": "Light background. House and phone icons side by side. Bold black text: 'Before You Sign / Make One Call'. Dark card shows the script line again. Green footer: 'Worst they say: no. Most say: yes.'",
     "accent_color": "green"
   }
 ]
