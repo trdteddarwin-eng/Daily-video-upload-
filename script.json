@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "Nine out of ten renters will never ask if the rent can stay the same. That one five-minute conversation is worth fourteen thousand dollars — here's how.",
-    "visual": "Dark background. Large house SVG with green accent walls animates in. Person silhouette walks toward the front door. Big counter counts up from 60% to 92% in green. Caption: '5-minute call = $14,000'.",
-    "accent_color": "green"
+    "narration": "You just dropped forty-five grand on a kitchen remodel. Here's what most homeowners never find out until closing day — you're only getting back about twenty-seven thousand of it.",
+    "visual": "SVG kitchen with upper cabinets, countertop, sink, and stove on dark background. '$45,000 SPENT' pill slides in from right. Down arrow animates down. '$27,000 BACK' counter counts up. 'LOST: $18,000' in red fades in.",
+    "accent_color": "orange"
   },
   {
     "scene": 2,
-    "narration": "When your lease comes up, the average landlord raises rent a hundred and fifty dollars a month. Say nothing, and that's eighteen hundred dollars gone every single year.",
-    "visual": "Light background. Bar chart with 5 bars rising one by one — Year 1 through Year 5. Each bar represents rent from $1,800 up to $2,400. Last two bars turn red. Bottom label: '+$600/month in just 4 years'.",
-    "accent_color": "green"
+    "narration": "Americans spend over five hundred billion dollars a year renovating their homes, convinced they're building equity. But the construction industry's own annual data tells a very different story.",
+    "visual": "Light background. Title 'WHAT YOU ACTUALLY GET BACK'. Animated horizontal bar chart: five renovation types with their return percentages, bars growing left to right. Each row labeled with cents returned per dollar.",
+    "accent_color": "orange"
   },
   {
     "scene": 3,
-    "narration": "Here's the thing — your landlord hates turnover. Finding a new tenant costs them over two thousand dollars in lost rent, fees, and cleaning. They'd rather keep you.",
-    "visual": "Dark background. White receipt card SVG slides in. Four line items appear one by one: Listing and marketing $800, Lost rent $1,000, Cleaning $650, Background checks $200. Total: $2,650 in green.",
-    "accent_color": "green"
+    "narration": "The worst performers? A sunroom addition returns just forty-nine cents on the dollar. A luxury bathroom remodel loses almost sixty percent. And that home office addition most popular since 2020? Fifty-two percent.",
+    "visual": "Dark background. Three stacked cards: house SVG for sunroom, bathtub SVG for luxury bath, monitor/desk SVG for home office. Each card shows the renovation name and a large red cent-per-dollar figure.",
+    "accent_color": "orange"
   },
   {
     "scene": 4,
-    "narration": "So all you have to say is: I love it here, can we keep the same rate? That's the whole script. Seriously, that's it.",
-    "visual": "Light background. Phone SVG animates in with a call icon on screen. Green speech bubble pops up below: 'I love it here. Can we keep the same rate?' Text below: 'That's the whole script'.",
-    "accent_color": "green"
+    "narration": "Only two improvements consistently return over a hundred percent. Number one: replacing your garage door. Number two: adding stone veneer to your exterior. That's literally it — everything else is a loss.",
+    "visual": "Light background. Two large side-by-side cards on dark panels. Left: SVG garage door with panel lines and windows showing '103%' in green. Right: SVG stone wall pattern showing '102%' in green. Both spring in.",
+    "accent_color": "orange"
   },
   {
     "scene": 5,
-    "narration": "Do this once a year for seven years and you've saved fourteen thousand dollars — from a fifteen-minute phone call. Wild, right?",
-    "visual": "Dark background. Seven green dollar bills stack up one by one, each labeled $2,000. Counter at bottom counts from zero to $14,000 in green. Label: '7 years. 7 calls. One result.'",
-    "accent_color": "green"
+    "narration": "Here's the trap your brain falls into — you renovate for yourself, not for future buyers. That's completely valid if you plan to stay. But millions of homeowners treat personal enjoyment as a guaranteed financial return.",
+    "visual": "Dark background. Split panel: left side shows a person silhouette (circle head, body shape) with happy expression labeled 'YOU LOVE IT'. Right side shows a calculator SVG with '-$18K' on display labeled 'BUYERS DON'T CARE'.",
+    "accent_color": "orange"
   },
   {
     "scene": 6,
-    "narration": "Your lease renewal is coming. Before you sign the automatic increase, make one call. The worst they say is no — and they usually don't.",
-    "visual": "Light background. House and phone icons side by side. Bold black text: 'Before You Sign / Make One Call'. Dark card shows the script line again. Green footer: 'Worst they say: no. Most say: yes.'",
-    "accent_color": "green"
+    "narration": "Before your next remodel, run two checks: will you stay long enough to enjoy it, and can you afford to never see that money again? Answer both honestly — that's how you stop confusing home comfort with home equity.",
+    "visual": "Light background. Large clipboard SVG with clip at top. Two numbered questions appear with spring animations. Bold orange 'RUN THE NUMBERS FIRST' button at bottom fades in.",
+    "accent_color": "orange"
   }
 ]
