@@ -1,13 +1,7 @@
 {
-  "title": "Your $45K Remodel Gets 60¢ Back — $18K Gone",
-  "hook": "You just spent forty-five thousand dollars on a kitchen remodel thinking you're building equity — but when you sell, you're getting back less than sixty cents on every dollar.",
-  "angle": "Home renovation is universally seen as a smart financial investment, but nearly every project returns less than what was spent — and homeowners have no idea until closing day.",
-  "audience": "Homeowners considering renovations, people planning to sell, anyone who thinks remodeling automatically builds equity",
-  "key_numbers": [
-    "$500 billion spent on home improvements every year in the US",
-    "60¢ returned per dollar on a major kitchen remodel",
-    "Only 2 of 20+ common projects return over 100%",
-    "$18,000 average net loss on a $45,000 kitchen remodel",
-    "103% return on a simple garage door replacement"
-  ]
+  "title": "The $7,500 EV Credit Trap 68% of Buyers Can't Use",
+  "hook": "You saw '$7,500 tax credit' on that EV window sticker and started calculating — but income limits, price caps, and a battery loophole mean 68% of buyers qualify for nothing.",
+  "angle": "Everyone assumes the EV tax credit is easy money, but the IRS built a four-hurdle maze — income test, MSRP cap, battery sourcing rules, and a tax liability trap — that filters out most buyers before they even realize it.",
+  "audience": "Anyone considering buying an EV, or who already bought one expecting the credit",
+  "key_numbers": ["$7,500 federal credit", "$150,000 single / $300,000 married income cap", "$55,000 sedan MSRP cap / $80,000 SUV cap", "68% of buyers disqualified", "42% of Americans owe $0 in federal tax"]
 }

@@ -3,7 +3,7 @@ import { AbsoluteFill, Series, useCurrentFrame, useVideoConfig, interpolate, spr
 
 const BG_DARK = '#121212';
 const BG_LIGHT = '#F5F5F5';
-const ACCENT = '#F97316';
+const ACCENT = '#F59E0B';
 const WHITE = '#F5F5F5';
 const BLACK = '#121212';
 const FONT = '"Arial Black", "Helvetica Neue", Arial, sans-serif';
@@ -26,254 +26,72 @@ const FadeScene: React.FC<{ children: React.ReactNode; bg: string; dur: number }
   return <AbsoluteFill style={{ background: bg, opacity }}>{children}</AbsoluteFill>;
 };
 
-const Scene1: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const kitchenSpring = spring({ frame, fps, config: { damping: 14, stiffness: 100 } });
-  const priceSlide = interpolate(frame, [20, 55], [1100, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const arrowOp = interpolate(frame, [65, 85], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const counterP = interpolate(frame, [90, 165], [0, 1], {
-    extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad),
-  });
-  const counterVal = Math.floor(27000 * counterP);
-  const lossOp = interpolate(frame, [175, 200], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-
-  return (
-    <FadeScene bg={BG_DARK} dur={dur}>
-      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 150, paddingLeft: 60, paddingRight: 60 }}>
-        <p style={{ ...headline(52, ACCENT), marginBottom: 50 }}>KITCHEN REMODEL TRUTH</p>
-
-        <svg width={960} height={330} style={{ transform: `scale(${kitchenSpring})`, transformOrigin: 'center center', flexShrink: 0 }}>
-          <rect x="40" y="30" width="140" height="110" fill="#2a2a2a" stroke={ACCENT} strokeWidth="3" rx="6" />
-          <rect x="200" y="30" width="140" height="110" fill="#2a2a2a" stroke={ACCENT} strokeWidth="3" rx="6" />
-          <rect x="360" y="30" width="140" height="110" fill="#2a2a2a" stroke={ACCENT} strokeWidth="3" rx="6" />
-          <rect x="520" y="30" width="140" height="110" fill="#2a2a2a" stroke={ACCENT} strokeWidth="3" rx="6" />
-          <rect x="680" y="30" width="140" height="110" fill="#2a2a2a" stroke={ACCENT} strokeWidth="3" rx="6" />
-          <rect x="840" y="30" width="80" height="110" fill="#2a2a2a" stroke={ACCENT} strokeWidth="3" rx="6" />
-          <rect x="98" y="82" width="24" height="6" fill={ACCENT} rx="3" />
-          <rect x="258" y="82" width="24" height="6" fill={ACCENT} rx="3" />
-          <rect x="418" y="82" width="24" height="6" fill={ACCENT} rx="3" />
-          <rect x="578" y="82" width="24" height="6" fill={ACCENT} rx="3" />
-          <rect x="738" y="82" width="24" height="6" fill={ACCENT} rx="3" />
-          <rect x="30" y="160" width="900" height="62" fill={ACCENT} rx="6" />
-          <rect x="30" y="206" width="900" height="28" fill="#c95810" rx="0" />
-          <rect x="290" y="150" width="160" height="58" fill="#1a1a1a" stroke="#aaa" strokeWidth="2" rx="6" />
-          <rect x="308" y="162" width="124" height="36" fill="#111" stroke="#888" strokeWidth="1.5" rx="4" />
-          <rect x="366" y="142" width="10" height="22" fill="#bbb" rx="5" />
-          <rect x="354" y="142" width="34" height="10" fill="#bbb" rx="5" />
-          <rect x="530" y="152" width="170" height="78" fill="#1a1a1a" stroke="#555" strokeWidth="2" rx="4" />
-          <circle cx="560" cy="178" r="18" fill="#222" stroke="#999" strokeWidth="2" />
-          <circle cx="610" cy="178" r="18" fill="#222" stroke="#999" strokeWidth="2" />
-          <circle cx="560" cy="216" r="18" fill="#222" stroke="#999" strokeWidth="2" />
-          <circle cx="610" cy="216" r="18" fill="#222" stroke="#999" strokeWidth="2" />
-          <rect x="30" y="232" width="900" height="80" fill="#181818" />
-        </svg>
-
-        <div style={{ transform: `translateX(${priceSlide}px)`, background: '#2a2a2a', border: `4px solid ${ACCENT}`, borderRadius: 20, padding: '28px 70px', marginTop: 55 }}>
-          <p style={{ ...headline(76, WHITE), margin: 0 }}>SPENT: $45,000</p>
-        </div>
-
-        <svg width={80} height={70} style={{ opacity: arrowOp, marginTop: 18, flexShrink: 0 }}>
-          <polygon points="40,8 72,42 55,42 55,68 25,68 25,42 8,42" fill={ACCENT} />
-        </svg>
-
-        <div style={{ background: '#1a1a1a', border: `4px solid ${WHITE}`, borderRadius: 20, padding: '28px 70px' }}>
-          <p style={{ ...headline(76, WHITE), margin: 0 }}>BACK: ${counterVal.toLocaleString()}</p>
-        </div>
-
-        <p style={{ ...headline(58, '#EF4444'), marginTop: 30, opacity: lossOp }}>LOST: $18,000</p>
-      </AbsoluteFill>
-    </FadeScene>
-  );
-};
-
-const Scene2: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const titleSpring = spring({ frame, fps, config: { damping: 12, stiffness: 100 } });
-
-  const renovations = [
-    { label: 'Major Kitchen Remodel', pct: 60 },
-    { label: 'Master Suite Addition', pct: 50 },
-    { label: 'Mid-Range Bathroom', pct: 62 },
-    { label: 'Home Office Addition', pct: 52 },
-    { label: 'Sunroom Addition', pct: 49 },
-  ];
-
-  return (
-    <FadeScene bg={BG_LIGHT} dur={dur}>
-      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 120, paddingLeft: 80, paddingRight: 80 }}>
-        <p style={{ ...headline(50, BLACK), transform: `translateY(${(1 - titleSpring) * -60}px)`, marginBottom: 10 }}>
-          WHAT YOU ACTUALLY GET BACK
-        </p>
-        <p style={{ fontFamily: FONT, fontSize: 34, color: '#888', textAlign: 'center' as const, margin: '0 0 50px' }}>
-          $500 BILLION SPENT EVERY YEAR
-        </p>
-
-        {renovations.map((r, idx) => {
-          const barP = interpolate(frame, [30 + idx * 22, 90 + idx * 22], [0, 1], {
-            extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
-          });
-          const barWidthPct = r.pct * barP;
-          const displayPct = Math.floor(r.pct * barP);
-          return (
-            <div key={idx} style={{ width: '100%', marginBottom: 34 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
-                <span style={{ fontFamily: FONT, fontSize: 28, color: BLACK, textTransform: 'uppercase' as const }}>{r.label}</span>
-                <span style={{ fontFamily: FONT, fontSize: 34, color: '#EF4444', fontWeight: 'bold' }}>{displayPct}¢</span>
-              </div>
-              <div style={{ background: '#DDD', height: 46, borderRadius: 12, overflow: 'hidden' }}>
-                <div style={{ background: '#EF4444', height: '100%', width: `${barWidthPct}%`, borderRadius: 12 }} />
-              </div>
-            </div>
-          );
-        })}
-
-        <p style={{ fontFamily: FONT, fontSize: 28, color: '#999', textAlign: 'center' as const, marginTop: 20 }}>
-          Source: Remodeling Cost vs. Value Report
-        </p>
-      </AbsoluteFill>
-    </FadeScene>
-  );
-};
-
-const Scene3: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const card0Spring = spring({ frame, fps, config: { damping: 14, stiffness: 100 } });
-  const card1Spring = spring({ frame: Math.max(0, frame - 30), fps, config: { damping: 14, stiffness: 100 } });
-  const card2Spring = spring({ frame: Math.max(0, frame - 60), fps, config: { damping: 14, stiffness: 100 } });
-  const cardSprings = [card0Spring, card1Spring, card2Spring];
-
-  const cards = [
-    { label: 'SUNROOM ADDITION', pct: 49, icon: 'sunroom' },
-    { label: 'LUXURY BATHROOM', pct: 41, icon: 'bathtub' },
-    { label: 'HOME OFFICE', pct: 52, icon: 'desk' },
-  ];
-
-  return (
-    <FadeScene bg={BG_DARK} dur={dur}>
-      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 130, paddingLeft: 60, paddingRight: 60 }}>
-        <p style={{ ...headline(58, '#EF4444'), marginBottom: 16 }}>WORST PERFORMERS</p>
-        <p style={{ ...headline(32, '#888'), marginBottom: 60 }}>CENTS BACK PER DOLLAR SPENT</p>
-
-        {cards.map((card, idx) => (
-          <div key={idx} style={{
-            background: '#1e1e1e',
-            border: '3px solid #333',
-            borderRadius: 20,
-            padding: '38px 55px',
-            width: '100%',
-            marginBottom: 38,
-            display: 'flex',
-            alignItems: 'center',
-            gap: 40,
-            transform: `scale(${cardSprings[idx]})`,
-          }}>
-            <svg width={96} height={96}>
-              {card.icon === 'sunroom' && (
-                <>
-                  <rect x="8" y="38" width="80" height="54" fill="#333" stroke="#666" strokeWidth="2" rx="4" />
-                  <polygon points="48,4 92,38 4,38" fill="#444" stroke="#666" strokeWidth="2" />
-                  <rect x="28" y="48" width="40" height="44" fill="#222" stroke="#888" strokeWidth="1.5" rx="2" />
-                  <line x1="48" y1="48" x2="48" y2="92" stroke="#888" strokeWidth="1.5" />
-                  <line x1="28" y1="70" x2="68" y2="70" stroke="#888" strokeWidth="1.5" />
-                </>
-              )}
-              {card.icon === 'bathtub' && (
-                <>
-                  <ellipse cx="48" cy="68" rx="40" ry="20" fill="#333" stroke="#666" strokeWidth="2" />
-                  <rect x="8" y="50" width="80" height="20" fill="#444" stroke="#666" strokeWidth="2" rx="4" />
-                  <rect x="12" y="30" width="12" height="24" fill="#555" stroke="#888" strokeWidth="2" rx="6" />
-                  <rect x="32" y="22" width="8" height="12" fill="#888" rx="4" />
-                  <rect x="28" y="22" width="16" height="6" fill="#888" rx="3" />
-                </>
-              )}
-              {card.icon === 'desk' && (
-                <>
-                  <rect x="8" y="38" width="80" height="54" fill="#333" stroke="#666" strokeWidth="2" rx="6" />
-                  <rect x="20" y="48" width="56" height="34" fill="#222" stroke="#888" strokeWidth="1.5" rx="3" />
-                  <rect x="28" y="8" width="40" height="30" fill="#444" stroke="#888" strokeWidth="1.5" rx="3" />
-                  <rect x="42" y="88" width="12" height="8" fill="#555" />
-                  <rect x="32" y="94" width="32" height="4" fill="#666" rx="2" />
-                  <circle cx="48" cy="23" r="4" fill={ACCENT} />
-                </>
-              )}
-            </svg>
-            <div style={{ flex: 1 }}>
-              <p style={{ ...headline(36, WHITE), margin: 0, textAlign: 'left' as const }}>{card.label}</p>
-            </div>
-            <div style={{ background: '#2a0000', border: '3px solid #EF4444', borderRadius: 16, padding: '18px 28px', textAlign: 'center' as const }}>
-              <p style={{ ...headline(68, '#EF4444'), margin: 0 }}>{card.pct}¢</p>
-              <p style={{ fontFamily: FONT, fontSize: 22, color: '#ccc', margin: 0 }}>BACK</p>
-            </div>
-          </div>
-        ))}
-      </AbsoluteFill>
-    </FadeScene>
-  );
-};
-
 const Scene4: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const titleSpring = spring({ frame, fps, config: { damping: 12, stiffness: 100 } });
-  const leftSpring = spring({ frame: Math.max(0, frame - 20), fps, config: { damping: 14, stiffness: 100 } });
-  const rightSpring = spring({ frame: Math.max(0, frame - 50), fps, config: { damping: 14, stiffness: 100 } });
-  const footerOp = interpolate(frame, [110, 140], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const titleY = interpolate(frame, [0, 30], [-80, 0], {
+    extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+    easing: Easing.out(Easing.quad),
+  });
+  const batteryFill = interpolate(frame, [30, 95], [0, 0.72], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const item1 = interpolate(frame, [75, 100], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const item2 = interpolate(frame, [105, 130], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const item3 = interpolate(frame, [135, 160], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  const fillW = Math.max(0, batteryFill * 224);
 
   return (
     <FadeScene bg={BG_LIGHT} dur={dur}>
-      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 120, paddingLeft: 60, paddingRight: 60 }}>
-        <p style={{ ...headline(52, BLACK), transform: `scale(${titleSpring})`, marginBottom: 14 }}>ONLY 2 BEAT 100%</p>
-        <p style={{ ...headline(34, '#888'), marginBottom: 70 }}>BEST RETURN ON INVESTMENT</p>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '80px 60px 60px' }}>
 
-        <div style={{ display: 'flex', gap: 55, width: '100%' }}>
-          <div style={{ flex: 1, background: BG_DARK, borderRadius: 24, padding: '50px 36px', display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${leftSpring})`, border: '4px solid #10B981' }}>
-            <svg width={260} height={200}>
-              <rect x="10" y="10" width="240" height="180" fill="#2a2a2a" stroke="#555" strokeWidth="3" rx="4" />
-              <rect x="15" y="15" width="230" height="38" fill="#333" stroke="#555" strokeWidth="1.5" rx="2" />
-              <rect x="15" y="58" width="230" height="38" fill="#333" stroke="#555" strokeWidth="1.5" rx="2" />
-              <rect x="15" y="101" width="230" height="38" fill="#333" stroke="#555" strokeWidth="1.5" rx="2" />
-              <rect x="15" y="144" width="230" height="40" fill="#333" stroke="#555" strokeWidth="1.5" rx="2" />
-              <rect x="40" y="22" width="45" height="24" fill="#4a7a9b" stroke="#888" strokeWidth="1" rx="3" />
-              <rect x="107" y="22" width="45" height="24" fill="#4a7a9b" stroke="#888" strokeWidth="1" rx="3" />
-              <rect x="174" y="22" width="45" height="24" fill="#4a7a9b" stroke="#888" strokeWidth="1" rx="3" />
-              <rect x="110" y="162" width="40" height="8" fill="#aaa" rx="4" />
-            </svg>
-            <p style={{ ...headline(42, WHITE), margin: '28px 0 10px' }}>GARAGE DOOR</p>
-            <p style={{ ...headline(76, '#10B981'), margin: 0 }}>103%</p>
-            <p style={{ fontFamily: FONT, fontSize: 28, color: '#aaa', margin: '8px 0 0' }}>RETURN</p>
-          </div>
-
-          <div style={{ flex: 1, background: BG_DARK, borderRadius: 24, padding: '50px 36px', display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${rightSpring})`, border: '4px solid #10B981' }}>
-            <svg width={260} height={200}>
-              <rect x="10" y="10" width="70" height="45" fill="#666" stroke="#888" strokeWidth="1.5" rx="3" />
-              <rect x="88" y="10" width="90" height="45" fill="#777" stroke="#888" strokeWidth="1.5" rx="3" />
-              <rect x="186" y="10" width="64" height="45" fill="#5a5a5a" stroke="#888" strokeWidth="1.5" rx="3" />
-              <rect x="10" y="63" width="100" height="40" fill="#6a6a6a" stroke="#888" strokeWidth="1.5" rx="3" />
-              <rect x="118" y="63" width="60" height="40" fill="#737373" stroke="#888" strokeWidth="1.5" rx="3" />
-              <rect x="186" y="63" width="64" height="40" fill="#606060" stroke="#888" strokeWidth="1.5" rx="3" />
-              <rect x="10" y="111" width="55" height="45" fill="#5e5e5e" stroke="#888" strokeWidth="1.5" rx="3" />
-              <rect x="73" y="111" width="85" height="45" fill="#6e6e6e" stroke="#888" strokeWidth="1.5" rx="3" />
-              <rect x="166" y="111" width="84" height="45" fill="#646464" stroke="#888" strokeWidth="1.5" rx="3" />
-              <rect x="10" y="164" width="110" height="30" fill="#6a6a6a" stroke="#888" strokeWidth="1.5" rx="3" />
-              <rect x="128" y="164" width="80" height="30" fill="#5a5a5a" stroke="#888" strokeWidth="1.5" rx="3" />
-              <rect x="216" y="164" width="34" height="30" fill="#707070" stroke="#888" strokeWidth="1.5" rx="3" />
-            </svg>
-            <p style={{ ...headline(42, WHITE), margin: '28px 0 10px' }}>STONE VENEER</p>
-            <p style={{ ...headline(76, '#10B981'), margin: 0 }}>102%</p>
-            <p style={{ fontFamily: FONT, fontSize: 28, color: '#aaa', margin: '8px 0 0' }}>RETURN</p>
-          </div>
+        <div style={{ transform: `translateY(${titleY}px)`, marginBottom: 44 }}>
+          <p style={{ ...headline(52, BLACK), marginBottom: 8 }}>RULE #3</p>
+          <p style={{ ...headline(44, ACCENT), marginBottom: 0 }}>BATTERY SOURCING</p>
         </div>
 
-        <p style={{ fontFamily: FONT, fontSize: 32, color: '#555', textAlign: 'center' as const, marginTop: 50, opacity: footerOp }}>
-          EVERYTHING ELSE IS A FINANCIAL LOSS
-        </p>
+        <svg width="300" height="160" viewBox="0 0 300 160" style={{ marginBottom: 32 }}>
+          <rect x="10" y="20" width="250" height="120" rx="14" fill="none" stroke={BLACK} strokeWidth="8" />
+          <rect x="260" y="58" width="28" height="44" rx="6" fill={BLACK} />
+          <rect x="18" y="28" width={fillW} height="104" rx="8" fill={ACCENT} />
+          <rect x="18" y="28" width={fillW} height="20" rx="4" fill="#EF4444" opacity={Math.min(1, batteryFill * 2)} />
+          <rect x="18" y="62" width={fillW} height="16" rx="0" fill="white" opacity={Math.min(0.4, batteryFill * 0.8)} />
+          <rect x="18" y="92" width={fillW} height="20" rx="0" fill="#EF4444" opacity={Math.min(1, batteryFill * 2)} />
+        </svg>
+
+        <p style={{ ...headline(34, BLACK), marginBottom: 36 }}>MUST BE NORTH AMERICAN-MADE</p>
+
+        <div style={{ width: '100%', maxWidth: 520 }}>
+          {([
+            { label: 'BATTERY COMPONENTS ≥ 50%', pass: true, opacity: item1 },
+            { label: 'CRITICAL MINERALS ≥ 40%', pass: true, opacity: item2 },
+            { label: 'MOST EVs STILL FAIL', pass: false, opacity: item3 },
+          ] as Array<{ label: string; pass: boolean; opacity: number }>).map((item, i) => (
+            <div key={i} style={{
+              opacity: item.opacity,
+              display: 'flex', alignItems: 'center', gap: 20,
+              background: item.pass ? '#d1fae5' : '#fee2e2',
+              borderRadius: 14, padding: '18px 24px', marginBottom: 18,
+            }}>
+              <svg width="40" height="40" viewBox="0 0 40 40">
+                {item.pass ? (
+                  <>
+                    <rect x="2" y="2" width="36" height="36" rx="6" fill="#10B981" />
+                    <polyline points="8,20 16,28 32,12" stroke="white" strokeWidth="4.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                  </>
+                ) : (
+                  <>
+                    <rect x="2" y="2" width="36" height="36" rx="6" fill="#EF4444" />
+                    <line x1="10" y1="10" x2="30" y2="30" stroke="white" strokeWidth="4.5" strokeLinecap="round" />
+                    <line x1="30" y1="10" x2="10" y2="30" stroke="white" strokeWidth="4.5" strokeLinecap="round" />
+                  </>
+                )}
+              </svg>
+              <p style={{ fontFamily: FONT, fontSize: 24, color: item.pass ? '#065f46' : '#991b1b', margin: 0 }}>{item.label}</p>
+            </div>
+          ))}
+        </div>
+
       </AbsoluteFill>
     </FadeScene>
   );
@@ -283,59 +101,195 @@ const Scene5: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const leftSpring = spring({ frame, fps, config: { damping: 14, stiffness: 100 } });
-  const rightSpring = spring({ frame: Math.max(0, frame - 30), fps, config: { damping: 14, stiffness: 100 } });
-  const footerOp = interpolate(frame, [110, 140], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const titleOpacity = interpolate(frame, [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const creditScale = spring({ frame: frame - 22, fps, config: { damping: 14, stiffness: 160 } });
+  const formOpacity = interpolate(frame, [65, 90], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const resultScale = spring({ frame: frame - 95, fps, config: { damping: 11, stiffness: 200 } });
+  const statOpacity = interpolate(frame, [145, 175], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
     <FadeScene bg={BG_DARK} dur={dur}>
-      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 130, paddingLeft: 60, paddingRight: 60 }}>
-        <p style={{ ...headline(52, ACCENT), marginBottom: 60 }}>THE PSYCHOLOGY TRAP</p>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 60px' }}>
 
-        <div style={{ display: 'flex', gap: 44, width: '100%', alignItems: 'center' }}>
-          <div style={{ flex: 1, background: '#0d1f10', border: '3px solid #10B981', borderRadius: 20, padding: '50px 28px', display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${leftSpring})` }}>
-            <svg width={180} height={260}>
-              <circle cx="90" cy="55" r="45" fill="#10B981" />
-              <path d="M50,110 Q90,95 130,110 L145,240 L35,240 Z" fill="#10B981" />
-              <path d="M50,130 Q20,170 30,210" stroke="#10B981" strokeWidth="22" strokeLinecap="round" fill="none" />
-              <path d="M130,130 Q160,170 150,210" stroke="#10B981" strokeWidth="22" strokeLinecap="round" fill="none" />
-              <path d="M74,65 Q90,82 106,65" stroke="#fff" strokeWidth="4" strokeLinecap="round" fill="none" />
-              <circle cx="77" cy="50" r="6" fill="#fff" />
-              <circle cx="103" cy="50" r="6" fill="#fff" />
-            </svg>
-            <p style={{ ...headline(32, '#10B981'), margin: '20px 0 0' }}>YOU LOVE IT</p>
-            <p style={{ fontFamily: FONT, fontSize: 26, color: '#aaa', textAlign: 'center' as const }}>PERSONAL ENJOYMENT</p>
-          </div>
-
-          <p style={{ ...headline(48, WHITE), flexShrink: 0 }}>VS</p>
-
-          <div style={{ flex: 1, background: '#1f0d0d', border: '3px solid #EF4444', borderRadius: 20, padding: '50px 28px', display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${rightSpring})` }}>
-            <svg width={160} height={260}>
-              <rect x="10" y="10" width="140" height="240" fill="#2a2a2a" stroke="#EF4444" strokeWidth="3" rx="12" />
-              <rect x="22" y="22" width="116" height="55" fill="#111" stroke="#555" strokeWidth="2" rx="8" />
-              <rect x="22" y="90" width="22" height="34" fill="#333" stroke="#555" strokeWidth="1" rx="4" />
-              <rect x="52" y="90" width="22" height="34" fill="#333" stroke="#555" strokeWidth="1" rx="4" />
-              <rect x="82" y="90" width="22" height="34" fill="#333" stroke="#555" strokeWidth="1" rx="4" />
-              <rect x="112" y="90" width="22" height="34" fill="#EF4444" stroke="#555" strokeWidth="1" rx="4" />
-              <rect x="22" y="132" width="22" height="34" fill="#333" stroke="#555" strokeWidth="1" rx="4" />
-              <rect x="52" y="132" width="22" height="34" fill="#333" stroke="#555" strokeWidth="1" rx="4" />
-              <rect x="82" y="132" width="22" height="34" fill="#333" stroke="#555" strokeWidth="1" rx="4" />
-              <rect x="112" y="132" width="22" height="34" fill="#333" stroke="#555" strokeWidth="1" rx="4" />
-              <rect x="22" y="174" width="22" height="34" fill="#333" stroke="#555" strokeWidth="1" rx="4" />
-              <rect x="52" y="174" width="22" height="34" fill="#333" stroke="#555" strokeWidth="1" rx="4" />
-              <rect x="82" y="174" width="22" height="34" fill="#333" stroke="#555" strokeWidth="1" rx="4" />
-              <rect x="112" y="174" width="22" height="34" fill="#333" stroke="#555" strokeWidth="1" rx="4" />
-              <rect x="22" y="230" width="116" height="8" fill="#EF4444" rx="4" />
-              <text x="130" y="60" textAnchor="end" fontSize={28} fill="#EF4444" fontFamily="Arial" fontWeight="bold">-$18K</text>
-            </svg>
-            <p style={{ ...headline(32, '#EF4444'), margin: '20px 0 0', textAlign: 'center' as const }}>BUYERS DON'T CARE</p>
-            <p style={{ fontFamily: FONT, fontSize: 26, color: '#aaa', textAlign: 'center' as const }}>FINANCIAL REALITY</p>
-          </div>
+        <div style={{ opacity: titleOpacity, marginBottom: 44 }}>
+          <p style={{ ...headline(44, WHITE), marginBottom: 8 }}>THE CATCH NOBODY SEES</p>
+          <p style={{ ...headline(38, ACCENT), marginBottom: 0 }}>IT'S NOT A REFUND</p>
         </div>
 
-        <p style={{ ...headline(42, WHITE), opacity: footerOp, marginTop: 50, textAlign: 'center' as const }}>
-          BOTH VALID — KNOW THE DIFFERENCE
-        </p>
+        <div style={{
+          transform: `scale(${creditScale})`,
+          background: '#1e1e1e',
+          border: `4px solid ${ACCENT}`,
+          borderRadius: 20,
+          padding: '24px 56px',
+          marginBottom: 28,
+        }}>
+          <p style={{ fontFamily: FONT, fontSize: 26, color: '#aaa', textAlign: 'center', margin: '0 0 8px' }}>YOU QUALIFY FOR</p>
+          <p style={{ ...headline(84, ACCENT), marginBottom: 0 }}>$7,500</p>
+        </div>
+
+        <div style={{ opacity: formOpacity, marginBottom: 28 }}>
+          <p style={{ fontFamily: FONT, fontSize: 30, color: WHITE, textAlign: 'center', margin: '0 0 16px' }}>BUT YOUR TAX BILL IS:</p>
+          <svg width="340" height="120" viewBox="0 0 340 120">
+            <rect x="10" y="10" width="320" height="100" rx="10" fill="#1e1e1e" stroke="#444" strokeWidth="2" />
+            <rect x="30" y="28" width="180" height="10" rx="4" fill="#333" />
+            <rect x="30" y="46" width="140" height="10" rx="4" fill="#333" />
+            <rect x="30" y="64" width="200" height="10" rx="4" fill="#333" />
+            <rect x="30" y="82" width="120" height="10" rx="4" fill="#333" />
+            <text x="288" y="85" fontFamily="Arial Black" fontSize="30" fill="#EF4444" textAnchor="middle">$0</text>
+          </svg>
+        </div>
+
+        <div style={{ transform: `scale(${resultScale})`, background: '#EF4444', borderRadius: 20, padding: '22px 56px', marginBottom: 32 }}>
+          <p style={{ ...headline(64, WHITE), marginBottom: 0 }}>CREDIT: $0</p>
+        </div>
+
+        <div style={{ opacity: statOpacity }}>
+          <p style={{ fontFamily: FONT, fontSize: 26, color: '#aaa', textAlign: 'center', margin: 0 }}>42% of Americans owe $0 in federal tax</p>
+        </div>
+
+      </AbsoluteFill>
+    </FadeScene>
+  );
+};
+
+const Scene2: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
+  const frame = useCurrentFrame();
+
+  const titleX = interpolate(frame, [0, 30], [-220, 0], {
+    extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+    easing: Easing.out(Easing.quad),
+  });
+
+  const bar1H = interpolate(frame, [30, 85], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const bar2H = interpolate(frame, [60, 115], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const xOpacity = interpolate(frame, [110, 140], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  const barMaxH = 300;
+
+  return (
+    <FadeScene bg={BG_LIGHT} dur={dur}>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '90px 60px 60px' }}>
+
+        <div style={{ transform: `translateX(${titleX}px)`, marginBottom: 60 }}>
+          <p style={{ ...headline(52, BLACK), marginBottom: 8 }}>RULE #1</p>
+          <p style={{ ...headline(48, ACCENT), marginBottom: 0 }}>INCOME TEST</p>
+        </div>
+
+        <div style={{ display: 'flex', gap: 80, alignItems: 'flex-end', marginBottom: 48 }}>
+
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+            <svg width="80" height="120" viewBox="0 0 80 120">
+              <circle cx="40" cy="22" r="20" fill="#333" />
+              <rect x="20" y="48" width="40" height="52" rx="8" fill="#333" />
+              <rect x="10" y="52" width="20" height="36" rx="6" fill="#333" />
+              <rect x="50" y="52" width="20" height="36" rx="6" fill="#333" />
+            </svg>
+            <p style={{ ...headline(28, BLACK), marginBottom: 0 }}>SINGLE</p>
+            <div style={{ width: 100, height: barMaxH, background: '#e0e0e0', borderRadius: 8, position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+              <div style={{ height: `${bar1H * 100}%`, background: ACCENT, borderRadius: 8 }} />
+              <div style={{ position: 'absolute', top: '33%', left: 0, right: 0, height: 4, background: '#EF4444' }} />
+            </div>
+            <p style={{ ...headline(36, '#EF4444'), marginBottom: 0 }}>$150K</p>
+            <p style={{ fontFamily: FONT, fontSize: 22, color: '#555', textAlign: 'center', margin: 0 }}>max income</p>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="35" cy="22" r="18" fill="#333" />
+              <rect x="17" y="46" width="36" height="48" rx="8" fill="#333" />
+              <rect x="7" y="50" width="18" height="34" rx="6" fill="#333" />
+              <rect x="49" y="50" width="18" height="34" rx="6" fill="#333" />
+              <circle cx="85" cy="22" r="18" fill="#555" />
+              <rect x="67" y="46" width="36" height="48" rx="8" fill="#555" />
+              <rect x="57" y="50" width="18" height="34" rx="6" fill="#555" />
+              <rect x="97" y="50" width="18" height="34" rx="6" fill="#555" />
+            </svg>
+            <p style={{ ...headline(28, BLACK), marginBottom: 0 }}>MARRIED</p>
+            <div style={{ width: 100, height: barMaxH, background: '#e0e0e0', borderRadius: 8, position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+              <div style={{ height: `${bar2H * 100}%`, background: ACCENT, borderRadius: 8 }} />
+              <div style={{ position: 'absolute', top: '33%', left: 0, right: 0, height: 4, background: '#EF4444' }} />
+            </div>
+            <p style={{ ...headline(36, '#EF4444'), marginBottom: 0 }}>$300K</p>
+            <p style={{ fontFamily: FONT, fontSize: 22, color: '#555', textAlign: 'center', margin: 0 }}>max income</p>
+          </div>
+
+        </div>
+
+        <div style={{ opacity: xOpacity }}>
+          <p style={{ ...headline(38, '#EF4444'), marginBottom: 0 }}>ABOVE LIMIT = DISQUALIFIED</p>
+        </div>
+
+      </AbsoluteFill>
+    </FadeScene>
+  );
+};
+
+const Scene3: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const titleOpacity = interpolate(frame, [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const car1Scale = spring({ frame: frame - 20, fps, config: { damping: 14, stiffness: 180 } });
+  const car2Scale = spring({ frame: frame - 60, fps, config: { damping: 14, stiffness: 180 } });
+  const xOpacity1 = interpolate(frame, [65, 95], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const xOpacity2 = interpolate(frame, [105, 135], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  return (
+    <FadeScene bg={BG_DARK} dur={dur}>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '80px 50px 60px' }}>
+
+        <div style={{ opacity: titleOpacity, marginBottom: 50 }}>
+          <p style={{ ...headline(52, WHITE), marginBottom: 8 }}>RULE #2</p>
+          <p style={{ ...headline(48, ACCENT), marginBottom: 0 }}>PRICE CAPS</p>
+        </div>
+
+        <div style={{ display: 'flex', gap: 48, justifyContent: 'center', width: '100%' }}>
+
+          <div style={{ transform: `scale(${car1Scale})`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
+            <svg width="260" height="150" viewBox="0 0 260 150">
+              <rect x="20" y="88" width="220" height="48" rx="12" fill="#3B82F6" />
+              <polygon points="60,88 88,42 172,42 200,88" fill="#3B82F6" />
+              <polygon points="70,83 93,48 128,48 128,83" fill="#1a2550" />
+              <polygon points="132,83 132,48 167,48 190,83" fill="#1a2550" />
+              <circle cx="68" cy="136" r="20" fill="#222" />
+              <circle cx="68" cy="136" r="11" fill="#444" />
+              <circle cx="192" cy="136" r="20" fill="#222" />
+              <circle cx="192" cy="136" r="11" fill="#444" />
+            </svg>
+            <p style={{ fontFamily: FONT, fontSize: 26, color: WHITE, textAlign: 'center', margin: 0 }}>SEDAN</p>
+            <div style={{ background: ACCENT, borderRadius: 14, padding: '14px 28px', textAlign: 'center' }}>
+              <p style={{ ...headline(44, BLACK), marginBottom: 4 }}>$55,000</p>
+              <p style={{ fontFamily: FONT, fontSize: 20, color: BLACK, margin: 0 }}>MAX MSRP</p>
+            </div>
+            <div style={{ opacity: xOpacity1, background: '#EF4444', borderRadius: 12, padding: '10px 20px' }}>
+              <p style={{ ...headline(26, WHITE), marginBottom: 0 }}>MOST TOO PRICEY</p>
+            </div>
+          </div>
+
+          <div style={{ transform: `scale(${car2Scale})`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
+            <svg width="260" height="150" viewBox="0 0 260 150">
+              <rect x="20" y="72" width="220" height="64" rx="12" fill="#8B5CF6" />
+              <rect x="38" y="30" width="184" height="46" rx="8" fill="#8B5CF6" />
+              <rect x="52" y="36" width="72" height="34" rx="4" fill="#1a0d35" />
+              <rect x="136" y="36" width="72" height="34" rx="4" fill="#1a0d35" />
+              <circle cx="68" cy="136" r="20" fill="#222" />
+              <circle cx="68" cy="136" r="11" fill="#444" />
+              <circle cx="192" cy="136" r="20" fill="#222" />
+              <circle cx="192" cy="136" r="11" fill="#444" />
+            </svg>
+            <p style={{ fontFamily: FONT, fontSize: 26, color: WHITE, textAlign: 'center', margin: 0 }}>TRUCK / SUV</p>
+            <div style={{ background: ACCENT, borderRadius: 14, padding: '14px 28px', textAlign: 'center' }}>
+              <p style={{ ...headline(44, BLACK), marginBottom: 4 }}>$80,000</p>
+              <p style={{ fontFamily: FONT, fontSize: 20, color: BLACK, margin: 0 }}>MAX MSRP</p>
+            </div>
+            <div style={{ opacity: xOpacity2, background: '#EF4444', borderRadius: 12, padding: '10px 20px' }}>
+              <p style={{ ...headline(26, WHITE), marginBottom: 0 }}>MOST TOO PRICEY</p>
+            </div>
+          </div>
+
+        </div>
+
       </AbsoluteFill>
     </FadeScene>
   );
@@ -345,44 +299,56 @@ const Scene6: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const boardSpring = spring({ frame, fps, config: { damping: 14, stiffness: 90 } });
-  const q1Op = interpolate(frame, [40, 70], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const q1Y = interpolate(frame, [40, 70], [30, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const q2Op = interpolate(frame, [80, 110], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const q2Y = interpolate(frame, [80, 110], [30, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const ctaOp = interpolate(frame, [140, 170], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const titleY = interpolate(frame, [0, 30], [-70, 0], {
+    extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+    easing: Easing.out(Easing.quad),
+  });
+
+  const item1Scale = spring({ frame: frame - 30, fps, config: { damping: 14, stiffness: 180 } });
+  const item2Scale = spring({ frame: frame - 65, fps, config: { damping: 14, stiffness: 180 } });
+  const item3Scale = spring({ frame: frame - 100, fps, config: { damping: 14, stiffness: 180 } });
+  const finalScale = spring({ frame: frame - 145, fps, config: { damping: 10, stiffness: 220 } });
+
+  const checklistItems = [
+    { text: 'CHECK IRS.GOV QUALIFIED VEHICLE LIST', scale: item1Scale },
+    { text: 'VERIFY INCOME IS UNDER LIMIT', scale: item2Scale },
+    { text: 'ASK ABOUT POINT-OF-SALE DISCOUNT', scale: item3Scale },
+  ];
 
   return (
     <FadeScene bg={BG_LIGHT} dur={dur}>
-      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 130, paddingLeft: 80, paddingRight: 80 }}>
-        <p style={{ ...headline(52, BLACK), marginBottom: 60 }}>BEFORE YOU REMODEL</p>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '80px 60px 60px' }}>
 
-        <div style={{ background: WHITE, border: '4px solid #333', borderRadius: 20, padding: '70px 65px 60px', width: '100%', position: 'relative' as const, transform: `scale(${boardSpring})`, boxShadow: '0 12px 40px rgba(0,0,0,0.12)' }}>
-          <div style={{ position: 'absolute' as const, top: -28, left: '50%', transform: 'translateX(-50%)', background: '#888', width: 120, height: 48, borderRadius: '12px 12px 0 0' }} />
-          <div style={{ position: 'absolute' as const, top: -12, left: '50%', transform: 'translateX(-50%)', background: '#bbb', width: 60, height: 24, borderRadius: 12 }} />
+        <div style={{ transform: `translateY(${titleY}px)`, marginBottom: 44 }}>
+          <p style={{ ...headline(52, BLACK), marginBottom: 8 }}>DO THIS FIRST</p>
+          <p style={{ ...headline(42, ACCENT), marginBottom: 0 }}>BEFORE YOU BUY</p>
+        </div>
 
-          <div style={{ opacity: q1Op, transform: `translateY(${q1Y}px)`, display: 'flex', alignItems: 'flex-start', gap: 28, marginBottom: 55 }}>
-            <div style={{ width: 60, height: 60, background: ACCENT, borderRadius: 12, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontFamily: FONT, fontSize: 30, color: WHITE, fontWeight: 'bold' }}>1</span>
+        <div style={{ width: '100%', maxWidth: 560, marginBottom: 44 }}>
+          {checklistItems.map((item, i) => (
+            <div key={i} style={{
+              transform: `scale(${item.scale})`,
+              display: 'flex', alignItems: 'center', gap: 20,
+              background: '#f0fdf4', border: '3px solid #10B981',
+              borderRadius: 16, padding: '20px 24px', marginBottom: 20,
+            }}>
+              <svg width="40" height="40" viewBox="0 0 40 40">
+                <rect x="2" y="2" width="36" height="36" rx="6" fill="#10B981" />
+                <polyline points="8,20 16,28 32,12" stroke="white" strokeWidth="4.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <p style={{ fontFamily: FONT, fontSize: 22, color: '#065f46', margin: 0, lineHeight: 1.3 }}>{item.text}</p>
             </div>
-            <p style={{ fontFamily: FONT, fontSize: 36, color: BLACK, margin: 0, lineHeight: 1.3 }}>
-              WILL YOU STAY LONG ENOUGH TO ENJOY THIS?
-            </p>
-          </div>
+          ))}
+        </div>
 
-          <div style={{ opacity: q2Op, transform: `translateY(${q2Y}px)`, display: 'flex', alignItems: 'flex-start', gap: 28 }}>
-            <div style={{ width: 60, height: 60, background: ACCENT, borderRadius: 12, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontFamily: FONT, fontSize: 30, color: WHITE, fontWeight: 'bold' }}>2</span>
-            </div>
-            <p style={{ fontFamily: FONT, fontSize: 36, color: BLACK, margin: 0, lineHeight: 1.3 }}>
-              CAN YOU AFFORD TO NEVER SEE THAT MONEY AGAIN?
-            </p>
+        <div style={{ transform: `scale(${finalScale})`, textAlign: 'center' }}>
+          <p style={{ ...headline(100, '#10B981'), marginBottom: 8 }}>$7,500</p>
+          <p style={{ ...headline(38, BLACK), marginBottom: 24 }}>COULD BE YOURS</p>
+          <div style={{ background: BLACK, borderRadius: 50, padding: '16px 44px' }}>
+            <p style={{ ...headline(28, WHITE), marginBottom: 0 }}>FOLLOW FOR MORE MONEY TRAPS</p>
           </div>
         </div>
 
-        <div style={{ marginTop: 70, opacity: ctaOp, background: ACCENT, borderRadius: 20, padding: '40px 80px' }}>
-          <p style={{ ...headline(46, WHITE), margin: 0 }}>RUN THE NUMBERS FIRST</p>
-        </div>
       </AbsoluteFill>
     </FadeScene>
   );
@@ -402,3 +368,62 @@ export default function DAILY() {
     </AbsoluteFill>
   );
 }
+
+const Scene1: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const carX = interpolate(frame, [0, 45], [-500, 0], {
+    extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+    easing: Easing.out(Easing.cubic),
+  });
+
+  const creditScale = spring({ frame: frame - 55, fps, config: { damping: 12, stiffness: 180 } });
+
+  const statY = interpolate(frame, [90, 120], [120, 0], {
+    extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+    easing: Easing.out(Easing.cubic),
+  });
+  const statOpacity = interpolate(frame, [90, 120], [0, 1], {
+    extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+  });
+
+  return (
+    <FadeScene bg={BG_DARK} dur={dur}>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 60px' }}>
+
+        <p style={{ ...headline(54, WHITE), marginBottom: 32 }}>EV TAX CREDIT</p>
+
+        <svg width="560" height="260" viewBox="0 0 560 260" style={{ transform: `translateX(${carX}px)`, marginBottom: 36, overflow: 'visible' }}>
+          <rect x="40" y="140" width="480" height="80" rx="18" fill={ACCENT} />
+          <polygon points="140,140 182,68 378,68 420,140" fill={ACCENT} />
+          <polygon points="158,135 192,80 268,80 268,135" fill="#1a1a2e" />
+          <polygon points="276,135 276,80 368,80 400,135" fill="#1a1a2e" />
+          <circle cx="145" cy="220" r="38" fill="#222" />
+          <circle cx="145" cy="220" r="22" fill="#444" />
+          <circle cx="415" cy="220" r="38" fill="#222" />
+          <circle cx="415" cy="220" r="22" fill="#444" />
+          <polygon points="275,88 262,120 272,120 259,152 284,112 274,112" fill="white" />
+        </svg>
+
+        <div style={{
+          transform: `scale(${creditScale})`,
+          background: WHITE,
+          borderRadius: 24,
+          padding: '24px 56px',
+          marginBottom: 44,
+          boxShadow: `0 0 40px ${ACCENT}66`,
+        }}>
+          <p style={{ ...headline(84, ACCENT), marginBottom: 4 }}>$7,500</p>
+          <p style={{ ...headline(28, BLACK), marginBottom: 0 }}>FEDERAL TAX CREDIT</p>
+        </div>
+
+        <div style={{ transform: `translateY(${statY}px)`, opacity: statOpacity, textAlign: 'center' }}>
+          <p style={{ ...headline(108, '#EF4444'), marginBottom: 8 }}>68%</p>
+          <p style={{ ...headline(44, WHITE), marginBottom: 0 }}>QUALIFY FOR $0</p>
+        </div>
+
+      </AbsoluteFill>
+    </FadeScene>
+  );
+};

@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "You just dropped forty-five grand on a kitchen remodel. Here's what most homeowners never find out until closing day — you're only getting back about twenty-seven thousand of it.",
-    "visual": "SVG kitchen with upper cabinets, countertop, sink, and stove on dark background. '$45,000 SPENT' pill slides in from right. Down arrow animates down. '$27,000 BACK' counter counts up. 'LOST: $18,000' in red fades in.",
-    "accent_color": "orange"
+    "narration": "You spotted '$7,500 tax credit' on that EV sticker and started calculating. Here's the thing — 68% of buyers walk away with absolutely nothing.",
+    "visual": "EV car silhouette SVG drives in from the left. A white sticker badge pops in showing '$7,500 FEDERAL TAX CREDIT'. Then a large red '68%' counter appears below with 'QUALIFY FOR $0' text.",
+    "accent_color": "amber"
   },
   {
     "scene": 2,
-    "narration": "Americans spend over five hundred billion dollars a year renovating their homes, convinced they're building equity. But the construction industry's own annual data tells a very different story.",
-    "visual": "Light background. Title 'WHAT YOU ACTUALLY GET BACK'. Animated horizontal bar chart: five renovation types with their return percentages, bars growing left to right. Each row labeled with cents returned per dollar.",
-    "accent_color": "orange"
+    "narration": "Number one is an income test. Single filers over $150,000 and married couples over $300,000 are completely disqualified — no matter what car they buy.",
+    "visual": "RULE #1 / INCOME TEST title. Two person silhouettes side by side — single vs married — each with an amber income bar growing upward. A red threshold line marks the cutoff. '$150K' and '$300K' labels in red appear below each bar.",
+    "accent_color": "amber"
   },
   {
     "scene": 3,
-    "narration": "The worst performers? A sunroom addition returns just forty-nine cents on the dollar. A luxury bathroom remodel loses almost sixty percent. And that home office addition most popular since 2020? Fifty-two percent.",
-    "visual": "Dark background. Three stacked cards: house SVG for sunroom, bathtub SVG for luxury bath, monitor/desk SVG for home office. Each card shows the renovation name and a large red cent-per-dollar figure.",
-    "accent_color": "orange"
+    "narration": "Number two: price caps. Sedans top out at $55,000, trucks and SUVs at $80,000. Most popular models are priced just above those cutoffs on purpose.",
+    "visual": "RULE #2 / PRICE CAPS title on dark background. Two car outlines spring in side by side — a blue sedan and a purple SUV. Each has an amber price badge showing the MSRP cap. A red 'MOST TOO PRICEY' pill appears under each.",
+    "accent_color": "amber"
   },
   {
     "scene": 4,
-    "narration": "Only two improvements consistently return over a hundred percent. Number one: replacing your garage door. Number two: adding stone veneer to your exterior. That's literally it — everything else is a loss.",
-    "visual": "Light background. Two large side-by-side cards on dark panels. Left: SVG garage door with panel lines and windows showing '103%' in green. Right: SVG stone wall pattern showing '102%' in green. Both spring in.",
-    "accent_color": "orange"
+    "narration": "Number three is battery sourcing. Parts need to come from North America — and right now only a handful of EVs actually pass that test.",
+    "visual": "RULE #3 / BATTERY SOURCING title. A large battery icon SVG fills with amber as a progress animation. Below, a checklist appears item by item: 'BATTERY COMPONENTS ≥ 50%' (green check), 'CRITICAL MINERALS ≥ 40%' (green check), 'MOST EVs STILL FAIL' (red X).",
+    "accent_color": "amber"
   },
   {
     "scene": 5,
-    "narration": "Here's the trap your brain falls into — you renovate for yourself, not for future buyers. That's completely valid if you plan to stay. But millions of homeowners treat personal enjoyment as a guaranteed financial return.",
-    "visual": "Dark background. Split panel: left side shows a person silhouette (circle head, body shape) with happy expression labeled 'YOU LOVE IT'. Right side shows a calculator SVG with '-$18K' on display labeled 'BUYERS DON'T CARE'.",
-    "accent_color": "orange"
+    "narration": "Even if you clear every hurdle, the credit only offsets taxes you owe. Zero federal tax bill means zero credit — it's not a refund check.",
+    "visual": "THE CATCH NOBODY SEES title. An amber '$7,500' credit badge pops in. Below, a simplified tax form SVG shows 'YOU OWE: $0'. A red 'CREDIT: $0' result badge springs in. Bottom stat: '42% of Americans owe $0 in federal tax'.",
+    "accent_color": "amber"
   },
   {
     "scene": 6,
-    "narration": "Before your next remodel, run two checks: will you stay long enough to enjoy it, and can you afford to never see that money again? Answer both honestly — that's how you stop confusing home comfort with home equity.",
-    "visual": "Light background. Large clipboard SVG with clip at top. Two numbered questions appear with spring animations. Bold orange 'RUN THE NUMBERS FIRST' button at bottom fades in.",
-    "accent_color": "orange"
+    "narration": "Before buying any EV, check IRS.gov's qualified vehicle list and run your income numbers first. Five minutes of homework could make or break your $7,500. Follow for more.",
+    "visual": "DO THIS FIRST / BEFORE YOU BUY title on light background. Three checklist items spring in one by one with green checkboxes. A large '$7,500 COULD BE YOURS' in green springs in at the bottom with a 'FOLLOW FOR MORE MONEY TRAPS' pill.",
+    "accent_color": "amber"
   }
 ]
