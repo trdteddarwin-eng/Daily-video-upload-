@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "You spotted '$7,500 tax credit' on that EV sticker and started calculating. Here's the thing — 68% of buyers walk away with absolutely nothing.",
-    "visual": "EV car silhouette SVG drives in from the left. A white sticker badge pops in showing '$7,500 FEDERAL TAX CREDIT'. Then a large red '68%' counter appears below with 'QUALIFY FOR $0' text.",
-    "accent_color": "amber"
+    "narration": "Most people think December 31st is the IRA contribution deadline. It's not — and that one false belief is quietly costing millions of Americans nearly half a million dollars.",
+    "visual": "Dark background. Person silhouette hunched over laptop, stressed. Calendar page showing DECEMBER 31 circled in red. Giant red X slashes through it. Then green April 15 pops in with a checkmark. Headline springs in: THE IRA DEADLINE LIE",
+    "accent_color": "green"
   },
   {
     "scene": 2,
-    "narration": "Number one is an income test. Single filers over $150,000 and married couples over $300,000 are completely disqualified — no matter what car they buy.",
-    "visual": "RULE #1 / INCOME TEST title. Two person silhouettes side by side — single vs married — each with an amber income bar growing upward. A red threshold line marks the cutoff. '$150K' and '$300K' labels in red appear below each bar.",
-    "accent_color": "amber"
+    "narration": "The IRS actually gives you until April 15th to fund last year's IRA. For 2026, that's one hundred and five extra days after December comes and goes.",
+    "visual": "Light background. Horizontal timeline from Dec 31 to April 15 with an arrow. Counter animates up to 105. Big bold number 105 DAYS in green. IRA jar icon on right side.",
+    "accent_color": "green"
   },
   {
     "scene": 3,
-    "narration": "Number two: price caps. Sedans top out at $55,000, trucks and SUVs at $80,000. Most popular models are priced just above those cutoffs on purpose.",
-    "visual": "RULE #2 / PRICE CAPS title on dark background. Two car outlines spring in side by side — a blue sedan and a purple SUV. Each has an amber price badge showing the MSRP cap. A red 'MOST TOO PRICEY' pill appears under each.",
-    "accent_color": "amber"
+    "narration": "Here's the thing — your 401k and HSA deadlines DO reset on January 1st. IRA doesn't. That confusion wipes out one in three would-be contributions every single year.",
+    "visual": "Dark background. Three boxes side by side: 401k labeled JAN 1 (grayed out), HSA labeled JAN 1 (grayed out), IRA labeled APR 15 (bright green, glowing). Headline: NOT ALL THE SAME",
+    "accent_color": "green"
   },
   {
     "scene": 4,
-    "narration": "Number three is battery sourcing. Parts need to come from North America — and right now only a handful of EVs actually pass that test.",
-    "visual": "RULE #3 / BATTERY SOURCING title. A large battery icon SVG fills with amber as a progress animation. Below, a checklist appears item by item: 'BATTERY COMPONENTS ≥ 50%' (green check), 'CRITICAL MINERALS ≥ 40%' (green check), 'MOST EVs STILL FAIL' (red X).",
-    "accent_color": "amber"
+    "narration": "Skip your IRA just once — no big deal, right? Miss twenty-five years at seven thousand a year, and that's four hundred and fifty thousand dollars gone forever.",
+    "visual": "Light background. Bar chart with 25 bars growing progressively taller, each bar a year. Final bar labeled $450K in green. Total lost amount counter sweeps up. Headline: THE REAL COST",
+    "accent_color": "green"
   },
   {
     "scene": 5,
-    "narration": "Even if you clear every hurdle, the credit only offsets taxes you owe. Zero federal tax bill means zero credit — it's not a refund check.",
-    "visual": "THE CATCH NOBODY SEES title. An amber '$7,500' credit badge pops in. Below, a simplified tax form SVG shows 'YOU OWE: $0'. A red 'CREDIT: $0' result badge springs in. Bottom stat: '42% of Americans owe $0 in federal tax'.",
-    "accent_color": "amber"
+    "narration": "Here's what's wild — the average tax refund is thirty-one hundred dollars. With the real April 15th deadline, your refund practically funds your IRA automatically.",
+    "visual": "Dark background. Tax refund check SVG showing $3,100 animates in from left. Arrow pulses toward IRA piggy bank on right. Text: YOUR REFUND = HALF AN IRA. April 15 date glows green underneath.",
+    "accent_color": "green"
   },
   {
     "scene": 6,
-    "narration": "Before buying any EV, check IRS.gov's qualified vehicle list and run your income numbers first. Five minutes of homework could make or break your $7,500. Follow for more.",
-    "visual": "DO THIS FIRST / BEFORE YOU BUY title on light background. Three checklist items spring in one by one with green checkboxes. A large '$7,500 COULD BE YOURS' in green springs in at the bottom with a 'FOLLOW FOR MORE MONEY TRAPS' pill.",
-    "accent_color": "amber"
+    "narration": "Don't panic if December hit and you haven't funded your IRA yet. You've still got until April 15th — one hundred and five more days. Share this with someone who thinks it's already too late.",
+    "visual": "Light background. Phone screen showing IRA account app. Calendar page with April 15, 2027 circled in green with a checkmark. 105 DAYS badge pulsing. CTA: SHARE THIS. FUND IT.",
+    "accent_color": "green"
   }
 ]
