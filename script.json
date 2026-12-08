@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "Most people think December 31st is the IRA contribution deadline. It's not — and that one false belief is quietly costing millions of Americans nearly half a million dollars.",
-    "visual": "Dark background. Person silhouette hunched over laptop, stressed. Calendar page showing DECEMBER 31 circled in red. Giant red X slashes through it. Then green April 15 pops in with a checkmark. Headline springs in: THE IRA DEADLINE LIE",
-    "accent_color": "green"
+    "narration": "Every time you swipe your grocery loyalty card, you're making a deal you never read. That little card is worth way more to them than it is to you.",
+    "visual": "Person silhouette at checkout counter scanning a loyalty card; animated red data dots float upward from the card into the air; dark background with ACCENT red glow on the card",
+    "accent_color": "red"
   },
   {
     "scene": 2,
-    "narration": "The IRS actually gives you until April 15th to fund last year's IRA. For 2026, that's one hundred and five extra days after December comes and goes.",
-    "visual": "Light background. Horizontal timeline from Dec 31 to April 15 with an arrow. Counter animates up to 105. Big bold number 105 DAYS in green. IRA jar icon on right side.",
-    "accent_color": "green"
+    "narration": "Your store logs everything — the antacids, the pregnancy tests, the pain meds. Over years, that list tells them a lot about your health.",
+    "visual": "Light background with grocery items (wine bottle, antacid box, pregnancy test stick, pill bottle) appearing one by one on a list with tracking dots; each item springs in with an animation",
+    "accent_color": "red"
   },
   {
     "scene": 3,
-    "narration": "Here's the thing — your 401k and HSA deadlines DO reset on January 1st. IRA doesn't. That confusion wipes out one in three would-be contributions every single year.",
-    "visual": "Dark background. Three boxes side by side: 401k labeled JAN 1 (grayed out), HSA labeled JAN 1 (grayed out), IRA labeled APR 15 (bright green, glowing). Headline: NOT ALL THE SAME",
-    "accent_color": "green"
+    "narration": "Most major grocery chains sell that purchase history to data brokers. Those brokers then sell your profile to insurance companies and advertisers.",
+    "visual": "Dark background showing three entities connected by animated arrows: grocery store building on left, data broker figure in center, insurance building on right; data dots travel along arrows",
+    "accent_color": "red"
   },
   {
     "scene": 4,
-    "narration": "Skip your IRA just once — no big deal, right? Miss twenty-five years at seven thousand a year, and that's four hundred and fifty thousand dollars gone forever.",
-    "visual": "Light background. Bar chart with 25 bars growing progressively taller, each bar a year. Final bar labeled $450K in green. Total lost amount counter sweeps up. Headline: THE REAL COST",
-    "accent_color": "green"
+    "narration": "That data can quietly factor into your life insurance and loan rates. And you'll never know why they went up.",
+    "visual": "Light background with an insurance policy card; a premium counter animates from $280 upward to $420 per month; an annotation arrow with 'GROCERY DATA' label points at the rising number",
+    "accent_color": "red"
   },
   {
     "scene": 5,
-    "narration": "Here's what's wild — the average tax refund is thirty-one hundred dollars. With the real April 15th deadline, your refund practically funds your IRA automatically.",
-    "visual": "Dark background. Tax refund check SVG showing $3,100 animates in from left. Arrow pulses toward IRA piggy bank on right. Text: YOUR REFUND = HALF AN IRA. April 15 date glows green underneath.",
-    "accent_color": "green"
+    "narration": "Here's the brutal math. Your grocery data is worth $312 a year to them. Your loyalty discounts are worth maybe $60.",
+    "visual": "Dark background with an animated balance scale tilting heavily to the left; left pan labeled $312 (data value) drops low, right pan labeled $60 (savings) rises high; '5-TO-1 RIPOFF' text appears",
+    "accent_color": "red"
   },
   {
     "scene": 6,
-    "narration": "Don't panic if December hit and you haven't funded your IRA yet. You've still got until April 15th — one hundred and five more days. Share this with someone who thinks it's already too late.",
-    "visual": "Light background. Phone screen showing IRA account app. Calendar page with April 15, 2027 circled in green with a checkmark. 105 DAYS badge pulsing. CTA: SHARE THIS. FUND IT.",
-    "accent_color": "green"
+    "narration": "The fix is easy. Use a throwaway email and a fake name when you sign up. You still get the discounts — they never get your real data.",
+    "visual": "Light background showing a loyalty card signup form; animated typing of a fake email address in the email field; a shield icon springs in with a checkmark; CTA text appears at bottom",
+    "accent_color": "red"
   }
 ]
