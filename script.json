@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "Every time you swipe your grocery loyalty card, you're making a deal you never read. That little card is worth way more to them than it is to you.",
-    "visual": "Person silhouette at checkout counter scanning a loyalty card; animated red data dots float upward from the card into the air; dark background with ACCENT red glow on the card",
+    "narration": "There's money in your benefits account with your name on it. And in exactly 22 days, your employer legally takes every dollar of it back.",
+    "visual": "Dark background. Piggy bank with crack lines (breaking open). Large red badge '22 DAYS UNTIL IT'S GONE'. Dollar bills falling behind it.",
     "accent_color": "red"
   },
   {
     "scene": 2,
-    "narration": "Your store logs everything — the antacids, the pregnancy tests, the pain meds. Over years, that list tells them a lot about your health.",
-    "visual": "Light background with grocery items (wine bottle, antacid box, pregnancy test stick, pill bottle) appearing one by one on a list with tracking dots; each item springs in with an animation",
+    "narration": "It's your Flexible Spending Account — your FSA. The average worker has $1,037 sitting unspent right now. Wild, right? Over $400 million gets forfeited every single year.",
+    "visual": "Light background. FSA credit card graphic springs in. '$1,037' counter counting up from zero. Red banner '$400 MILLION FORFEITED TO EMPLOYERS EVERY YEAR'.",
     "accent_color": "red"
   },
   {
     "scene": 3,
-    "narration": "Most major grocery chains sell that purchase history to data brokers. Those brokers then sell your profile to insurance companies and advertisers.",
-    "visual": "Dark background showing three entities connected by animated arrows: grocery store building on left, data broker figure in center, insurance building on right; data dots travel along arrows",
+    "narration": "And here's the part nobody tells you — FSA covers way more than doctor visits. Number one: glasses or contacts. Number two: dental cleanings. Number three: even a massage if you get a prescription.",
+    "visual": "Dark background. Three items appearing with spring animation: eyeglasses icon labeled '1 GLASSES & CONTACTS', tooth icon labeled '2 DENTAL & VISION', massage person labeled '3 MASSAGE THERAPY'. Each with 'FSA ELIGIBLE' checkmark.",
     "accent_color": "red"
   },
   {
     "scene": 4,
-    "narration": "That data can quietly factor into your life insurance and loan rates. And you'll never know why they went up.",
-    "visual": "Light background with an insurance policy card; a premium counter animates from $280 upward to $420 per month; an annotation arrow with 'GROCERY DATA' label points at the rising number",
+    "narration": "Some plans let you roll money over or give you a grace period — but most don't. Fifty-five percent of FSA accounts still have leftover money at year-end. If yours doesn't roll over, every dollar is gone at midnight.",
+    "visual": "Light background. December 2026 calendar with day 31 circled in red. Piggy bank with padlock over coin slot. '55%' stat badge slides in at bottom.",
     "accent_color": "red"
   },
   {
     "scene": 5,
-    "narration": "Here's the brutal math. Your grocery data is worth $312 a year to them. Your loyalty discounts are worth maybe $60.",
-    "visual": "Dark background with an animated balance scale tilting heavily to the left; left pan labeled $312 (data value) drops low, right pan labeled $60 (savings) rises high; '5-TO-1 RIPOFF' text appears",
+    "narration": "You can order glasses online and get them before the 31st. Stock up on FSA-eligible items at the drugstore today. Same-day spending is real and it's completely allowed.",
+    "visual": "Dark background. Person silhouette at laptop ordering online. Three FSA-eligible items appear: bandages, sunscreen SPF 50, contact lens solution. Each labeled 'FSA ELIGIBLE'.",
     "accent_color": "red"
   },
   {
     "scene": 6,
-    "narration": "The fix is easy. Use a throwaway email and a fake name when you sign up. You still get the discounts — they never get your real data.",
-    "visual": "Light background showing a loyalty card signup form; animated typing of a fake email address in the email field; a shield icon springs in with a checkmark; CTA text appears at bottom",
+    "narration": "Open your benefits portal right now and check your balance. Twenty-two days is enough time — but only if you start today. Don't let your employer keep your own money.",
+    "visual": "Light background. Phone mockup showing FSA portal with '$1,037' balance, red warning 'EXPIRES DEC 31', 'SPEND NOW' button. Pulsing red CTA badge '22 DAYS LEFT' at bottom.",
     "accent_color": "red"
   }
 ]
