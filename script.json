@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "There's money in your benefits account with your name on it. And in exactly 22 days, your employer legally takes every dollar of it back.",
-    "visual": "Dark background. Piggy bank with crack lines (breaking open). Large red badge '22 DAYS UNTIL IT'S GONE'. Dollar bills falling behind it.",
-    "accent_color": "red"
+    "narration": "Your coworker just got a secret pay raise this December — no promotion, no review. It's a tax quirk that kicks in for anyone earning over $183,000.",
+    "visual": "Person silhouette with arms raised in celebration, money coins raining down. Large '$183,000 WAGE CAP' text slides up from bottom. Title 'THE SECRET DECEMBER PAY RAISE' in white and blue.",
+    "accent_color": "blue"
   },
   {
     "scene": 2,
-    "narration": "It's your Flexible Spending Account — your FSA. The average worker has $1,037 sitting unspent right now. Wild, right? Over $400 million gets forfeited every single year.",
-    "visual": "Light background. FSA credit card graphic springs in. '$1,037' counter counting up from zero. Red banner '$400 MILLION FORFEITED TO EMPLOYERS EVERY YEAR'.",
-    "accent_color": "red"
+    "narration": "Here's how it works. There's a 6.2% Social Security tax on every paycheck — but it completely stops once you've earned $183,000 for the year.",
+    "visual": "Animated pay stub showing deduction lines including 'SOCIAL SECURITY 6.2%' highlighted in blue. A red STOP sign springs in below the stub with 'STOPS AT $183,000' text.",
+    "accent_color": "blue"
   },
   {
     "scene": 3,
-    "narration": "And here's the part nobody tells you — FSA covers way more than doctor visits. Number one: glasses or contacts. Number two: dental cleanings. Number three: even a massage if you get a prescription.",
-    "visual": "Dark background. Three items appearing with spring animation: eyeglasses icon labeled '1 GLASSES & CONTACTS', tooth icon labeled '2 DENTAL & VISION', massage person labeled '3 MASSAGE THERAPY'. Each with 'FSA ELIGIBLE' checkmark.",
-    "accent_color": "red"
+    "narration": "So someone making $220K hits that limit around October. After that, their take-home jumps by over $1,100 each month — right through December.",
+    "visual": "12 monthly bars (Jan–Dec) growing upward. October through December bars are taller with a green bonus section on top labeled '+$1,100/mo TAKE-HOME BOOST'. Dashed cap line at October.",
+    "accent_color": "blue"
   },
   {
     "scene": 4,
-    "narration": "Some plans let you roll money over or give you a grace period — but most don't. Fifty-five percent of FSA accounts still have leftover money at year-end. If yours doesn't roll over, every dollar is gone at midnight.",
-    "visual": "Light background. December 2026 calendar with day 31 circled in red. Piggy bank with padlock over coin slot. '55%' stat badge slides in at bottom.",
-    "accent_color": "red"
+    "narration": "Meanwhile, you pay that 6.2% on every single dollar all year long. No cap, no break — the whole 6.2% from January straight through December.",
+    "visual": "Two person silhouettes side by side — '$60K EARNER' with a red bar filling 100%, and '$220K EARNER' with red bar stopping at the cap and a green FREE badge on top.",
+    "accent_color": "blue"
   },
   {
     "scene": 5,
-    "narration": "You can order glasses online and get them before the 31st. Stock up on FSA-eligible items at the drugstore today. Same-day spending is real and it's completely allowed.",
-    "visual": "Dark background. Person silhouette at laptop ordering online. Three FSA-eligible items appear: bandages, sunscreen SPF 50, contact lens solution. Each labeled 'FSA ELIGIBLE'.",
-    "accent_color": "red"
+    "narration": "When Social Security launched, this cap covered 90% of all wages. Today it only covers 83% — meaning high earners fund a smaller share every single decade.",
+    "visual": "Two animated progress arcs side by side. Left arc fills to 90% labeled '1935 WHEN SS BEGAN', right fills to 83% labeled 'TODAY'. Blue and red arcs, shrinking coverage visible.",
+    "accent_color": "blue"
   },
   {
     "scene": 6,
-    "narration": "Open your benefits portal right now and check your balance. Twenty-two days is enough time — but only if you start today. Don't let your employer keep your own money.",
-    "visual": "Light background. Phone mockup showing FSA portal with '$1,037' balance, red warning 'EXPIRES DEC 31', 'SPEND NOW' button. Pulsing red CTA badge '22 DAYS LEFT' at bottom.",
-    "accent_color": "red"
+    "narration": "Now you know. Share this with someone who thinks the tax code is fair — and follow for more money secrets they don't want you to find out.",
+    "visual": "Bold 'NOW YOU KNOW.' text. Phone icon with share arrow, plus-follow badge. Bottom banner 'FOLLOW FOR DAILY MONEY FACTS' in blue on dark card.",
+    "accent_color": "blue"
   }
 ]
