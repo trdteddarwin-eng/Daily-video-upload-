@@ -3,7 +3,7 @@ import { AbsoluteFill, Series, useCurrentFrame, useVideoConfig, interpolate, spr
 
 const BG_DARK = '#121212';
 const BG_LIGHT = '#F5F5F5';
-const ACCENT = '#3B82F6';
+const ACCENT = '#EF4444';
 const WHITE = '#F5F5F5';
 const BLACK = '#121212';
 const FONT = '"Arial Black", "Helvetica Neue", Arial, sans-serif';
@@ -27,372 +27,441 @@ const FadeScene: React.FC<{ children: React.ReactNode; bg: string; dur: number }
   return <AbsoluteFill style={{ background: bg, opacity }}>{children}</AbsoluteFill>;
 };
 
-// ─── SCENES ────────────────────────────────────────────────────────────────
-// Scene 1: Hook — secret December pay raise, $183K wage cap
+// ─── SCENE 1 ────────────────────────────────────────────────────────────────
+// Visual: Phone budget app — shopping bar in red, alert icon, text slides up
 const Scene1: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const personScale = spring({ frame, fps, config: { damping: 12, stiffness: 180 } });
-  const titleOpacity = interpolate(frame, [20, 55], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const capSlide = interpolate(frame, [60, 110], [120, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const phoneScale = spring({ frame, fps, config: { damping: 14, stiffness: 120 }, from: 0, to: 1 });
+  const textOpacity = interpolate(frame, [45, 75], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const textY = interpolate(frame, [45, 75], [40, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const alertR = interpolate(frame, [80, 95, 115], [18, 22, 18], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const coinCount = Math.max(0, Math.floor(7));
-  const coinXArr = [120, 300, 500, 680, 850, 200, 760];
-  const coinDelayArr = [0, 15, 8, 20, 5, 25, 12];
+  const bars = [
+    { label: 'RENT', maxW: 110, color: '#10B981', amount: '$1,500' },
+    { label: 'GROCERIES', maxW: 110, color: '#F59E0B', amount: '$600' },
+    { label: 'SHOPPING', maxW: 148, color: ACCENT, amount: '$847' },
+  ];
 
   return (
     <FadeScene bg={BG_DARK} dur={dur}>
-      <AbsoluteFill>
-        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
-          {Array.from({ length: coinCount }, (_, i) => {
-            const coinY = interpolate(
-              frame,
-              [coinDelayArr[i], coinDelayArr[i] + 110],
-              [-60, 1980],
-              { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
-            );
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 60px' }}>
+        <p style={{ ...headline(50, WHITE), marginBottom: 44 }}>
+          THE{' '}
+          <span style={{ color: ACCENT }}>BUDGET</span>
+          <br />SPIRAL
+        </p>
+
+        <svg width={220} height={390} viewBox="0 0 220 390" style={{ transform: 'scale(' + phoneScale + ')' }}>
+          {/* Phone shell */}
+          <rect x={5} y={5} width={210} height={380} rx={28} fill="#1C1C1C" stroke="#3A3A3A" strokeWidth={2} />
+          {/* Screen */}
+          <rect x={16} y={44} width={188} height={296} rx={8} fill="#0D0D0D" />
+          {/* Top notch */}
+          <rect x={80} y={12} width={60} height={10} rx={5} fill="#2A2A2A" />
+          {/* App header */}
+          <rect x={16} y={44} width={188} height={28} rx={0} fill="#1A1A1A" />
+          <text x={110} y={62} textAnchor="middle" fontFamily="Arial" fontSize={11} fill="#999">BUDGET TRACKER — DECEMBER</text>
+
+          {/* Budget bars */}
+          {bars.map((bar, i) => {
+            const barW = interpolate(frame, [15 + i * 10, 48 + i * 10], [0, bar.maxW], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            });
             return (
-              <g key={i} transform={`translate(${coinXArr[i]}, ${coinY})`}>
-                <circle r="22" fill={ACCENT} opacity="0.55" />
-                <text y="8" textAnchor="middle" fill={WHITE} fontSize="20" fontFamily={FONT} fontWeight="bold">$</text>
+              <g key={i}>
+                <text x={26} y={100 + i * 56} fontFamily="Arial" fontSize={10} fill="#777">{bar.label}</text>
+                <rect x={26} y={104 + i * 56} width={120} height={16} rx={3} fill="#252525" />
+                <rect x={26} y={104 + i * 56} width={Math.min(barW, 160)} height={16} rx={3} fill={bar.color} />
+                <text x={152} y={117 + i * 56} fontFamily="Arial" fontSize={11} fill={bar.color}>{bar.amount}</text>
               </g>
             );
           })}
 
-          <text x="540" y="260" textAnchor="middle" fill={WHITE} fontSize="66" fontFamily={FONT} fontWeight="900" opacity={titleOpacity}>THE SECRET</text>
-          <text x="540" y="360" textAnchor="middle" fill={ACCENT} fontSize="82" fontFamily={FONT} fontWeight="900" opacity={titleOpacity}>DECEMBER</text>
-          <text x="540" y="450" textAnchor="middle" fill={WHITE} fontSize="66" fontFamily={FONT} fontWeight="900" opacity={titleOpacity}>PAY RAISE</text>
+          {/* Divider */}
+          <line x1={16} y1={280} x2={204} y2={280} stroke="#2A2A2A" strokeWidth={1} />
+          <text x={26} y={302} fontFamily="Arial" fontSize={12} fill="#666">TOTAL OVERSPENT</text>
+          <text x={204} y={302} textAnchor="end" fontFamily={FONT} fontSize={22} fill={ACCENT}>-$247</text>
 
-          {/* Person silhouette — celebration pose */}
-          <g transform={`translate(540, 980) scale(${personScale})`}>
-            <circle cx="0" cy="-150" r="65" fill={WHITE} />
-            <rect x="-45" y="-80" width="90" height="130" rx="12" fill={WHITE} />
-            {/* Arms raised */}
-            <rect x="-130" y="-130" width="90" height="22" rx="10" fill={WHITE} transform="rotate(-40, -85, -119)" />
-            <rect x="40" y="-130" width="90" height="22" rx="10" fill={WHITE} transform="rotate(40, 85, -119)" />
-            {/* Legs */}
-            <rect x="-40" y="50" width="32" height="85" rx="10" fill={WHITE} />
-            <rect x="8" y="50" width="32" height="85" rx="10" fill={WHITE} />
-          </g>
-
-          {/* Dollar sign above person */}
-          <text x="540" y={790} textAnchor="middle" fill={ACCENT} fontSize="88" fontFamily={FONT} fontWeight="900" opacity={personScale}>$</text>
-
-          {/* Wage cap badge slides up */}
-          <rect x="130" y={1530 + capSlide} width="820" height="190" rx="22" fill={ACCENT} opacity="0.14" />
-          <text x="540" y={1620 + capSlide} textAnchor="middle" fill={ACCENT} fontSize="90" fontFamily={FONT} fontWeight="900">$183,000</text>
-          <text x="540" y={1700 + capSlide} textAnchor="middle" fill={WHITE} fontSize="40" fontFamily={FONT}>SOCIAL SECURITY WAGE CAP</text>
+          {/* Alert circle — pulses */}
+          <circle cx={110} cy={334} r={alertR} fill={ACCENT} />
+          <text x={110} y={341} textAnchor="middle" fontFamily={FONT} fontSize={22} fill="white">!</text>
         </svg>
+
+        <div style={{ marginTop: 40, opacity: textOpacity, transform: 'translateY(' + textY + 'px)', textAlign: 'center' }}>
+          <p style={{ ...headline(44, WHITE), lineHeight: 1.2, margin: 0 }}>
+            "SCREW IT,
+            <br />YEAR'S OVER."
+          </p>
+          <p style={{ fontFamily: 'Arial, sans-serif', fontSize: 22, color: '#888', margin: '14px 0 0 0', textAlign: 'center' }}>
+            THE MOST EXPENSIVE 3 WORDS IN FINANCE
+          </p>
+        </div>
       </AbsoluteFill>
     </FadeScene>
   );
 };
 
-// Scene 2: Pay stub with 6.2% highlighted, STOP sign for the cap
+// ─── SCENE 2 ────────────────────────────────────────────────────────────────
+// Visual: Three labeled glass jars — October/November neat, December tilting + overflowing
 const Scene2: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const stubSlide = interpolate(frame, [0, 45], [-220, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const highlightOpacity = interpolate(frame, [55, 90], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const stopScale = spring({ frame: Math.max(0, frame - 100), fps, config: { damping: 10, stiffness: 200 } });
+  const titleOpacity = interpolate(frame, [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const jar1Scale = spring({ frame, fps, config: { damping: 12, stiffness: 100 }, from: 0, to: 1 });
+  const jar2Scale = spring({ frame: Math.max(0, frame - 15), fps, config: { damping: 12, stiffness: 100 }, from: 0, to: 1 });
+  const jar3Scale = spring({ frame: Math.max(0, frame - 30), fps, config: { damping: 12, stiffness: 100 }, from: 0, to: 1 });
+  const jar3Tilt = interpolate(frame, [65, 105], [0, -20], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const coinOpacity = interpolate(frame, [85, 115], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const bodyOpacity = interpolate(frame, [110, 140], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  const jarScales = [jar1Scale, jar2Scale, jar3Scale];
+  const jarData = [
+    { label: 'OCTOBER', stroke: '#10B981', bg: '#D4F5E9', fillFrac: 0.72 },
+    { label: 'NOVEMBER', stroke: '#3B82F6', bg: '#DBEAFE', fillFrac: 0.60 },
+    { label: 'DECEMBER', stroke: ACCENT, bg: '#FEE2E2', fillFrac: 1.0 },
+  ];
 
   return (
     <FadeScene bg={BG_LIGHT} dur={dur}>
-      <AbsoluteFill>
-        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
-          {/* Animated pay stub */}
-          <g transform={`translate(0, ${stubSlide})`}>
-            <rect x="90" y="280" width="900" height="640" rx="24" fill={WHITE} stroke={BLACK} strokeWidth="3" />
-            <rect x="90" y="280" width="900" height="80" rx="12" fill={BLACK} />
-            <text x="540" y="334" textAnchor="middle" fill={WHITE} fontSize="38" fontFamily={FONT} fontWeight="900">PAY STUB</text>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 60px' }}>
+        <div style={{ opacity: titleOpacity, textAlign: 'center', marginBottom: 48 }}>
+          <p style={{ ...headline(44, BLACK), lineHeight: 1.2, margin: 0 }}>
+            YOUR BRAIN SORTS
+            <br />
+            <span style={{ color: ACCENT }}>MONEY INTO BUCKETS</span>
+          </p>
+        </div>
 
-            <text x="150" y="430" fill={BLACK} fontSize="32" fontFamily={FONT}>Gross Pay</text>
-            <text x="930" y="430" textAnchor="end" fill={BLACK} fontSize="32" fontFamily={FONT}>$8,333</text>
-            <line x1="150" y1="448" x2="930" y2="448" stroke={BLACK} strokeWidth="1" opacity="0.15" />
+        <div style={{ display: 'flex', flexDirection: 'row', gap: 20, alignItems: 'flex-end', justifyContent: 'center' }}>
+          {jarData.map((jar, i) => {
+            const sc = jarScales[i];
+            const tilt = i === 2 ? jar3Tilt : 0;
+            const fillH = jar.fillFrac * 120;
 
-            <text x="150" y="502" fill={BLACK} fontSize="32" fontFamily={FONT}>Federal Income Tax</text>
-            <text x="930" y="502" textAnchor="end" fill={BLACK} fontSize="32" fontFamily={FONT}>-$1,750</text>
-            <line x1="150" y1="520" x2="930" y2="520" stroke={BLACK} strokeWidth="1" opacity="0.15" />
+            return (
+              <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', transform: 'scale(' + sc + ') rotate(' + tilt + 'deg)' }}>
+                <svg width={108} height={170} viewBox="0 0 108 170">
+                  <rect x={14} y={32} width={80} height={120} rx={8} fill="white" stroke={jar.stroke} strokeWidth={3} />
+                  <rect x={24} y={18} width={60} height={18} rx={4} fill="white" stroke={jar.stroke} strokeWidth={3} />
+                  <rect x={19} y={10} width={70} height={12} rx={4} fill={jar.stroke} />
+                  <rect x={17} y={32 + (120 - fillH)} width={74} height={fillH} rx={6} fill={jar.bg} />
+                  <text x={54} y={163} textAnchor="middle" fontFamily="Arial" fontSize={9} fill={jar.stroke} fontWeight="bold">{jar.label}</text>
+                  {i === 2 && (
+                    <g opacity={coinOpacity}>
+                      <circle cx={86} cy={8} r={7} fill={ACCENT} />
+                      <circle cx={98} cy={24} r={5} fill={ACCENT} />
+                      <circle cx={76} cy={16} r={5} fill={ACCENT} />
+                      <circle cx={92} cy={38} r={4} fill="#F59E0B" />
+                    </g>
+                  )}
+                </svg>
+                <p style={{ fontFamily: 'Arial, sans-serif', fontSize: 14, color: jar.stroke, margin: '6px 0 0 0', fontWeight: 'bold', textAlign: 'center' }}>{jar.label}</p>
+              </div>
+            );
+          })}
+        </div>
 
-            {/* Highlighted Social Security row */}
-            <rect x="100" y="532" width="880" height="64" rx="8" fill={ACCENT} opacity={0.18 * highlightOpacity} />
-            <text x="150" y="574" fill={ACCENT} fontSize="36" fontFamily={FONT} fontWeight="900" opacity={highlightOpacity}>Social Security</text>
-            <text x="930" y="574" textAnchor="end" fill={ACCENT} fontSize="36" fontFamily={FONT} fontWeight="900" opacity={highlightOpacity}>−6.2%</text>
-            <line x1="150" y1="600" x2="930" y2="600" stroke={BLACK} strokeWidth="1" opacity="0.15" />
-
-            <text x="150" y="650" fill={BLACK} fontSize="32" fontFamily={FONT}>Medicare</text>
-            <text x="930" y="650" textAnchor="end" fill={BLACK} fontSize="32" fontFamily={FONT}>−1.45%</text>
-            <line x1="150" y1="668" x2="930" y2="668" stroke={BLACK} strokeWidth="1" opacity="0.15" />
-
-            <rect x="90" y="824" width="900" height="96" rx="12" fill={BLACK} />
-            <text x="150" y="880" fill={WHITE} fontSize="36" fontFamily={FONT} fontWeight="900">NET PAY</text>
-            <text x="930" y="880" textAnchor="end" fill={WHITE} fontSize="36" fontFamily={FONT} fontWeight="900">$5,862</text>
-          </g>
-
-          {/* Stop sign springs in */}
-          <g transform={`translate(540, 1230) scale(${stopScale})`}>
-            <polygon
-              points="0,-100 71,-71 100,0 71,71 0,100 -71,71 -100,0 -71,-71"
-              fill="#EF4444"
-              stroke={WHITE}
-              strokeWidth="8"
-            />
-            <text y="8" textAnchor="middle" fill={WHITE} fontSize="44" fontFamily={FONT} fontWeight="900">STOPS</text>
-            <text y="54" textAnchor="middle" fill={WHITE} fontSize="30" fontFamily={FONT} fontWeight="900">HERE</text>
-          </g>
-
-          <text x="540" y={1390 + (1 - stopScale) * 40} textAnchor="middle" fill={BLACK} fontSize="58" fontFamily={FONT} fontWeight="900" opacity={stopScale}>AT $183,000</text>
-          <text x="540" y={1460 + (1 - stopScale) * 40} textAnchor="middle" fill={BLACK} fontSize="36" fontFamily={FONT} opacity={stopScale}>once you hit the wage cap for the year</text>
-        </svg>
+        <div style={{ opacity: bodyOpacity, marginTop: 44, textAlign: 'center' }}>
+          <p style={{ ...headline(32, BLACK), lineHeight: 1.3, margin: 0 }}>
+            ONCE DECEMBER
+            <br />
+            <span style={{ color: ACCENT }}>OVERFLOWS</span>... YOUR BRAIN
+            <br />STOPS PROTECTING IT
+          </p>
+        </div>
       </AbsoluteFill>
     </FadeScene>
   );
 };
 
-// Scene 3: 12-month bar chart — cap hit in October, bonus bars after
+// ─── SCENE 3 ────────────────────────────────────────────────────────────────
+// Visual: December calendar grid — 2nd half highlighted red; bar chart spike; 71% counter
 const Scene3: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
 
-  const barProgress = interpolate(frame, [15, 100], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const bonusProgress = interpolate(frame, [100, 160], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const labelOpacity = interpolate(frame, [140, 180], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const titleOpacity = interpolate(frame, [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const calProgress = interpolate(frame, [15, 65], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const chartProgress = interpolate(frame, [65, 120], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const pctValue = interpolate(frame, [115, 158], [0, 71], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const bodyOpacity = interpolate(frame, [148, 178], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const months = ['J','F','M','A','M','J','J','A','S','O','N','D'];
-  const capMonth = 9;
-  const barW = 72;
-  const barSpacing = 84;
-  const startX = 60;
-  const baseH = 230;
-  const extraH = 90;
-  const baseY = 1620;
+  const totalDays = 31;
+  const startOffset = 2;
+  const cols = 7;
+
+  const daySpend = Array.from({ length: Math.max(0, Math.floor(totalDays)) }, (_, i) => {
+    const seed = ((i * 1664525 + 1013904223) & 0x7FFFFFFF);
+    const noise = (seed / 0x7FFFFFFF) * 0.35;
+    const trend = i >= 14 ? 0.38 + (i - 14) * 0.028 : 0.08 + noise * 0.4;
+    return Math.min(noise * 0.5 + trend, 1);
+  });
 
   return (
     <FadeScene bg={BG_DARK} dur={dur}>
-      <AbsoluteFill>
-        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
-          <text x="540" y="200" textAnchor="middle" fill={WHITE} fontSize="52" fontFamily={FONT} fontWeight="900">$220K EARNER</text>
-          <text x="540" y="275" textAnchor="middle" fill={ACCENT} fontSize="44" fontFamily={FONT} fontWeight="900">HITS THE CAP IN OCTOBER</text>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 60px' }}>
+        <div style={{ opacity: titleOpacity, textAlign: 'center', marginBottom: 28 }}>
+          <p style={{ ...headline(44, WHITE), lineHeight: 1.2, margin: 0 }}>
+            THE{' '}
+            <span style={{ color: ACCENT }}>DECEMBER</span>
+            <br />SPENDING SPIKE
+          </p>
+        </div>
 
-          {months.map((m, i) => {
-            const x = startX + i * barSpacing;
-            const isPost = i >= capMonth;
-            const h = baseH * barProgress;
-            const eH = isPost ? extraH * bonusProgress : 0;
+        <svg width={352} height={176} viewBox="0 0 352 176">
+          {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, di) => (
+            <text key={di} x={24 + di * 44} y={16} textAnchor="middle" fontFamily="Arial" fontSize={12} fill="#555">{d}</text>
+          ))}
+          {Array.from({ length: Math.max(0, Math.floor(totalDays)) }, (_, idx) => {
+            const col = (idx + startOffset) % cols;
+            const row = Math.floor((idx + startOffset) / cols);
+            const cx = 24 + col * 44;
+            const cy = 32 + row * 32;
+            const isLate = idx >= 14;
+            const appear = interpolate(calProgress, [idx / totalDays, Math.min((idx + 2) / totalDays, 1)], [0, 1], {
+              extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+            });
             return (
-              <g key={i}>
-                <rect x={x} y={baseY - h} width={barW} height={h} rx="6"
-                  fill={isPost ? ACCENT : WHITE} opacity={isPost ? 1 : 0.4} />
-                {isPost && eH > 0 && (
-                  <rect x={x} y={baseY - h - eH} width={barW} height={eH} rx="6" fill="#10B981" />
-                )}
-                <text x={x + barW / 2} y={baseY + 44} textAnchor="middle"
-                  fill={isPost ? ACCENT : WHITE}
-                  fontSize="27" fontFamily={FONT}
-                  fontWeight={isPost ? '900' : '400'}>
-                  {m}
-                </text>
+              <g key={idx} opacity={appear}>
+                <circle cx={cx} cy={cy} r={12} fill={isLate ? ACCENT : '#2A2A2A'} />
+                <text x={cx} y={cy + 4} textAnchor="middle" fontFamily="Arial" fontSize={10} fill={isLate ? 'white' : '#888'}>{idx + 1}</text>
               </g>
             );
           })}
-
-          {/* Cap indicator */}
-          <line
-            x1={startX + capMonth * barSpacing - 8}
-            y1={1310}
-            x2={startX + capMonth * barSpacing - 8}
-            y2={baseY + 60}
-            stroke={ACCENT} strokeWidth="3" strokeDasharray="10 6"
-            opacity={labelOpacity}
-          />
-          <text x={startX + capMonth * barSpacing - 18} y={1290} fill={ACCENT} fontSize="28" fontFamily={FONT} textAnchor="end" opacity={labelOpacity}>CAP HIT</text>
-
-          {/* Legend */}
-          <rect x="80" y="1720" width="34" height="34" rx="5" fill="#10B981" opacity={labelOpacity} />
-          <text x="130" y="1745" fill={WHITE} fontSize="30" fontFamily={FONT} opacity={labelOpacity}>+$1,100 / MONTH TAKE-HOME BOOST</text>
         </svg>
+
+        <svg width={352} height={110} viewBox="0 0 352 110" style={{ marginTop: 12 }}>
+          <line x1={18} y1={92} x2={334} y2={92} stroke="#333" strokeWidth={1} />
+          <text x={24} y={105} fontFamily="Arial" fontSize={10} fill="#555">DEC 1</text>
+          <text x={328} y={105} textAnchor="end" fontFamily="Arial" fontSize={10} fill="#555">DEC 31</text>
+          {daySpend.map((val, i) => {
+            const bh = val * 78 * chartProgress;
+            return (
+              <rect key={i} x={20 + i * 10} y={92 - bh} width={8} height={bh} rx={2} fill={i >= 14 ? ACCENT : '#3A3A3A'} opacity={0.9} />
+            );
+          })}
+          <text x={334} y={28} textAnchor="end" fontFamily={FONT} fontSize={22} fill={ACCENT}>{Math.floor(pctValue)}%</text>
+          <text x={334} y={48} textAnchor="end" fontFamily="Arial" fontSize={11} fill="#888">OVER BUDGET</text>
+          <text x={334} y={64} textAnchor="end" fontFamily="Arial" fontSize={11} fill="#888">BY DEC 15TH</text>
+        </svg>
+
+        <div style={{ opacity: bodyOpacity, marginTop: 20, textAlign: 'center' }}>
+          <p style={{ fontFamily: 'Arial, sans-serif', fontSize: 24, color: '#ccc', margin: 0 }}>
+            THEN THEY SPEND{' '}
+            <span style={{ color: ACCENT, fontFamily: FONT }}>$2,300 MORE</span>
+          </p>
+        </div>
       </AbsoluteFill>
     </FadeScene>
   );
 };
 
-// Scene 4: Two-person comparison — $60K pays all year, $220K stops at cap
+// ─── SCENE 4 ────────────────────────────────────────────────────────────────
+// Visual: Phone filling with notifications; email envelopes flying in; 71% progress bar
 const Scene4: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
 
-  const leftFill = interpolate(frame, [15, 130], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const rightFill = interpolate(frame, [15, 110], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const freeBadgeScale = spring({ frame: Math.max(0, frame - 115), fps, config: { damping: 12, stiffness: 220 } });
-  const labelOpacity = interpolate(frame, [30, 70], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const titleOpacity = interpolate(frame, [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const barProgress = interpolate(frame, [60, 115], [0, 0.71], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const bodyOpacity = interpolate(frame, [125, 155], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const barH = 760;
-  const barW = 160;
-  const barTopY = 700;
-
-  const capRatio = 0.83;
-  const leftBarFill = barH * leftFill;
-  const rightBarFill = barH * Math.min(rightFill, capRatio);
-  const freeBarFill = barH * Math.max(0, rightFill - capRatio);
+  const emailCount = 6;
+  const emails = Array.from({ length: Math.max(0, Math.floor(emailCount)) }, (_, i) => {
+    const sx = ((i * 1664525 + 1013904223) & 0x7FFFFFFF) / 0x7FFFFFFF;
+    const startX = 50 + sx * 300;
+    const delay = i * 16;
+    const y = interpolate(frame, [delay, delay + 55], [-40, 220 + i * 30], {
+      extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+    });
+    const opacity = interpolate(frame, [delay, delay + 12, delay + 44, delay + 58], [0, 1, 1, 0], {
+      extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+    });
+    const wobble = interpolate(frame, [delay, delay + 28, delay + 55], [0, 7, -4], {
+      extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+    });
+    return { startX, y, opacity, wobble, color: i % 2 === 0 ? ACCENT : '#F59E0B' };
+  });
 
   return (
     <FadeScene bg={BG_LIGHT} dur={dur}>
-      <AbsoluteFill>
-        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
-          <text x="540" y="175" textAnchor="middle" fill={BLACK} fontSize="58" fontFamily={FONT} fontWeight="900">THE UNFAIR</text>
-          <text x="540" y="255" textAnchor="middle" fill={ACCENT} fontSize="58" fontFamily={FONT} fontWeight="900">TRUTH</text>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 60px' }}>
+        <div style={{ opacity: titleOpacity, textAlign: 'center', marginBottom: 36 }}>
+          <p style={{ ...headline(42, BLACK), lineHeight: 1.2, margin: 0 }}>
+            RETAILERS KNOW
+            <br />
+            <span style={{ color: ACCENT }}>EXACTLY WHEN</span>
+            <br />YOU'VE CRACKED
+          </p>
+        </div>
 
-          {/* Left person — $60K */}
-          <circle cx="270" cy="380" r="55" fill={BLACK} />
-          <rect x="230" y="440" width="80" height="110" rx="10" fill={BLACK} />
-          <text x="270" y="600" textAnchor="middle" fill={BLACK} fontSize="38" fontFamily={FONT} fontWeight="900">$60K</text>
-          <text x="270" y="640" textAnchor="middle" fill={BLACK} fontSize="28" fontFamily={FONT}>EARNER</text>
-
-          {/* Left bar bg */}
-          <rect x="190" y={barTopY} width={barW} height={barH} rx="12" fill={BLACK} opacity="0.08" />
-          {/* Left bar fill — 100% red */}
-          <rect x="190" y={barTopY + barH - leftBarFill} width={barW} height={leftBarFill} rx="12" fill="#EF4444" />
-          <text x="270" y={barTopY + barH + 52} textAnchor="middle" fill="#EF4444" fontSize="28" fontFamily={FONT} fontWeight="900" opacity={labelOpacity}>6.2% ALL YEAR</text>
-
-          {/* Right person — $220K */}
-          <circle cx="810" cy="380" r="55" fill={BLACK} />
-          <rect x="770" y="440" width="80" height="110" rx="10" fill={BLACK} />
-          <text x="810" y="600" textAnchor="middle" fill={BLACK} fontSize="38" fontFamily={FONT} fontWeight="900">$220K</text>
-          <text x="810" y="640" textAnchor="middle" fill={BLACK} fontSize="28" fontFamily={FONT}>EARNER</text>
-
-          {/* Right bar bg */}
-          <rect x="730" y={barTopY} width={barW} height={barH} rx="12" fill={BLACK} opacity="0.08" />
-          {/* Right bar — capped portion */}
-          <rect x="730" y={barTopY + barH - rightBarFill} width={barW} height={rightBarFill} rx="12" fill="#EF4444" />
-          {/* Free / no-SS-tax portion */}
-          {freeBarFill > 0 && (
-            <rect x="730" y={barTopY + barH - rightBarFill - freeBarFill} width={barW} height={freeBarFill} rx="12" fill="#10B981" />
-          )}
-
-          {/* FREE badge */}
-          <g transform={`translate(810, ${barTopY + barH * (1 - capRatio) / 2}) scale(${freeBadgeScale})`}>
-            <rect x="-62" y="-28" width="124" height="56" rx="28" fill="#10B981" />
-            <text y="10" textAnchor="middle" fill={WHITE} fontSize="30" fontFamily={FONT} fontWeight="900">FREE!</text>
-          </g>
-
-          <text x="810" y={barTopY + barH + 52} textAnchor="middle" fill="#10B981" fontSize="28" fontFamily={FONT} fontWeight="900" opacity={labelOpacity}>STOPS AT CAP</text>
-
-          {/* VS divider */}
-          <line x1="540" y1={barTopY - 20} x2="540" y2={barTopY + barH + 70} stroke={BLACK} strokeWidth="2" opacity="0.15" />
-          <text x="540" y={barTopY + barH / 2 + 10} textAnchor="middle" fill={BLACK} fontSize="38" fontFamily={FONT} fontWeight="900" opacity="0.2">VS</text>
+        <svg width={360} height={260} viewBox="0 0 360 260" overflow="hidden">
+          <rect x={120} y={20} width={120} height={220} rx={16} fill="#E8E8E8" stroke="#CCC" strokeWidth={2} />
+          <rect x={128} y={40} width={104} height={180} rx={4} fill="white" />
+          <rect x={155} y={24} width={50} height={8} rx={4} fill="#CCC" />
+          {[0, 1, 2].map((ni) => {
+            const nOp = interpolate(frame, [25 + ni * 18, 48 + ni * 18], [0, 1], {
+              extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+            });
+            const bgColor = ni === 1 ? '#FEF3C7' : '#FEE2E2';
+            return (
+              <g key={ni} opacity={nOp}>
+                <rect x={132} y={48 + ni * 56} width={96} height={42} rx={4} fill={bgColor} />
+                <rect x={136} y={52 + ni * 56} width={12} height={12} rx={2} fill={ACCENT} />
+                <rect x={152} y={54 + ni * 56} width={48} height={4} rx={2} fill="#AAA" />
+                <rect x={152} y={62 + ni * 56} width={34} height={3} rx={2} fill="#CCC" />
+                <rect x={136} y={72 + ni * 56} width={88} height={12} rx={3} fill={ACCENT} />
+                <text x={180} y={82 + ni * 56} textAnchor="middle" fontFamily={FONT} fontSize={8} fill="white">SALE!</text>
+              </g>
+            );
+          })}
+          {emails.map((e, i) => (
+            <g key={i} transform={'translate(' + e.startX + ',' + e.y + ') rotate(' + e.wobble + ')'} opacity={e.opacity}>
+              <rect x={-16} y={-10} width={32} height={22} rx={3} fill={e.color} />
+              <path d={'M-16,-10 L0,4 L16,-10'} fill="rgba(0,0,0,0.18)" />
+            </g>
+          ))}
         </svg>
+
+        <div style={{ width: '100%', marginTop: 20 }}>
+          <p style={{ fontFamily: 'Arial, sans-serif', fontSize: 18, color: BLACK, margin: '0 0 8px 0', textAlign: 'center', fontWeight: 'bold' }}>
+            71% OF BUDGETS BREACHED BY DEC 15TH
+          </p>
+          <div style={{ background: '#DDD', borderRadius: 8, height: 22, width: '100%', overflow: 'hidden' }}>
+            <div style={{ background: ACCENT, width: (barProgress * 100) + '%', height: '100%', borderRadius: 8 }} />
+          </div>
+        </div>
+
+        <div style={{ opacity: bodyOpacity, marginTop: 24, textAlign: 'center' }}>
+          <p style={{ fontFamily: 'Arial, sans-serif', fontSize: 20, color: '#666', margin: 0 }}>
+            EMAIL CAMPAIGNS PEAK IN THE 2ND HALF OF DECEMBER
+          </p>
+        </div>
       </AbsoluteFill>
     </FadeScene>
   );
 };
 
-// Scene 5: Coverage arcs — 90% (1935) vs 83% (today)
+// ─── SCENE 5 ────────────────────────────────────────────────────────────────
+// Visual: $2,300 counting up; Dec vs Jan bar comparison chart
 const Scene5: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
 
-  const leftPct = interpolate(frame, [15, 100], [0, 0.9], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const rightPct = interpolate(frame, [60, 160], [0, 0.83], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const textOpacity = interpolate(frame, [110, 150], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-
-  const arcPath = (cx: number, cy: number, r: number, pct: number): string => {
-    const p = Math.min(pct, 0.9999);
-    if (p <= 0) return '';
-    const startA = -Math.PI / 2;
-    const endA = startA + p * 2 * Math.PI;
-    const x1 = cx + r * Math.cos(startA);
-    const y1 = cy + r * Math.sin(startA);
-    const x2 = cx + r * Math.cos(endA);
-    const y2 = cy + r * Math.sin(endA);
-    const lg = p > 0.5 ? 1 : 0;
-    return `M ${x1} ${y1} A ${r} ${r} 0 ${lg} 1 ${x2} ${y2}`;
-  };
+  const bigScale = spring({ frame, fps, config: { damping: 10, stiffness: 100 }, from: 0, to: 1 });
+  const amount = interpolate(frame, [15, 85], [0, 2300], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const decBarH = interpolate(frame, [85, 140], [0, 160], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const janBarH = interpolate(frame, [115, 165], [0, 68], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const bodyOpacity = interpolate(frame, [150, 180], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
     <FadeScene bg={BG_DARK} dur={dur}>
-      <AbsoluteFill>
-        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
-          <text x="540" y="195" textAnchor="middle" fill={WHITE} fontSize="50" fontFamily={FONT} fontWeight="900">WAGES COVERED</text>
-          <text x="540" y="265" textAnchor="middle" fill={WHITE} fontSize="38" fontFamily={FONT}>by Social Security tax</text>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 60px' }}>
+        <div style={{ transform: 'scale(' + bigScale + ')', textAlign: 'center', marginBottom: 16 }}>
+          <p style={{ ...headline(94, ACCENT), lineHeight: 1, margin: 0 }}>
+            {'$' + Math.floor(amount).toLocaleString()}
+          </p>
+          <p style={{ fontFamily: 'Arial, sans-serif', fontSize: 22, color: '#888', margin: '8px 0 0 0' }}>
+            EXTRA SPENT AFTER BUDGET BREAKS
+          </p>
+        </div>
 
-          {/* Left arc — 90% (1935) */}
-          <circle cx="270" cy="650" r="200" fill="none" stroke={WHITE} strokeWidth="4" opacity="0.18" />
-          {arcPath(270, 650, 200, leftPct) && (
-            <path d={arcPath(270, 650, 200, leftPct)} fill="none" stroke={ACCENT} strokeWidth="26" strokeLinecap="round" />
+        <svg width={360} height={240} viewBox="0 0 360 240">
+          <line x1={18} y1={202} x2={342} y2={202} stroke="#333" strokeWidth={1} />
+          <rect x={55} y={202 - decBarH} width={80} height={decBarH} rx={6} fill={ACCENT} />
+          {decBarH > 24 && (
+            <text x={95} y={202 - decBarH - 10} textAnchor="middle" fontFamily={FONT} fontSize={16} fill={ACCENT}>$2,300</text>
           )}
-          <text x="270" y="634" textAnchor="middle" fill={WHITE} fontSize="84" fontFamily={FONT} fontWeight="900">{Math.round(leftPct * 100)}%</text>
-          <text x="270" y="720" textAnchor="middle" fill={ACCENT} fontSize="38" fontFamily={FONT} fontWeight="900">1935</text>
-          <text x="270" y="910" textAnchor="middle" fill={WHITE} fontSize="30" fontFamily={FONT}>When SS was created</text>
-
-          {/* Right arc — 83% (today) */}
-          <circle cx="810" cy="650" r="200" fill="none" stroke={WHITE} strokeWidth="4" opacity="0.18" />
-          {arcPath(810, 650, 200, rightPct) && (
-            <path d={arcPath(810, 650, 200, rightPct)} fill="none" stroke="#EF4444" strokeWidth="26" strokeLinecap="round" />
+          <text x={95} y={220} textAnchor="middle" fontFamily="Arial" fontSize={14} fill="#999">DECEMBER</text>
+          <text x={95} y={236} textAnchor="middle" fontFamily="Arial" fontSize={11} fill="#666">AFTER BREACH</text>
+          <rect x={225} y={202 - janBarH} width={80} height={janBarH} rx={6} fill="#10B981" />
+          {janBarH > 24 && (
+            <text x={265} y={202 - janBarH - 10} textAnchor="middle" fontFamily={FONT} fontSize={16} fill="#10B981">-34%</text>
           )}
-          <text x="810" y="634" textAnchor="middle" fill={WHITE} fontSize="84" fontFamily={FONT} fontWeight="900">{Math.round(rightPct * 100)}%</text>
-          <text x="810" y="720" textAnchor="middle" fill="#EF4444" fontSize="38" fontFamily={FONT} fontWeight="900">TODAY</text>
-          <text x="810" y="910" textAnchor="middle" fill={WHITE} fontSize="30" fontFamily={FONT}>Coverage has shrunk</text>
-
-          <text x="540" y="650" textAnchor="middle" fill={WHITE} fontSize="72" fontFamily={FONT} opacity={textOpacity}>→</text>
-
-          {/* Explanation box */}
-          <rect x="80" y="1060" width="920" height="230" rx="20" fill={ACCENT} opacity="0.1" />
-          <text x="540" y="1140" textAnchor="middle" fill={WHITE} fontSize="36" fontFamily={FONT} opacity={textOpacity}>High earners pay SS tax on</text>
-          <text x="540" y="1200" textAnchor="middle" fill={ACCENT} fontSize="54" fontFamily={FONT} fontWeight="900" opacity={textOpacity}>LESS OF THEIR INCOME</text>
-          <text x="540" y="1256" textAnchor="middle" fill={WHITE} fontSize="36" fontFamily={FONT} opacity={textOpacity}>every single decade</text>
+          <text x={265} y={220} textAnchor="middle" fontFamily="Arial" fontSize={14} fill="#999">JANUARY</text>
+          <text x={265} y={236} textAnchor="middle" fontFamily="Arial" fontSize={11} fill="#666">SPENDING DROPS</text>
         </svg>
+
+        <div style={{ opacity: bodyOpacity, textAlign: 'center' }}>
+          <p style={{ ...headline(30, WHITE), lineHeight: 1.3, margin: 0 }}>
+            JANUARY PROVES YOUR BRAIN
+            <br />
+            <span style={{ color: '#10B981' }}>WAS ALWAYS IN CONTROL</span>
+          </p>
+        </div>
       </AbsoluteFill>
     </FadeScene>
   );
 };
 
-// Scene 6: CTA — share and follow
+// ─── SCENE 6 ────────────────────────────────────────────────────────────────
+// Visual: Weekly grid with green checkmarks; person silhouette smiling; CTA box
 const Scene6: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const titleScale = spring({ frame, fps, config: { damping: 14, stiffness: 200 } });
-  const shareScale = spring({ frame: Math.max(0, frame - 35), fps, config: { damping: 12, stiffness: 180 } });
-  const followScale = spring({ frame: Math.max(0, frame - 65), fps, config: { damping: 12, stiffness: 180 } });
-  const ctaOpacity = interpolate(frame, [100, 145], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const titleOpacity = interpolate(frame, [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const checkProgress = interpolate(frame, [30, 120], [0, 7], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const personScale = spring({ frame: Math.max(0, frame - 55), fps, config: { damping: 14, stiffness: 110 }, from: 0, to: 1 });
+  const ctaOpacity = interpolate(frame, [140, 170], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  const amounts = ['$0', '$14', '$0', '$28', '$11', '$42', '$3'];
 
   return (
     <FadeScene bg={BG_LIGHT} dur={dur}>
-      <AbsoluteFill>
-        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
-          {/* Title */}
-          <g transform={`translate(540, 310) scale(${titleScale})`}>
-            <text y="-40" textAnchor="middle" fill={BLACK} fontSize="72" fontFamily={FONT} fontWeight="900">NOW YOU</text>
-            <text y="58" textAnchor="middle" fill={ACCENT} fontSize="90" fontFamily={FONT} fontWeight="900">KNOW.</text>
-          </g>
+      <AbsoluteFill style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 60px' }}>
+        <div style={{ opacity: titleOpacity, textAlign: 'center', marginBottom: 36 }}>
+          <p style={{ ...headline(42, BLACK), lineHeight: 1.2, margin: 0 }}>
+            THE FIX:
+            <br />
+            <span style={{ color: '#10B981' }}>WEEKLY BUCKETS,</span>
+            <br />NOT YEARLY ONES
+          </p>
+        </div>
 
-          {/* Share icon — phone with upload arrow */}
-          <g transform={`translate(295, 850) scale(${shareScale})`}>
-            <rect x="-52" y="-108" width="104" height="186" rx="18" fill={BLACK} />
-            <rect x="-38" y="-92" width="76" height="148" rx="8" fill={BG_LIGHT} />
-            <circle cy="62" r="12" fill={BLACK} />
-            {/* Upload arrow */}
-            <circle cx="62" cy="-72" r="38" fill={ACCENT} />
-            <text x="62" y="-58" textAnchor="middle" fill={WHITE} fontSize="38" fontFamily={FONT} fontWeight="bold">↑</text>
-          </g>
-          <text x="295" y="1004" textAnchor="middle" fill={BLACK} fontSize="36" fontFamily={FONT} fontWeight="900">SHARE THIS</text>
-
-          {/* Follow badge */}
-          <g transform={`translate(785, 850) scale(${followScale})`}>
-            <rect x="-82" y="-46" width="164" height="92" rx="46" fill={ACCENT} />
-            <text y="14" textAnchor="middle" fill={WHITE} fontSize="36" fontFamily={FONT} fontWeight="900">+ FOLLOW</text>
-          </g>
-          <text x="785" y="1004" textAnchor="middle" fill={BLACK} fontSize="36" fontFamily={FONT} fontWeight="900">FOR MORE</text>
-
-          {/* CTA block */}
-          <text x="540" y="1180" textAnchor="middle" fill={BLACK} fontSize="42" fontFamily={FONT} fontWeight="900" opacity={ctaOpacity}>The tax code is packed with</text>
-          <text x="540" y="1248" textAnchor="middle" fill={ACCENT} fontSize="56" fontFamily={FONT} fontWeight="900" opacity={ctaOpacity}>HIDDEN RULES</text>
-          <text x="540" y="1308" textAnchor="middle" fill={BLACK} fontSize="42" fontFamily={FONT} fontWeight="900" opacity={ctaOpacity}>most people never learn.</text>
-
-          {/* Bottom banner */}
-          <rect x="80" y="1460" width="920" height="130" rx="20" fill={ACCENT} opacity={ctaOpacity} />
-          <text x="540" y="1540" textAnchor="middle" fill={WHITE} fontSize="40" fontFamily={FONT} fontWeight="900" opacity={ctaOpacity}>FOLLOW FOR DAILY MONEY FACTS</text>
+        {/* Weekly calendar with animated checkmarks */}
+        <svg width={378} height={152} viewBox="0 0 378 152">
+          {days.map((day, i) => {
+            const x = 16 + i * 50;
+            const hasCheck = i < checkProgress;
+            const checkOp = Math.min(Math.max(checkProgress - i, 0), 1);
+            return (
+              <g key={i}>
+                <text x={x + 18} y={16} textAnchor="middle" fontFamily="Arial" fontSize={14} fill="#666">{day}</text>
+                <rect x={x} y={24} width={36} height={68} rx={6} fill={hasCheck ? '#D1FAE5' : '#E5E7EB'} />
+                <text x={x + 18} y={62} textAnchor="middle" fontFamily="Arial" fontSize={11} fill={hasCheck ? '#065F46' : '#999'}>{amounts[i]}</text>
+                <g opacity={checkOp}>
+                  <circle cx={x + 18} cy={80} r={9} fill="#10B981" />
+                  <path d={'M' + (x + 12) + ',80 L' + (x + 17) + ',85 L' + (x + 25) + ',74'} stroke="white" strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                </g>
+              </g>
+            );
+          })}
+          <text x={189} y={116} textAnchor="middle" fontFamily={FONT} fontSize={15} fill="#10B981">WEEK TOTAL: $98</text>
+          <text x={189} y={136} textAnchor="middle" fontFamily="Arial" fontSize={13} fill="#999">WEEKLY RESET — NOT YEARLY</text>
         </svg>
+
+        {/* Person silhouette with green glow */}
+        <svg width={110} height={140} viewBox="0 0 110 140" style={{ transform: 'scale(' + personScale + ')', marginTop: 16 }}>
+          <circle cx={55} cy={50} r={48} fill="rgba(16,185,129,0.12)" />
+          <circle cx={55} cy={36} r={22} fill="#10B981" />
+          <path d="M22,110 Q22,72 55,72 Q88,72 88,110 Z" fill="#10B981" />
+          <path d="M44,42 Q55,52 66,42" stroke="white" strokeWidth={2.8} fill="none" strokeLinecap="round" />
+        </svg>
+
+        {/* CTA */}
+        <div style={{ opacity: ctaOpacity, marginTop: 20, textAlign: 'center' }}>
+          <div style={{ background: BLACK, borderRadius: 20, padding: '18px 36px' }}>
+            <p style={{ ...headline(28, WHITE), lineHeight: 1.3, margin: 0 }}>
+              TRACK BY WEEK.
+              <br />
+              <span style={{ color: '#10B981' }}>NEVER GIVE UP</span> AGAIN.
+            </p>
+          </div>
+        </div>
       </AbsoluteFill>
     </FadeScene>
   );

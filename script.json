@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "Your coworker just got a secret pay raise this December — no promotion, no review. It's a tax quirk that kicks in for anyone earning over $183,000.",
-    "visual": "Person silhouette with arms raised in celebration, money coins raining down. Large '$183,000 WAGE CAP' text slides up from bottom. Title 'THE SECRET DECEMBER PAY RAISE' in white and blue.",
-    "accent_color": "blue"
+    "narration": "You check your budget, see you're already $400 over in December, and feel that feeling. 'Screw it — year's already blown.' That thought is about to cost you $2,300.",
+    "visual": "Phone screen showing a budget tracker app with red overspent bar in the Shopping category. A pulsing red alert icon. Text slides up: 'THE MOST EXPENSIVE 3 WORDS IN FINANCE'.",
+    "accent_color": "red"
   },
   {
     "scene": 2,
-    "narration": "Here's how it works. There's a 6.2% Social Security tax on every paycheck — but it completely stops once you've earned $183,000 for the year.",
-    "visual": "Animated pay stub showing deduction lines including 'SOCIAL SECURITY 6.2%' highlighted in blue. A red STOP sign springs in below the stub with 'STOPS AT $183,000' text.",
-    "accent_color": "blue"
+    "narration": "Here's what's happening in your brain. It doesn't track money as one pool — it creates invisible mental buckets. 'December 2026' is its own bucket. And once it's marked over, your brain stops protecting it.",
+    "visual": "Three glass jars labeled OCTOBER, NOVEMBER, DECEMBER. October and November are neatly filled. The December jar is tilting, overflowing with coins spilling out. Coins animate falling.",
+    "accent_color": "red"
   },
   {
     "scene": 3,
-    "narration": "So someone making $220K hits that limit around October. After that, their take-home jumps by over $1,100 each month — right through December.",
-    "visual": "12 monthly bars (Jan–Dec) growing upward. October through December bars are taller with a green bonus section on top labeled '+$1,100/mo TAKE-HOME BOOST'. Dashed cap line at October.",
-    "accent_color": "blue"
+    "narration": "Researchers call it the budget period effect. When a mental accounting period feels over, your brain doesn't just stop caring — it accelerates spending to 'get it out of the way' before the January reset.",
+    "visual": "December calendar grid where the second half of the month's dates are highlighted in red. A bar chart below shows spending spiking dramatically after December 15th. '71%' counter animates up.",
+    "accent_color": "red"
   },
   {
     "scene": 4,
-    "narration": "Meanwhile, you pay that 6.2% on every single dollar all year long. No cap, no break — the whole 6.2% from January straight through December.",
-    "visual": "Two person silhouettes side by side — '$60K EARNER' with a red bar filling 100%, and '$220K EARNER' with red bar stopping at the cap and a green FREE badge on top.",
-    "accent_color": "blue"
+    "narration": "And here's the thing — retailers know exactly when you've hit that 'screw it' moment. That's why promotional emails peak in the second half of December, right when 71% of budgets are already breached.",
+    "visual": "Phone screen filling with incoming notification badges. Red and yellow email envelopes flying in from edges. A SALE! sign. Progress bar filling to 71% labeled 'BUDGETS BREACHED BY DEC 15TH'.",
+    "accent_color": "red"
   },
   {
     "scene": 5,
-    "narration": "When Social Security launched, this cap covered 90% of all wages. Today it only covers 83% — meaning high earners fund a smaller share every single decade.",
-    "visual": "Two animated progress arcs side by side. Left arc fills to 90% labeled '1935 WHEN SS BEGAN', right fills to 83% labeled 'TODAY'. Blue and red arcs, shrinking coverage visible.",
-    "accent_color": "blue"
+    "narration": "The result? The average American who breaks their budget in December spends $2,300 extra before January 1st. Then January comes and spending drops 34% — proof your brain was always in control.",
+    "visual": "$2,300 counting up in large red text. Side-by-side bar chart: tall red bar labeled DEC AFTER BREACH vs short green bar labeled JAN SPENDING DROPS -34%.",
+    "accent_color": "red"
   },
   {
     "scene": 6,
-    "narration": "Now you know. Share this with someone who thinks the tax code is fair — and follow for more money secrets they don't want you to find out.",
-    "visual": "Bold 'NOW YOU KNOW.' text. Phone icon with share arrow, plus-follow badge. Bottom banner 'FOLLOW FOR DAILY MONEY FACTS' in blue on dark card.",
-    "accent_color": "blue"
+    "narration": "The fix is wild: stop tracking by year, start tracking by week. Missing one week is recoverable — you reset in 7 days, not 365. That one shift breaks the December spiral for good.",
+    "visual": "Weekly grid with 7 day columns, green checkmarks animating into each day. Person silhouette with a smile and green glow. CTA box: 'TRACK BY WEEK. NEVER GIVE UP AGAIN.'",
+    "accent_color": "red"
   }
 ]
