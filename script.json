@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "You check your budget, see you're already $400 over in December, and feel that feeling. 'Screw it — year's already blown.' That thought is about to cost you $2,300.",
-    "visual": "Phone screen showing a budget tracker app with red overspent bar in the Shopping category. A pulsing red alert icon. Text slides up: 'THE MOST EXPENSIVE 3 WORDS IN FINANCE'.",
-    "accent_color": "red"
+    "narration": "Four tax moves expire December 31st — most people skip every single one. That mistake costs them thirty-eight hundred dollars. Here's what you're missing.",
+    "visual": "December 2026 calendar with days 1-30 progressively crossed off in red, day 31 highlighted in amber with pulsing ring, '$3,800 AT STAKE' badge below",
+    "accent_color": "amber"
   },
   {
     "scene": 2,
-    "narration": "Here's what's happening in your brain. It doesn't track money as one pool — it creates invisible mental buckets. 'December 2026' is its own bucket. And once it's marked over, your brain stops protecting it.",
-    "visual": "Three glass jars labeled OCTOBER, NOVEMBER, DECEMBER. October and November are neatly filled. The December jar is tilting, overflowing with coins spilling out. Coins animate falling.",
-    "accent_color": "red"
+    "narration": "Number one — tax loss harvesting. The IRS lets you deduct up to three thousand dollars in investment losses against your regular income. Sell your losers before December 31st.",
+    "visual": "Stock chart line declining downward, money bag at the bottom catching losses, '$3,000 DEDUCTION' label animating in",
+    "accent_color": "amber"
   },
   {
     "scene": 3,
-    "narration": "Researchers call it the budget period effect. When a mental accounting period feels over, your brain doesn't just stop caring — it accelerates spending to 'get it out of the way' before the January reset.",
-    "visual": "December calendar grid where the second half of the month's dates are highlighted in red. A bar chart below shows spending spiking dramatically after December 15th. '71%' counter animates up.",
-    "accent_color": "red"
+    "narration": "Number two — Roth conversion. If 2026 was a low income year, convert some traditional IRA money to Roth right now. That window closes in nineteen days.",
+    "visual": "Two mason jars labeled 'TRADITIONAL IRA' and 'ROTH IRA', animated coins flowing from left jar into right jar with arrow pointing right",
+    "accent_color": "amber"
   },
   {
     "scene": 4,
-    "narration": "And here's the thing — retailers know exactly when you've hit that 'screw it' moment. That's why promotional emails peak in the second half of December, right when 71% of budgets are already breached.",
-    "visual": "Phone screen filling with incoming notification badges. Red and yellow email envelopes flying in from edges. A SALE! sign. Progress bar filling to 71% labeled 'BUDGETS BREACHED BY DEC 15TH'.",
-    "accent_color": "red"
+    "narration": "Number three — defer your December bonus. Ask HR to pay it in January instead. If it tips you into a higher bracket, you just saved hundreds.",
+    "visual": "Person silhouette at a desk with a speech bubble 'PAY ME IN JAN', two calendar pages side by side 'DEC 31' and 'JAN 1' with arrow",
+    "accent_color": "amber"
   },
   {
     "scene": 5,
-    "narration": "The result? The average American who breaks their budget in December spends $2,300 extra before January 1st. Then January comes and spending drops 34% — proof your brain was always in control.",
-    "visual": "$2,300 counting up in large red text. Side-by-side bar chart: tall red bar labeled DEC AFTER BREACH vs short green bar labeled JAN SPENDING DROPS -34%.",
-    "accent_color": "red"
+    "narration": "Number four — bunch your charitable donations. Give two years' worth before December 31st so you can itemize this year instead of taking the standard deduction.",
+    "visual": "Piggy bank with heart on body, two coin stacks labeled '2026' and '2027' sliding together and merging into a larger combined stack",
+    "accent_color": "amber"
   },
   {
     "scene": 6,
-    "narration": "The fix is wild: stop tracking by year, start tracking by week. Missing one week is recoverable — you reset in 7 days, not 365. That one shift breaks the December spiral for good.",
-    "visual": "Weekly grid with 7 day columns, green checkmarks animating into each day. Person silhouette with a smile and green glow. CTA box: 'TRACK BY WEEK. NEVER GIVE UP AGAIN.'",
-    "accent_color": "red"
+    "narration": "Nineteen days left. These four moves cost nothing but time — but skipping them costs thirty-eight hundred dollars. Follow for a new money move every day.",
+    "visual": "Four checkboxes revealing one by one with green checkmarks, '$3,800 SAVED' amber banner animating in at the bottom",
+    "accent_color": "amber"
   }
 ]
