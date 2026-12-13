@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "Four tax moves expire December 31st — most people skip every single one. That mistake costs them thirty-eight hundred dollars. Here's what you're missing.",
-    "visual": "December 2026 calendar with days 1-30 progressively crossed off in red, day 31 highlighted in amber with pulsing ring, '$3,800 AT STAKE' badge below",
-    "accent_color": "amber"
+    "narration": "Every December, millions of investors deliberately sell losing stocks for a tax deduction. But one sneaky IRS rule can void every dollar of it. Here's what it is.",
+    "visual": "Computer monitor showing red portfolio loss of -$6,200 (-18.4%), with a green 'TAX SAVINGS: $1,540' badge that gets dramatically X'd out in red. Title 'THE IRS RULE THAT VOIDS your december write-off' slides in below.",
+    "accent_color": "red"
   },
   {
     "scene": 2,
-    "narration": "Number one — tax loss harvesting. The IRS lets you deduct up to three thousand dollars in investment losses against your regular income. Sell your losers before December 31st.",
-    "visual": "Stock chart line declining downward, money bag at the bottom catching losses, '$3,000 DEDUCTION' label animating in",
-    "accent_color": "amber"
+    "narration": "Tax-loss harvesting is legal. Sell a losing stock, it offsets your gains, and you save real cash. At 22%, a $7,000 loss saves you $1,540 in taxes.",
+    "visual": "Red stock price line chart dropping from $7,000 to $800. An arrow points down to a '$1,540 TAX SAVINGS' counter that animates upward from zero.",
+    "accent_color": "red"
   },
   {
     "scene": 3,
-    "narration": "Number two — Roth conversion. If 2026 was a low income year, convert some traditional IRA money to Roth right now. That window closes in nineteen days.",
-    "visual": "Two mason jars labeled 'TRADITIONAL IRA' and 'ROTH IRA', animated coins flowing from left jar into right jar with arrow pointing right",
-    "accent_color": "amber"
+    "narration": "Here's the trap. Buy back the same stock within 30 days of selling — the IRS calls it a wash sale. Your entire deduction disappears.",
+    "visual": "Horizontal timeline with 'SOLD' marker in center. Red danger zones expand 30 days on each side. A 'LOSS DISALLOWED' stamp slams down at the end.",
+    "accent_color": "red"
   },
   {
     "scene": 4,
-    "narration": "Number three — defer your December bonus. Ask HR to pay it in January instead. If it tips you into a higher bracket, you just saved hundreds.",
-    "visual": "Person silhouette at a desk with a speech bubble 'PAY ME IN JAN', two calendar pages side by side 'DEC 31' and 'JAN 1' with arrow",
-    "accent_color": "amber"
+    "narration": "68% of investors accidentally trigger this. Sell Apple on December 1st, rebuy January 3rd — that's only 14 days. The IRS erases your deduction, no exceptions.",
+    "visual": "Timeline showing 'SOLD Dec 1' and 'REBOUGHT Jan 3' markers. '14 DAYS' counter appears between them in red. Big red X slams over '$1,540 SAVINGS' at the end.",
+    "accent_color": "red"
   },
   {
     "scene": 5,
-    "narration": "Number four — bunch your charitable donations. Give two years' worth before December 31st so you can itemize this year instead of taking the standard deduction.",
-    "visual": "Piggy bank with heart on body, two coin stacks labeled '2026' and '2027' sliding together and merging into a larger combined stack",
-    "accent_color": "amber"
+    "narration": "Your 401k auto-investing can trigger this rule too. If it buys the same stock while you're harvesting losses — that's a wash sale you didn't even know about.",
+    "visual": "Side-by-side cards: BROKERAGE card shows 'SOLD AAPL -$6,200', 401K card shows 'AUTO-BOUGHT AAPL' with a piggy bank icon. 'SAME STOCK!' arrow connects them. 'WASH SALE TRIGGERED' warning flashes.",
+    "accent_color": "red"
   },
   {
     "scene": 6,
-    "narration": "Nineteen days left. These four moves cost nothing but time — but skipping them costs thirty-eight hundred dollars. Follow for a new money move every day.",
-    "visual": "Four checkboxes revealing one by one with green checkmarks, '$3,800 SAVED' amber banner animating in at the bottom",
-    "accent_color": "amber"
+    "narration": "The fix is simple — wait 31 days before rebuying. Or buy a similar but not identical fund to stay invested. Don't let the IRS take back what you earned.",
+    "visual": "Split view: calendar with 31 days checking off in green, then 'VOO OR VTI' fund options appear side by side. Green checkmark springs in with 'FOLLOW FOR MORE MONEY TRICKS' CTA.",
+    "accent_color": "red"
   }
 ]
