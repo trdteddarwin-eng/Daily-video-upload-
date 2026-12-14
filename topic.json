@@ -1,7 +1,13 @@
 {
-  "title": "The Wash Sale Trap Voiding Your December Tax Write-Off",
-  "hook": "Every December, investors deliberately sell losing stocks for a tax deduction — then one IRS rule silently voids every dollar of it.",
-  "angle": "Tax-loss harvesting is everywhere in December, but the wash sale rule catches investors off guard — especially the hidden 401k auto-buy trigger most people never learn about",
-  "audience": "Investors doing year-end tax planning, 401k holders, brokerage account users harvesting losses",
-  "key_numbers": ["$1,540 average tax deduction voided", "30-day wash sale window (before AND after)", "68% of tax-loss harvesters accidentally trigger a wash sale", "$6,200 average loss harvest attempt", "31 days required to safely rebuy"]
+  "title": "Your Deductible Resets Jan 1 — Use $2,800 Before It's Gone",
+  "hook": "If you've hit your deductible this year, the next 18 days are basically free healthcare — and 72% of Americans let it vanish on January 1st.",
+  "angle": "Most people don't realize there's a window between hitting their deductible and year-end when procedures cost them nothing — and December is that window.",
+  "audience": "Anyone with employer health insurance who has met or is close to their annual deductible",
+  "key_numbers": [
+    "$2,800 in covered care left on table every December",
+    "72% of insured Americans hit deductible by Q4",
+    "18-day window (Dec 14–31)",
+    "Average individual deductible: $1,644",
+    "90% of deductibles reset January 1st"
+  ]
 }

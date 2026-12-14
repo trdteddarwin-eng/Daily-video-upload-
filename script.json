@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "Every December, millions of investors deliberately sell losing stocks for a tax deduction. But one sneaky IRS rule can void every dollar of it. Here's what it is.",
-    "visual": "Computer monitor showing red portfolio loss of -$6,200 (-18.4%), with a green 'TAX SAVINGS: $1,540' badge that gets dramatically X'd out in red. Title 'THE IRS RULE THAT VOIDS your december write-off' slides in below.",
+    "narration": "Here's something your insurance company will never tell you. If you've hit your deductible, the next 18 days are basically free healthcare — and they reset on January 1st.",
+    "visual": "Health insurance card SVG sliding in with a red cross, calendar icon showing JAN 1 in red, 'DEDUCTIBLE RESETS JANUARY 1ST' pulsing text",
     "accent_color": "red"
   },
   {
     "scene": 2,
-    "narration": "Tax-loss harvesting is legal. Sell a losing stock, it offsets your gains, and you save real cash. At 22%, a $7,000 loss saves you $1,540 in taxes.",
-    "visual": "Red stock price line chart dropping from $7,000 to $800. An arrow points down to a '$1,540 TAX SAVINGS' counter that animates upward from zero.",
+    "narration": "72% of people with insurance hit their deductible before December. That means right now, you might be covered at 100% — but only for 18 more days.",
+    "visual": "Large '72%' stat springs in, pink piggy bank SVG, red countdown circle showing '18 DAYS LEFT' filling in",
     "accent_color": "red"
   },
   {
     "scene": 3,
-    "narration": "Here's the trap. Buy back the same stock within 30 days of selling — the IRS calls it a wash sale. Your entire deduction disappears.",
-    "visual": "Horizontal timeline with 'SOLD' marker in center. Red danger zones expand 30 days on each side. A 'LOSS DISALLOWED' stamp slams down at the end.",
+    "narration": "Number one: get that dental cleaning — it's covered. Number two: stock up on 90-day prescriptions. Number three: book that specialist you've been putting off since March.",
+    "visual": "Dark background checklist with 3 numbered items appearing one by one, green checkmarks springing in after each",
     "accent_color": "red"
   },
   {
     "scene": 4,
-    "narration": "68% of investors accidentally trigger this. Sell Apple on December 1st, rebuy January 3rd — that's only 14 days. The IRS erases your deduction, no exceptions.",
-    "visual": "Timeline showing 'SOLD Dec 1' and 'REBOUGHT Jan 3' markers. '14 DAYS' counter appears between them in red. Big red X slams over '$1,540 SAVINGS' at the end.",
+    "narration": "On average, Americans leave $2,800 in covered care on the table every December. That's not insurance company money — it's your money, from premiums you already paid.",
+    "visual": "Light background, $2,800 counter counting up from zero, gold coins flying away as the number rises",
     "accent_color": "red"
   },
   {
     "scene": 5,
-    "narration": "Your 401k auto-investing can trigger this rule too. If it buys the same stock while you're harvesting losses — that's a wash sale you didn't even know about.",
-    "visual": "Side-by-side cards: BROKERAGE card shows 'SOLD AAPL -$6,200', 401K card shows 'AUTO-BOUGHT AAPL' with a piggy bank icon. 'SAME STOCK!' arrow connects them. 'WASH SALE TRIGGERED' warning flashes.",
+    "narration": "Call your doctor today, not next week. Most practices have last-minute December openings because patients cancel around the holidays. The window closes fast.",
+    "visual": "Dark background, phone SVG with December calendar, doctor silhouette with clipboard sliding in, green 'APPOINTMENT AVAILABLE' notification pops in",
     "accent_color": "red"
   },
   {
     "scene": 6,
-    "narration": "The fix is simple — wait 31 days before rebuying. Or buy a similar but not identical fund to stay invested. Don't let the IRS take back what you earned.",
-    "visual": "Split view: calendar with 31 days checking off in green, then 'VOO OR VTI' fund options appear side by side. Green checkmark springs in with 'FOLLOW FOR MORE MONEY TRICKS' CTA.",
+    "narration": "Open your insurance app right now and check your deductible status. If you've hit it, you have 18 days of near-free healthcare sitting there unused. Don't donate it to your insurer.",
+    "visual": "Light background, phone showing 'DEDUCTIBLE MET' with green checkmark and '100% covered until Dec 31', '18 DAYS FREE' bounces in, red Follow button CTA",
     "accent_color": "red"
   }
 ]
