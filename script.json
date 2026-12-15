@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "Here's something your insurance company will never tell you. If you've hit your deductible, the next 18 days are basically free healthcare — and they reset on January 1st.",
-    "visual": "Health insurance card SVG sliding in with a red cross, calendar icon showing JAN 1 in red, 'DEDUCTIBLE RESETS JANUARY 1ST' pulsing text",
-    "accent_color": "red"
+    "narration": "The IRS just raised the 401k limit to $24,000 for 2027. You've got sixteen days to capture it — and most workers are about to miss it entirely.",
+    "visual": "Dark background. '2027' badge springs in with green accent color. '$24,000' and upward arrow animate up. '16 DAYS TO UPDATE' countdown badge fades in below.",
+    "accent_color": "green"
   },
   {
     "scene": 2,
-    "narration": "72% of people with insurance hit their deductible before December. That means right now, you might be covered at 100% — but only for 18 more days.",
-    "visual": "Large '72%' stat springs in, pink piggy bank SVG, red countdown circle showing '18 DAYS LEFT' filling in",
-    "accent_color": "red"
+    "narration": "Most people set their 401k rate once and never look again. Seventy-three percent of workers haven't updated their contribution in years, missing every single limit increase.",
+    "visual": "Light background. SVG person sitting at desk with HR portal screen showing old 3% contribution rate. '73% NEVER UPDATE' warning badge in amber.",
+    "accent_color": "green"
   },
   {
     "scene": 3,
-    "narration": "Number one: get that dental cleaning — it's covered. Number two: stock up on 90-day prescriptions. Number three: book that specialist you've been putting off since March.",
-    "visual": "Dark background checklist with 3 numbered items appearing one by one, green checkmarks springing in after each",
-    "accent_color": "red"
+    "narration": "The limit's climbed from $22,500 to $24,000 since 2023 — that's $1,500 in extra tax-free space. If your rate never changed, you left every bit of it on the table.",
+    "visual": "Dark background. Animated bar chart showing 401k contribution limits 2023 through 2027, bars growing with stagger, the 2027 bar highlighted in green.",
+    "accent_color": "green"
   },
   {
     "scene": 4,
-    "narration": "On average, Americans leave $2,800 in covered care on the table every December. That's not insurance company money — it's your money, from premiums you already paid.",
-    "visual": "Light background, $2,800 counter counting up from zero, gold coins flying away as the number rises",
-    "accent_color": "red"
+    "narration": "The fix takes two minutes. Log into your HR portal, find your contribution rate, and update it to hit $24,000. Do it before January 1st or you'll lose the first months.",
+    "visual": "Light background. SVG phone showing HR portal with contribution value animating from $23,500 to $24,000, then a green checkmark appears on screen.",
+    "accent_color": "green"
   },
   {
     "scene": 5,
-    "narration": "Call your doctor today, not next week. Most practices have last-minute December openings because patients cancel around the holidays. The window closes fast.",
-    "visual": "Dark background, phone SVG with December calendar, doctor silhouette with clipboard sliding in, green 'APPOINTMENT AVAILABLE' notification pops in",
-    "accent_color": "red"
+    "narration": "An extra $500 a year — that's forty-two dollars a month — grows to $33,000 in twenty-five years at seven percent. Real retirement money for a task shorter than a coffee order.",
+    "visual": "Dark background. Compound growth curve draws itself across the chart from year zero to year twenty-five. '$33,000' label appears at the peak. Piggy bank icon beside the stat.",
+    "accent_color": "green"
   },
   {
     "scene": 6,
-    "narration": "Open your insurance app right now and check your deductible status. If you've hit it, you have 18 days of near-free healthcare sitting there unused. Don't donate it to your insurer.",
-    "visual": "Light background, phone showing 'DEDUCTIBLE MET' with green checkmark and '100% covered until Dec 31', '18 DAYS FREE' bounces in, red Follow button CTA",
-    "accent_color": "red"
+    "narration": "Open your HR app right now and update your rate before December 31st. The best time to do this was last year — second-best is in the next five minutes.",
+    "visual": "Light background. December 2026 calendar with the 31st circled in red. Green checkmark animates in. 'OPEN YOUR HR APP' CTA button with green background.",
+    "accent_color": "green"
   }
 ]

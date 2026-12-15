@@ -1,16 +1,13 @@
 {
   "tiktok": {
-    "caption": "If you've hit your deductible this year, you have 18 days of basically free healthcare before it resets Jan 1 — most people have no idea",
-    "hashtags": ["#healthinsurance", "#personalfinance", "#moneytips", "#deductible", "#healthcare", "#financetips", "#moneyadvice", "#insurancetips"]
+    "caption": "The IRS raised the 401k limit to $24K for 2027 — 73% of workers will miss it. 16 days left. #401k #personalfinance #retirement",
+    "hashtags": ["#401k", "#personalfinance", "#retirement", "#moneytips", "#investing", "#financetips", "#wealthbuilding", "#taxfree"]
   },
   "youtube_short": {
-    "title": "Free Healthcare Hiding in Your Insurance Right Now",
-    "title_alternatives": [
-      "18 Days of Free Healthcare Before Jan 1",
-      "Your Deductible Resets Jan 1 — Use It Now"
-    ],
-    "description": "72% of people with insurance hit their annual deductible before December — which means right now, you might have fully-covered care expiring in 18 days. Book that dental cleaning, stock up on 90-day prescriptions, and call that specialist you've been putting off. The average American leaves $2,800 in covered care on the table every single December. Open your insurance app today and check your deductible status — it takes two minutes. Don't donate your premiums back to your insurer. #healthinsurance #personalfinance #deductible #moneytips #healthcare",
-    "tags": ["health insurance", "personal finance", "deductible", "money tips", "healthcare", "finance", "money", "insurance tips", "open enrollment", "year end money"]
+    "title": "Update Your 401k Before Jan 1 — $500 at Stake",
+    "title_alternatives": ["The 401k Deadline 73% of Workers Miss Every Year", "2 Minutes to Capture $500 Extra in Your 401k"],
+    "description": "The IRS just raised the 401k contribution limit to $24,000 for 2027 — a $500 increase from this year. But 73% of workers never update their contribution rate, losing months of tax-free savings from day one. The fix takes two minutes: log into your HR portal and bump your rate before January 1st. That extra $500 per year compounds to $33,000 over 25 years at 7%. You have 16 days. Go do it right now. #401k #retirement #personalfinance #moneytips #investing",
+    "tags": ["401k", "retirement", "personal finance", "investing", "money tips", "tax free", "wealth building", "HR portal", "contribution limit", "compound interest"]
   },
-  "hook_line": "Your insurance resets January 1st"
+  "hook_line": "The IRS raised your 401k limit — did you update yours?"
 }
