@@ -1,7 +1,7 @@
 {
-  "title": "Update Your 401k Before Jan 1 — $500 at Stake",
-  "hook": "The IRS just raised the 401k limit to $24,000 for 2027 — and if you don't update before January 1st, you lose months of tax-free savings.",
-  "angle": "Everyone knows 401k limits go up, but nobody tells you to actually change your contribution rate — 73% of workers never do.",
-  "audience": "Anyone with a 401k who hasn't logged into their HR portal this year",
-  "key_numbers": ["$24,000 (2027 401k limit)", "$23,500 (2026 limit)", "$500 annual increase", "73% of workers never update their rate", "$33,000 compound growth over 25 years"]
+  "title": "Your SSA Record Has an Error — $78K at Stake",
+  "hook": "Four percent of Social Security earnings records have errors — and yours might be one of them, quietly shrinking the retirement you've spent decades building.",
+  "angle": "Everyone assumes SSA tracking is automatic and perfect. It's not — employers file W-2s with typos and missed quarters, SSA records it as-is, and most people won't find out until benefits are already calculated wrong.",
+  "audience": "Anyone who has worked and pays into Social Security — especially people 35+ who haven't checked their record in years",
+  "key_numbers": ["4% of SSA records have errors", "$78,000 average lifetime benefit restored by a correction", "35 highest earning years used to calculate your benefit", "5 minutes free at SSA.gov/myaccount", "1 missing year = lower monthly check for life"]
 }

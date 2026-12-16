@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "The IRS just raised the 401k limit to $24,000 for 2027. You've got sixteen days to capture it — and most workers are about to miss it entirely.",
-    "visual": "Dark background. '2027' badge springs in with green accent color. '$24,000' and upward arrow animate up. '16 DAYS TO UPDATE' countdown badge fades in below.",
+    "narration": "Four percent of Social Security records have earnings errors — and most people won't find theirs until it's too late. Here's how to check for free.",
+    "visual": "Dark background. Person silhouette with a red warning badge on the chest. Large red badge with '4%' springs in. 'SSA RECORD' heading in white. Green subtext: 'YOURS MIGHT BE ONE OF THEM'.",
     "accent_color": "green"
   },
   {
     "scene": 2,
-    "narration": "Most people set their 401k rate once and never look again. Seventy-three percent of workers haven't updated their contribution in years, missing every single limit increase.",
-    "visual": "Light background. SVG person sitting at desk with HR portal screen showing old 3% contribution rate. '73% NEVER UPDATE' warning badge in amber.",
+    "narration": "Your employer files your W-2 — but typos happen, quarters get missed, numbers get transposed. Social Security records it exactly as submitted, no questions asked.",
+    "visual": "Light background. Vertical flow diagram: black 'YOUR EMPLOYER' box → 'FILES W-2' arrow → blue 'SOCIAL SECURITY' box → 'RECORDS AS-IS' arrow → red 'YOUR RECORD' box. Red warning: 'NO ERROR CHECKING — EVER'.",
     "accent_color": "green"
   },
   {
     "scene": 3,
-    "narration": "The limit's climbed from $22,500 to $24,000 since 2023 — that's $1,500 in extra tax-free space. If your rate never changed, you left every bit of it on the table.",
-    "visual": "Dark background. Animated bar chart showing 401k contribution limits 2023 through 2027, bars growing with stagger, the 2027 bar highlighted in green.",
+    "narration": "Your benefit is built on your 35 highest earning years. Drop one, and a zero replaces your best paycheck — lowering your monthly check for life.",
+    "visual": "Dark background. Bar chart of 35 green bars. One bar (index 12) animates from full height down to near-zero in red. Red badge: 'ONE MISSING YEAR = ZERO'. Green text: 'THAT ZERO LOWERS YOUR CHECK FOR THE REST OF YOUR LIFE'.",
     "accent_color": "green"
   },
   {
     "scene": 4,
-    "narration": "The fix takes two minutes. Log into your HR portal, find your contribution rate, and update it to hit $24,000. Do it before January 1st or you'll lose the first months.",
-    "visual": "Light background. SVG phone showing HR portal with contribution value animating from $23,500 to $24,000, then a green checkmark appears on screen.",
+    "narration": "Go to SSA dot gov slash myaccount — it shows your full earnings history in five minutes, free. Look for any year that's missing or wrong.",
+    "visual": "Light background. Phone mockup showing SSA.gov/myaccount screen with 2022 earnings row showing '!! MISSING' in red. Black badge: 'SSA.GOV/MYACCOUNT'. Green badge: '5 MINUTES · COMPLETELY FREE'.",
     "accent_color": "green"
   },
   {
     "scene": 5,
-    "narration": "An extra $500 a year — that's forty-two dollars a month — grows to $33,000 in twenty-five years at seven percent. Real retirement money for a task shorter than a coffee order.",
-    "visual": "Dark background. Compound growth curve draws itself across the chart from year zero to year twenty-five. '$33,000' label appears at the peak. Piggy bank icon beside the stat.",
+    "narration": "The average correction adds back $78,000 in lifetime benefits. That's money you already earned — the government was quietly about to keep it.",
+    "visual": "Dark background. Two side-by-side bars: tall green 'CORRECTED $1,850/mo' vs shorter red 'WITH ERROR $1,256/mo'. Large green '$78K' lifetime difference badge. Piggy bank SVG icon.",
     "accent_color": "green"
   },
   {
     "scene": 6,
-    "narration": "Open your HR app right now and update your rate before December 31st. The best time to do this was last year — second-best is in the next five minutes.",
-    "visual": "Light background. December 2026 calendar with the 31st circled in red. Green checkmark animates in. 'OPEN YOUR HR APP' CTA button with green background.",
+    "narration": "Log into SSA dot gov slash myaccount right now, check your earnings history, and dispute anything off. Five minutes to protect your whole retirement.",
+    "visual": "Light background. Three-step guide: 1) GO TO SSA.GOV/MYACCOUNT, 2) CHECK EVERY EARNING YEAR, 3) DISPUTE ANYTHING WRONG. Green checkmark SVG. Text: '5 MINUTES TO PROTECT YOUR WHOLE RETIREMENT'.",
     "accent_color": "green"
   }
 ]

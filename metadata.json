@@ -1,13 +1,13 @@
 {
   "tiktok": {
-    "caption": "The IRS raised the 401k limit to $24K for 2027 — 73% of workers will miss it. 16 days left. #401k #personalfinance #retirement",
-    "hashtags": ["#401k", "#personalfinance", "#retirement", "#moneytips", "#investing", "#financetips", "#wealthbuilding", "#taxfree"]
+    "caption": "4% of Social Security records have errors — and yours might be one of them. Free 5-min check at SSA.gov/myaccount.",
+    "hashtags": ["#socialsecurity", "#retirementplanning", "#personalfinance", "#moneytips", "#financehack", "#retirementtips", "#ssarecord", "#finance"]
   },
   "youtube_short": {
-    "title": "Update Your 401k Before Jan 1 — $500 at Stake",
-    "title_alternatives": ["The 401k Deadline 73% of Workers Miss Every Year", "2 Minutes to Capture $500 Extra in Your 401k"],
-    "description": "The IRS just raised the 401k contribution limit to $24,000 for 2027 — a $500 increase from this year. But 73% of workers never update their contribution rate, losing months of tax-free savings from day one. The fix takes two minutes: log into your HR portal and bump your rate before January 1st. That extra $500 per year compounds to $33,000 over 25 years at 7%. You have 16 days. Go do it right now. #401k #retirement #personalfinance #moneytips #investing",
-    "tags": ["401k", "retirement", "personal finance", "investing", "money tips", "tax free", "wealth building", "HR portal", "contribution limit", "compound interest"]
+    "title": "Your SSA Record Has an Error — $78K at Stake",
+    "title_alternatives": ["The Social Security Error Stealing $78K From You", "4% of SSA Records Have Errors — Check Yours Free"],
+    "description": "Four percent of Social Security records have earnings errors — and most people won't discover theirs until benefits are already calculated wrong. Your employer files your W-2, typos happen, SSA records it exactly as submitted. One missing year inserts a zero into your 35-year benefit calculation and lowers your monthly check for life. Check SSA.gov/myaccount free in 5 minutes and dispute anything off. The average correction restores $78,000 in lifetime benefits. #socialsecurity #personalfinance #retirementplanning → Follow for a daily money move.",
+    "tags": ["social security", "SSA", "retirement planning", "personal finance", "money tips", "finance hack", "retirement", "SSA earnings record", "social security error", "money"]
   },
-  "hook_line": "The IRS raised your 401k limit — did you update yours?"
+  "hook_line": "4% OF SOCIAL SECURITY RECORDS HAVE ERRORS"
 }
