@@ -1,38 +1,38 @@
 [
   {
     "scene": 1,
-    "narration": "Four percent of Social Security records have earnings errors — and most people won't find theirs until it's too late. Here's how to check for free.",
-    "visual": "Dark background. Person silhouette with a red warning badge on the chest. Large red badge with '4%' springs in. 'SSA RECORD' heading in white. Green subtext: 'YOURS MIGHT BE ONE OF THEM'.",
-    "accent_color": "green"
+    "narration": "In 14 days, a legal tax loophole resets. Miss January 1st and you're handing the IRS thousands you didn't have to pay.",
+    "visual": "December 2026 calendar with days 17–31 visible. Dec 31 circled in amber. '14 DAYS LEFT' badge springs in. '$38,000 TAX-FREE' text fades below.",
+    "accent_color": "amber"
   },
   {
     "scene": 2,
-    "narration": "Your employer files your W-2 — but typos happen, quarters get missed, numbers get transposed. Social Security records it exactly as submitted, no questions asked.",
-    "visual": "Light background. Vertical flow diagram: black 'YOUR EMPLOYER' box → 'FILES W-2' arrow → blue 'SOCIAL SECURITY' box → 'RECORDS AS-IS' arrow → red 'YOUR RECORD' box. Red warning: 'NO ERROR CHECKING — EVER'.",
-    "accent_color": "green"
+    "narration": "It's called a Roth conversion. You move money from your taxable 401k into a Roth — it grows and comes out completely tax-free.",
+    "visual": "Two side-by-side bucket SVGs: dark bucket labeled 'PAY TAX LATER' on left, green bucket labeled 'NEVER TAXED AGAIN' on right. Amber arrow animating left to right.",
+    "accent_color": "amber"
   },
   {
     "scene": 3,
-    "narration": "Your benefit is built on your 35 highest earning years. Drop one, and a zero replaces your best paycheck — lowering your monthly check for life.",
-    "visual": "Dark background. Bar chart of 35 green bars. One bar (index 12) animates from full height down to near-zero in red. Red badge: 'ONE MISSING YEAR = ZERO'. Green text: 'THAT ZERO LOWERS YOUR CHECK FOR THE REST OF YOUR LIFE'.",
-    "accent_color": "green"
+    "narration": "December is perfect because your income for the year is basically locked in. You can see exactly how much room is left in your bracket.",
+    "visual": "Horizontal tax bracket bars: 10%, 12%, 22%, 24%. The 22% bar fills with amber in a progress animation. 'YOU CAN SEE YOUR BRACKET ROOM' badge.",
+    "accent_color": "amber"
   },
   {
     "scene": 4,
-    "narration": "Go to SSA dot gov slash myaccount — it shows your full earnings history in five minutes, free. Look for any year that's missing or wrong.",
-    "visual": "Light background. Phone mockup showing SSA.gov/myaccount screen with 2022 earnings row showing '!! MISSING' in red. Black badge: 'SSA.GOV/MYACCOUNT'. Green badge: '5 MINUTES · COMPLETELY FREE'.",
-    "accent_color": "green"
+    "narration": "If you're in the 22% bracket, convert up to $47,000 without jumping to a higher rate. That money grows to $199,000 — completely tax-free.",
+    "visual": "Three animated cards on light background: convert amount $47,000, grows to $199,000 in 30 years, traditional vs Roth tax comparison. '$38K LIFETIME GAIN' badge.",
+    "accent_color": "amber"
   },
   {
     "scene": 5,
-    "narration": "The average correction adds back $78,000 in lifetime benefits. That's money you already earned — the government was quietly about to keep it.",
-    "visual": "Dark background. Two side-by-side bars: tall green 'CORRECTED $1,850/mo' vs shorter red 'WITH ERROR $1,256/mo'. Large green '$78K' lifetime difference badge. Piggy bank SVG icon.",
-    "accent_color": "green"
+    "narration": "It takes about ten minutes. Log in, find Roth conversion, enter your amount, confirm. Yet 72% of eligible people never make this move.",
+    "visual": "Smartphone screen showing brokerage app with 'Roth Conversion' menu. Two-step checklist animates in. '72% NEVER DO THIS' warning badge in red.",
+    "accent_color": "amber"
   },
   {
     "scene": 6,
-    "narration": "Log into SSA dot gov slash myaccount right now, check your earnings history, and dispute anything off. Five minutes to protect your whole retirement.",
-    "visual": "Light background. Three-step guide: 1) GO TO SSA.GOV/MYACCOUNT, 2) CHECK EVERY EARNING YEAR, 3) DISPUTE ANYTHING WRONG. Green checkmark SVG. Text: '5 MINUTES TO PROTECT YOUR WHOLE RETIREMENT'.",
-    "accent_color": "green"
+    "narration": "14 days is plenty of time. Check your bracket, call your custodian, convert before January 1st. Your future self gets tax-free income for life.",
+    "visual": "Three action steps spring in on dark cards: 1. CHECK YOUR 2026 INCOME, 2. CALL YOUR CUSTODIAN, 3. CONVERT BEFORE JAN 1. Green checkmark. Follow CTA.",
+    "accent_color": "amber"
   }
 ]
