@@ -1,38 +1,8 @@
 [
-  {
-    "scene": 1,
-    "narration": "In 14 days, a legal tax loophole resets. Miss January 1st and you're handing the IRS thousands you didn't have to pay.",
-    "visual": "December 2026 calendar with days 17–31 visible. Dec 31 circled in amber. '14 DAYS LEFT' badge springs in. '$38,000 TAX-FREE' text fades below.",
-    "accent_color": "amber"
-  },
-  {
-    "scene": 2,
-    "narration": "It's called a Roth conversion. You move money from your taxable 401k into a Roth — it grows and comes out completely tax-free.",
-    "visual": "Two side-by-side bucket SVGs: dark bucket labeled 'PAY TAX LATER' on left, green bucket labeled 'NEVER TAXED AGAIN' on right. Amber arrow animating left to right.",
-    "accent_color": "amber"
-  },
-  {
-    "scene": 3,
-    "narration": "December is perfect because your income for the year is basically locked in. You can see exactly how much room is left in your bracket.",
-    "visual": "Horizontal tax bracket bars: 10%, 12%, 22%, 24%. The 22% bar fills with amber in a progress animation. 'YOU CAN SEE YOUR BRACKET ROOM' badge.",
-    "accent_color": "amber"
-  },
-  {
-    "scene": 4,
-    "narration": "If you're in the 22% bracket, convert up to $47,000 without jumping to a higher rate. That money grows to $199,000 — completely tax-free.",
-    "visual": "Three animated cards on light background: convert amount $47,000, grows to $199,000 in 30 years, traditional vs Roth tax comparison. '$38K LIFETIME GAIN' badge.",
-    "accent_color": "amber"
-  },
-  {
-    "scene": 5,
-    "narration": "It takes about ten minutes. Log in, find Roth conversion, enter your amount, confirm. Yet 72% of eligible people never make this move.",
-    "visual": "Smartphone screen showing brokerage app with 'Roth Conversion' menu. Two-step checklist animates in. '72% NEVER DO THIS' warning badge in red.",
-    "accent_color": "amber"
-  },
-  {
-    "scene": 6,
-    "narration": "14 days is plenty of time. Check your bracket, call your custodian, convert before January 1st. Your future self gets tax-free income for life.",
-    "visual": "Three action steps spring in on dark cards: 1. CHECK YOUR 2026 INCOME, 2. CALL YOUR CUSTODIAN, 3. CONVERT BEFORE JAN 1. Green checkmark. Follow CTA.",
-    "accent_color": "amber"
-  }
+  {"scene":1,"narration":"Here's a two-second math trick bankers know and you probably don't. It tells you exactly when your money doubles. It's called the Rule of 72, so let's break it down.","visual":"Giant '72' springs in over a calculator SVG; '÷ RATE = YEARS TO DOUBLE' text fades in below.","accent_color":"green"},
+  {"scene":2,"narration":"Number one, the formula. Divide 72 by your interest rate. Invest at 7 percent, and seventy-two divided by seven is about ten years. Ten thousand dollars turns into twenty thousand.","visual":"Calculator showing 72 ÷ 7 = 10.3; two stacks of cash bills, the second twice as tall, with $10,000 to $20,000 counters.","accent_color":"green"},
+  {"scene":3,"narration":"Number two, your savings account. At one percent interest, seventy-two divided by one is seventy-two years. Your money doubles when you're about a hundred. Wild, right? Now flip it around.","visual":"Piggy bank with a slow-filling ring clock counting up to 72 YEARS, an old person silhouette next to it.","accent_color":"green"},
+  {"scene":4,"narration":"Number three, debt uses the same rule against you. A credit card at 24 percent doubles what you owe in just three years. So the balance you ignore is a ticking clock.","visual":"Credit card SVG with red balance growing from $5,000 to $10,000 as a 3-year clock sweeps.","accent_color":"green"},
+  {"scene":5,"narration":"Number four, inflation. At three percent, prices double in twenty-four years. That coffee, that rent, that house. Cash under the mattress quietly loses half its power. So what do you do?","visual":"House and coffee cup with price tags doubling from $2,000 rent to $4,000 over 24 years; shrinking dollar bill.","accent_color":"green"},
+  {"scene":6,"narration":"Get your money into something earning around seven percent and let it double every ten years. Ten thousand becomes forty thousand in twenty years. Follow for more daily money moves.","visual":"Growing bar chart $10K, $20K, $40K with a plant sprouting from coins; follow CTA.","accent_color":"green"}
 ]
