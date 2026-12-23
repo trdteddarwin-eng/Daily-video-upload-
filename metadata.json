@@ -1,13 +1,13 @@
 {
   "tiktok": {
-    "caption": "You cut cable to save money, now streaming costs $70 a month. Rotate one app at a time and keep $500.",
-    "hashtags": ["#finance", "#money", "#streaming", "#cordcutting", "#personalfinance", "#moneytips", "#financetok", "#savemoney"]
+    "caption": "That 'surprise' bill wasn't a surprise. It's about $5,400 a year, and $450 a month fixes it.",
+    "hashtags": ["#finance", "#money", "#sinkingfund", "#personalfinance", "#moneytips", "#financetok", "#budgeting", "#savemoney"]
   },
   "youtube_short": {
-    "title": "Streaming Now Costs More Than Cable",
-    "title_alternatives": ["Rotate Your Streaming, Save $500", "You Rebuilt Cable Without Noticing"],
-    "description": "The average household now spends around $70 a month on streaming, about $840 a year, which is cable money all over again. Most people only watch one or two services in a given month. There's no contract, so keep one service at a time, binge what you want, then switch. That can save around $500 a year. Check your card statement tonight and count your apps. Follow for a daily money move. #finance #money #streaming #personalfinance",
-    "tags": ["streaming costs", "cut cable", "personal finance", "money tips", "save money", "subscriptions", "finance", "budgeting"]
+    "title": "Your 'Surprise' Bills Aren't Surprises",
+    "title_alternatives": ["The $5,400 You Keep Calling an Emergency", "Stop Getting Ambushed by Bills"],
+    "description": "Car repairs, gifts, copays, home fixes and annual fees add up to roughly $5,400 a year. That's about $450 a month, and you're paying it whether you plan for it or not. Open a separate savings account, name it, and auto-transfer $450 every payday. That's a sinking fund, and it turns surprises into scheduled payments. Set it up tonight and follow for a daily money move. #finance #money #sinkingfund #personalfinance",
+    "tags": ["sinking fund", "surprise expenses", "personal finance", "money tips", "budgeting", "save money", "emergency fund", "finance"]
   },
-  "hook_line": "STREAMING NOW COSTS MORE THAN CABLE"
+  "hook_line": "THAT 'SURPRISE' BILL WAS ON THE CALENDAR"
 }
