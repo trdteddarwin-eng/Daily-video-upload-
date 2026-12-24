@@ -1,13 +1,13 @@
 {
   "tiktok": {
-    "caption": "That 'surprise' bill wasn't a surprise. It's about $5,400 a year, and $450 a month fixes it.",
-    "hashtags": ["#finance", "#money", "#sinkingfund", "#personalfinance", "#moneytips", "#financetok", "#budgeting", "#savemoney"]
+    "caption": "Don't cut up that old credit card. It can drop your score up to 100 points and cost you $3,000.",
+    "hashtags": ["#finance", "#money", "#creditscore", "#creditcards", "#personalfinance", "#moneytips", "#financetok", "#credithacks"]
   },
   "youtube_short": {
-    "title": "Your 'Surprise' Bills Aren't Surprises",
-    "title_alternatives": ["The $5,400 You Keep Calling an Emergency", "Stop Getting Ambushed by Bills"],
-    "description": "Car repairs, gifts, copays, home fixes and annual fees add up to roughly $5,400 a year. That's about $450 a month, and you're paying it whether you plan for it or not. Open a separate savings account, name it, and auto-transfer $450 every payday. That's a sinking fund, and it turns surprises into scheduled payments. Set it up tonight and follow for a daily money move. #finance #money #sinkingfund #personalfinance",
-    "tags": ["sinking fund", "surprise expenses", "personal finance", "money tips", "budgeting", "save money", "emergency fund", "finance"]
+    "title": "Closing Your Oldest Card Can Cost 100 Points",
+    "title_alternatives": ["Stop Cutting Up Your Old Credit Card", "The $3,000 Mistake With Your Oldest Card"],
+    "description": "Length of credit history is 15% of your FICO score, and your oldest card anchors it. Closing it also shrinks your total limit, which pushes your utilization up. A score drop from 760 to 660 can cost about $3,000 more in interest on a $25K car loan. Keep it open with one small autopay charge, or ask for a free downgrade if it has an annual fee. Follow for a daily money move. #finance #money #creditscore #personalfinance",
+    "tags": ["credit score", "credit card", "oldest credit card", "personal finance", "money tips", "credit history", "utilization", "finance"]
   },
-  "hook_line": "THAT 'SURPRISE' BILL WAS ON THE CALENDAR"
+  "hook_line": "DON'T CUT UP THAT OLD CARD"
 }
