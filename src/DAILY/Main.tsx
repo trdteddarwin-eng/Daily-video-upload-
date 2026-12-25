@@ -3,10 +3,10 @@ import { AbsoluteFill, Series, useCurrentFrame, useVideoConfig, interpolate, spr
 
 const BG_DARK = '#121212';
 const BG_LIGHT = '#F5F5F5';
-const ACCENT = '#F59E0B';
+const ACCENT = '#10B981';
 const WHITE = '#F5F5F5';
 const BLACK = '#121212';
-const GREEN = '#10B981';
+const GOLD = '#F59E0B';
 const RED = '#EF4444';
 const BLUE = '#3B82F6';
 const FONT = '"Arial Black", "Helvetica Neue", Arial, sans-serif';
@@ -35,57 +35,67 @@ const center: React.CSSProperties = {
   justifyContent: 'center', alignItems: 'center', flexDirection: 'column', display: 'flex',
 };
 
-const useSpring = (delay: number, damping = 12) => {
+const useSpr = (delay: number, damping = 12) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return spring({ frame: frame - delay, fps, config: { damping } });
 };
 
-const Card: React.FC<{ w?: number; color?: string; label?: string }> = ({ w = 640, color = BLUE, label = 'OLDEST CARD' }) => (
-  <svg width={w} height={w * 0.62} viewBox="0 0 420 260">
-    <rect x="6" y="6" width="408" height="248" rx="24" fill={color} stroke={WHITE} strokeWidth="6" />
-    <rect x="30" y="50" width="70" height="52" rx="8" fill={ACCENT} stroke={BLACK} strokeWidth="4" />
-    <rect x="6" y="120" width="408" height="30" fill={BLACK} opacity="0.35" />
-    <text x="30" y="200" fontFamily={FONT} fontSize="30" fill={WHITE}>**** **** **** 2009</text>
-    <text x="30" y="236" fontFamily={FONT} fontSize="18" fill={WHITE}>{label}</text>
+const House: React.FC<{ w?: number; color?: string }> = ({ w = 520, color = BLUE }) => (
+  <svg width={w} height={w * 0.9} viewBox="0 0 300 270">
+    <path d="M150 15 L285 120 H15 Z" fill={RED} stroke={WHITE} strokeWidth="7" strokeLinejoin="round" />
+    <rect x="40" y="120" width="220" height="140" fill={color} stroke={WHITE} strokeWidth="7" />
+    <rect x="125" y="170" width="50" height="90" rx="6" fill={GOLD} stroke={BLACK} strokeWidth="5" />
+    <rect x="62" y="150" width="40" height="40" fill={WHITE} stroke={BLACK} strokeWidth="5" />
+    <rect x="198" y="150" width="40" height="40" fill={WHITE} stroke={BLACK} strokeWidth="5" />
+    <rect x="205" y="40" width="26" height="55" fill={color} stroke={WHITE} strokeWidth="5" />
   </svg>
 );
 
-const Scissors: React.FC<{ w?: number; open: number }> = ({ w = 300, open }) => (
-  <svg width={w} height={w} viewBox="0 0 200 200">
-    <g transform={`rotate(${-open} 100 100)`}>
-      <path d="M100 100 L185 40" stroke={WHITE} strokeWidth="12" strokeLinecap="round" />
-      <circle cx="40" cy="160" r="22" fill="none" stroke={RED} strokeWidth="10" />
-    </g>
-    <g transform={`rotate(${open} 100 100)`}>
-      <path d="M100 100 L185 160" stroke={WHITE} strokeWidth="12" strokeLinecap="round" />
-      <circle cx="40" cy="40" r="22" fill="none" stroke={RED} strokeWidth="10" />
-    </g>
-    <circle cx="100" cy="100" r="9" fill={ACCENT} />
+const Coin: React.FC<{ w?: number; label?: string }> = ({ w = 160, label = '$500' }) => (
+  <svg width={w} height={w} viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="54" fill={GOLD} stroke={BLACK} strokeWidth="6" />
+    <circle cx="60" cy="60" r="40" fill="none" stroke={BLACK} strokeWidth="3" />
+    <text x="60" y="72" textAnchor="middle" fontFamily={FONT} fontSize="30" fill={BLACK}>{label}</text>
+  </svg>
+);
+
+const Piggy: React.FC<{ w?: number }> = ({ w = 420 }) => (
+  <svg width={w} height={w * 0.8} viewBox="0 0 300 240">
+    <ellipse cx="140" cy="130" rx="105" ry="75" fill="#F9A8D4" stroke={BLACK} strokeWidth="7" />
+    <path d="M65 75 L80 35 L110 65 Z" fill="#F9A8D4" stroke={BLACK} strokeWidth="6" strokeLinejoin="round" />
+    <ellipse cx="248" cy="135" rx="32" ry="26" fill="#F472B6" stroke={BLACK} strokeWidth="6" />
+    <circle cx="240" cy="132" r="4" fill={BLACK} />
+    <circle cx="258" cy="132" r="4" fill={BLACK} />
+    <circle cx="205" cy="105" r="8" fill={BLACK} />
+    <rect x="95" y="196" width="26" height="36" rx="6" fill="#F472B6" stroke={BLACK} strokeWidth="5" />
+    <rect x="165" y="196" width="26" height="36" rx="6" fill="#F472B6" stroke={BLACK} strokeWidth="5" />
+    <rect x="115" y="62" width="50" height="9" rx="4" fill={BLACK} />
   </svg>
 );
 
 const Scene1: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
-  const cardIn = useSpring(0);
-  const open = 8 + Math.abs(Math.sin(frame * 0.12)) * 22;
-  const stamp = useSpring(110, 8);
-  const drop = interpolate(frame, [60, 150], [0, 100], clamp);
+  const houseIn = useSpr(0);
+  const coinY = interpolate(frame, [20, 80], [-500, 80], clamp);
+  const coinOp = interpolate(frame, [70, 90], [1, 0], clamp);
+  const tag = useSpr(60, 9);
+  const lost = Math.round(interpolate(frame, [90, 190], [0, 35000], clamp));
   return (
     <FadeScene bg={BG_DARK} dur={dur}>
-      <AbsoluteFill style={{ ...center, gap: 60 }}>
-        <p style={headline(60, ACCENT)}>Thinking of closing it?</p>
-        <div style={{ position: 'relative', transform: `translateY(${(1 - cardIn) * 300}px)` }}>
-          <Card />
-          <div style={{ position: 'absolute', right: -60, top: -150, transform: 'rotate(100deg)' }}>
-            <Scissors open={open} />
+      <AbsoluteFill style={{ ...center, gap: 50 }}>
+        <p style={headline(56, GOLD)}>Extra $500 a month</p>
+        <div style={{ position: 'relative', transform: `scale(${houseIn})` }}>
+          <House />
+          <div style={{ position: 'absolute', left: 180, top: -300, transform: `translateY(${coinY}px)`, opacity: coinOp }}>
+            <Coin />
+          </div>
+          <div style={{ position: 'absolute', right: -70, top: -40, transform: `scale(${tag}) rotate(8deg)` }}>
+            <p style={{ ...headline(64, BLACK), background: GOLD, padding: '10px 24px', borderRadius: 16 }}>4%</p>
           </div>
         </div>
-        <div style={{ transform: `scale(${stamp}) rotate(-6deg)` }}>
-          <p style={headline(80, RED)}>Don't cut it</p>
-        </div>
-        <p style={{ ...headline(46, WHITE), opacity: interpolate(frame, [60, 90], [0, 1], clamp) }}>
-          Score drop: up to -{Math.round(drop)} pts
+        <p style={{ ...headline(78, RED), opacity: interpolate(frame, [90, 110], [0, 1], clamp) }}>
+          -${lost.toLocaleString()}
         </p>
       </AbsoluteFill>
     </FadeScene>
@@ -94,31 +104,25 @@ const Scene1: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
 
 const Scene2: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
-  const cardIn = useSpring(0);
-  const pie = interpolate(frame, [40, 110], [0, 0.15], clamp);
-  const years = Math.round(interpolate(frame, [30, 150], [0, 17], clamp));
-  const R = 120;
-  const C = 2 * Math.PI * R;
-  const tag = useSpring(20, 9);
+  const houseIn = useSpr(0);
+  const badge = useSpr(30, 8);
+  const bar = interpolate(frame, [60, 150], [0, 1], clamp);
+  const pct = (4 * bar).toFixed(1);
   return (
     <FadeScene bg={BG_LIGHT} dur={dur}>
-      <AbsoluteFill style={{ ...center, gap: 60 }}>
-        <p style={headline(64, BLACK)}>Number one: age</p>
-        <div style={{ transform: `scale(${cardIn})` }}>
-          <Card w={560} />
+      <AbsoluteFill style={{ ...center, gap: 56 }}>
+        <p style={headline(64, BLACK)}>Number one</p>
+        <div style={{ transform: `scale(${houseIn})` }}>
+          <House w={460} />
         </div>
-        <div style={{ transform: `scale(${tag})` }}>
-          <p style={headline(52, ACCENT)}>{years} years old</p>
+        <div style={{ transform: `scale(${badge})` }}>
+          <p style={headline(56, ACCENT)}>Guaranteed {pct}% return</p>
         </div>
-        <svg width="320" height="320" viewBox="0 0 320 320">
-          <circle cx="160" cy="160" r={R} fill="none" stroke="#D1D5DB" strokeWidth="44" />
-          <circle cx="160" cy="160" r={R} fill="none" stroke={ACCENT} strokeWidth="44"
-            strokeDasharray={`${C * pie} ${C}`} transform="rotate(-90 160 160)" />
-          <text x="160" y="176" textAnchor="middle" fontFamily={FONT} fontSize="56" fill={BLACK}>
-            {Math.round(pie * 100)}%
-          </text>
+        <svg width="800" height="90" viewBox="0 0 800 90">
+          <rect x="0" y="20" width="800" height="50" rx="25" fill="#D1D5DB" />
+          <rect x="0" y="20" width={800 * 0.4 * bar} height="50" rx="25" fill={BLUE} />
         </svg>
-        <p style={headline(36, BLACK)}>of your FICO score</p>
+        <p style={headline(40, BLACK)}>Your extra cash earns your rate</p>
       </AbsoluteFill>
     </FadeScene>
   );
@@ -126,78 +130,59 @@ const Scene2: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
 
 const Scene3: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
-  const slide = useSpring(0);
-  const limit = interpolate(frame, [70, 120], [10000, 5000], clamp);
-  const util = Math.round((2000 / limit) * 100);
-  const needle = interpolate(util, [0, 100], [-90, 90], clamp);
-  const barW = (limit / 10000) * 760;
-  const utilColor = util > 30 ? RED : GREEN;
+  const pig = useSpr(0);
+  const g4 = interpolate(frame, [30, 110], [0, 1], clamp);
+  const g7 = interpolate(frame, [50, 140], [0, 1], clamp);
+  const total = Math.round(interpolate(frame, [60, 170], [0, 158], clamp));
   return (
     <FadeScene bg={BG_DARK} dur={dur}>
-      <AbsoluteFill style={{ ...center, gap: 56, transform: `translateY(${(1 - slide) * 200}px)` }}>
-        <p style={headline(64, ACCENT)}>Number two: limit</p>
-        <p style={headline(40, WHITE)}>Total credit limit</p>
-        <div style={{ width: 800, height: 70, background: '#2A2A2A', borderRadius: 35, padding: 20, boxSizing: 'border-box' }}>
-          <div style={{ width: barW, height: 30, background: BLUE, borderRadius: 15 }} />
+      <AbsoluteFill style={{ ...center, gap: 44 }}>
+        <p style={headline(64, WHITE)}>Number two</p>
+        <div style={{ transform: `scale(${pig})` }}>
+          <Piggy />
         </div>
-        <p style={headline(56, WHITE)}>${Math.round(limit).toLocaleString()}</p>
-        <svg width="560" height="320" viewBox="0 0 400 230">
-          <path d="M40 200 A160 160 0 0 1 360 200" fill="none" stroke="#2A2A2A" strokeWidth="36" />
-          <path d="M40 200 A160 160 0 0 1 120 61" fill="none" stroke={GREEN} strokeWidth="36" />
-          <path d="M120 61 A160 160 0 0 1 360 200" fill="none" stroke={RED} strokeWidth="36" opacity="0.7" />
-          <g transform={`rotate(${needle} 200 200)`}>
-            <path d="M200 200 L200 70" stroke={WHITE} strokeWidth="10" strokeLinecap="round" />
-          </g>
-          <circle cx="200" cy="200" r="14" fill={ACCENT} />
+        <svg width="800" height="520" viewBox="0 0 800 520">
+          <line x1="40" y1="480" x2="760" y2="480" stroke={WHITE} strokeWidth="6" />
+          <rect x="140" y={480 - 200 * g4} width="200" height={200 * g4} fill={BLUE} stroke={WHITE} strokeWidth="5" />
+          <rect x="460" y={480 - 350 * g7} width="200" height={350 * g7} fill={ACCENT} stroke={WHITE} strokeWidth="5" />
+          <text x="240" y="515" textAnchor="middle" fontFamily={FONT} fontSize="40" fill={WHITE}>4%</text>
+          <text x="560" y="515" textAnchor="middle" fontFamily={FONT} fontSize="40" fill={WHITE}>7%</text>
         </svg>
-        <p style={headline(52, utilColor)}>Utilization {util}%</p>
+        <p style={headline(60, ACCENT)}>${total}K in 15 years</p>
       </AbsoluteFill>
     </FadeScene>
   );
 };
 
-const Car: React.FC<{ w?: number }> = ({ w = 520 }) => (
-  <svg width={w} height={w * 0.5} viewBox="0 0 320 160">
-    <path d="M20 100 L40 70 L90 50 L200 50 L255 75 L300 90 L305 120 L20 120 Z" fill={BLUE} stroke={BLACK} strokeWidth="6" strokeLinejoin="round" />
-    <path d="M100 58 L195 58 L235 78 L95 78 Z" fill="#BFDBFE" stroke={BLACK} strokeWidth="4" />
-    <circle cx="80" cy="122" r="26" fill={BLACK} />
-    <circle cx="80" cy="122" r="10" fill={WHITE} />
-    <circle cx="245" cy="122" r="26" fill={BLACK} />
-    <circle cx="245" cy="122" r="10" fill={WHITE} />
-  </svg>
-);
-
-const Dial: React.FC<{ score: number; color: string }> = ({ score, color }) => (
-  <svg width="300" height="230" viewBox="0 0 200 150">
-    <path d="M20 120 A80 80 0 0 1 180 120" fill="none" stroke="#D1D5DB" strokeWidth="22" />
-    <path d="M20 120 A80 80 0 0 1 180 120" fill="none" stroke={color} strokeWidth="22"
-      strokeDasharray={`${((score - 300) / 550) * 251} 251`} />
-    <text x="100" y="118" textAnchor="middle" fontFamily={FONT} fontSize="40" fill={BLACK}>{score}</text>
-  </svg>
-);
-
 const Scene4: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
-  const carIn = useSpring(0);
-  const second = useSpring(50, 10);
-  const interest = Math.round(interpolate(frame, [100, 180], [0, 3000], clamp));
-  const drive = interpolate(frame, [0, 40], [-500, 0], clamp);
+  const tilt = interpolate(frame, [30, 120], [0, 14], clamp);
+  const gap = Math.round(interpolate(frame, [80, 180], [0, 35], clamp));
+  const pop = useSpr(80, 9);
   return (
     <FadeScene bg={BG_LIGHT} dur={dur}>
-      <AbsoluteFill style={{ ...center, gap: 50 }}>
-        <p style={headline(56, BLACK)}>$25K car loan</p>
-        <div style={{ transform: `translateX(${drive}px) scale(${carIn})` }}>
-          <Car />
+      <AbsoluteFill style={{ ...center, gap: 40 }}>
+        <p style={headline(64, BLACK)}>Number three</p>
+        <svg width="900" height="620" viewBox="0 0 900 620">
+          <rect x="430" y="140" width="40" height="420" fill={BLACK} />
+          <rect x="300" y="545" width="300" height="40" rx="10" fill={BLACK} />
+          <g transform={`rotate(${tilt} 450 140)`}>
+            <rect x="80" y="130" width="740" height="20" rx="10" fill={BLACK} />
+            <g transform={`rotate(${-tilt} 100 150)`}>
+              <path d="M100 150 L20 330 H180 Z" fill="none" stroke={BLACK} strokeWidth="5" />
+              <path d="M100 215 L55 245 V310 H145 V245 Z" fill={RED} />
+              <text x="100" y="300" textAnchor="middle" fontFamily={FONT} fontSize="26" fill={WHITE}>$123K</text>
+            </g>
+            <g transform={`rotate(${-tilt} 800 150)`}>
+              <path d="M800 150 L720 330 H880 Z" fill="none" stroke={BLACK} strokeWidth="5" />
+              <circle cx="800" cy="285" r="48" fill={ACCENT} stroke={BLACK} strokeWidth="5" />
+              <text x="800" y="296" textAnchor="middle" fontFamily={FONT} fontSize="28" fill={WHITE}>$158K</text>
+            </g>
+          </g>
+        </svg>
+        <div style={{ transform: `scale(${pop})` }}>
+          <p style={headline(88, ACCENT)}>${gap}K gap</p>
         </div>
-        <div style={{ display: 'flex', gap: 60, alignItems: 'center' }}>
-          <Dial score={760} color={GREEN} />
-          <p style={headline(60, BLACK)}>→</p>
-          <div style={{ transform: `scale(${second})` }}>
-            <Dial score={660} color={RED} />
-          </div>
-        </div>
-        <p style={headline(44, BLACK)}>Extra interest</p>
-        <p style={headline(100, RED)}>+${interest.toLocaleString()}</p>
       </AbsoluteFill>
     </FadeScene>
   );
@@ -205,36 +190,29 @@ const Scene4: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
 
 const Scene5: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
-  const cardIn = useSpring(0);
-  const charge = useSpring(40, 9);
-  const toggle = interpolate(frame, [100, 125], [0, 1], clamp);
-  const check = useSpring(130, 8);
+  const person = useSpr(0);
+  const shield = useSpr(90, 9);
+  const draw = interpolate(frame, [20, 140], [0, 1], clamp);
+  const pts = [0, 60, 20, 110, 70, 180, 140, 150, 210, 230, 90, 300, 40];
+  const path = 'M0 200 L60 150 L120 170 L180 100 L240 140 L300 40 L360 90 L420 20';
   return (
     <FadeScene bg={BG_DARK} dur={dur}>
-      <AbsoluteFill style={{ ...center, gap: 56 }}>
-        <p style={headline(60, ACCENT)}>Keep it alive</p>
-        <div style={{ transform: `scale(${cardIn})` }}>
-          <Card w={560} label="STILL OPEN" />
-        </div>
-        <div style={{ transform: `scale(${charge})`, display: 'flex', gap: 24, alignItems: 'center' }}>
-          <svg width="110" height="110" viewBox="0 0 100 100">
-            <rect x="8" y="14" width="84" height="60" rx="8" fill={RED} stroke={WHITE} strokeWidth="5" />
-            <path d="M42 30 L66 44 L42 58 Z" fill={WHITE} />
-            <rect x="32" y="82" width="36" height="8" rx="4" fill={WHITE} />
+      <AbsoluteFill style={{ ...center, gap: 50 }}>
+        <p style={headline(60, GOLD)}>The catch: risk</p>
+        <svg width="840" height="280" viewBox="0 0 440 240">
+          <path d={path} fill="none" stroke={ACCENT} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round"
+            strokeDasharray="800" strokeDashoffset={800 * (1 - draw)} />
+          <text x="10" y="236" fontFamily={FONT} fontSize="16" fill={WHITE}>{pts.length > 0 ? 'some years drop' : ''}</text>
+        </svg>
+        <div style={{ ...center, flexDirection: 'row', gap: 60, transform: `scale(${person})` }}>
+          <svg width="220" height="360" viewBox="0 0 120 200">
+            <circle cx="60" cy="35" r="28" fill={WHITE} />
+            <path d="M15 190 V110 C15 80 35 70 60 70 C85 70 105 80 105 110 V190 Z" fill={BLUE} stroke={WHITE} strokeWidth="5" />
           </svg>
-          <p style={headline(44, WHITE)}>One $12 charge</p>
+          <House w={380} />
         </div>
-        <div style={{ display: 'flex', gap: 30, alignItems: 'center' }}>
-          <p style={headline(44, WHITE)}>Autopay</p>
-          <div style={{ width: 160, height: 80, borderRadius: 40, background: toggle > 0.5 ? GREEN : '#444', position: 'relative' }}>
-            <div style={{ position: 'absolute', top: 8, left: 8 + toggle * 80, width: 64, height: 64, borderRadius: 32, background: WHITE }} />
-          </div>
-        </div>
-        <div style={{ transform: `scale(${check})` }}>
-          <svg width="150" height="150" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="44" fill={GREEN} stroke={WHITE} strokeWidth="5" />
-            <path d="M28 52 L44 68 L74 34" fill="none" stroke={WHITE} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+        <div style={{ transform: `scale(${shield})` }}>
+          <p style={headline(44, WHITE)}>Peace of mind has value</p>
         </div>
       </AbsoluteFill>
     </FadeScene>
@@ -243,36 +221,32 @@ const Scene5: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
 
 const Scene6: React.FC<{ dur?: number }> = ({ dur = 225 }) => {
   const frame = useCurrentFrame();
-  const cardIn = useSpring(0);
-  const fee = useSpring(20, 9);
-  const strike = interpolate(frame, [70, 100], [0, 1], clamp);
-  const shield = useSpring(110, 9);
-  const cta = useSpring(150, 10);
+  const pig = useSpr(0);
+  const cta = useSpr(150, 9);
+  const items = ['Under 5% rate?', 'Fill retirement first', 'Then extra payments'];
   return (
     <FadeScene bg={BG_LIGHT} dur={dur}>
       <AbsoluteFill style={{ ...center, gap: 50 }}>
-        <p style={headline(50, BLACK)}>Annual fee? Downgrade</p>
-        <div style={{ position: 'relative', transform: `scale(${cardIn})` }}>
-          <Card w={540} label="FREE VERSION" />
-          <div style={{ position: 'absolute', top: -60, right: -40, transform: `scale(${fee}) rotate(10deg)` }}>
-            <svg width="260" height="150" viewBox="0 0 220 120">
-              <path d="M10 60 L45 15 H205 V105 H45 Z" fill={ACCENT} stroke={BLACK} strokeWidth="6" strokeLinejoin="round" />
-              <circle cx="48" cy="60" r="9" fill={BLACK} />
-              <text x="125" y="72" textAnchor="middle" fontFamily={FONT} fontSize="30" fill={BLACK}>FEE</text>
-              <path d="M30 100 L200 25" stroke={RED} strokeWidth="10" strokeLinecap="round" strokeDasharray={`${strike * 190} 190`} />
-            </svg>
-          </div>
+        <p style={headline(60, BLACK)}>The rule</p>
+        <div style={{ transform: `scale(${pig})` }}>
+          <Piggy w={380} />
         </div>
-        <p style={headline(40, BLACK)}>Keep the age. Lose the fee.</p>
-        <div style={{ transform: `scale(${shield})` }}>
-          <svg width="240" height="280" viewBox="0 0 200 230">
-            <path d="M100 8 L185 40 V110 C185 165 145 205 100 222 C55 205 15 165 15 110 V40 Z" fill={BLUE} stroke={BLACK} strokeWidth="7" strokeLinejoin="round" />
-            <path d="M60 112 L90 142 L145 78" fill="none" stroke={WHITE} strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+        <div style={{ ...center, gap: 28, alignItems: 'flex-start' }}>
+          {items.map((t, i) => {
+            const s = spring({ frame: frame - (30 + i * 30), fps: 30, config: { damping: 10 } });
+            return (
+              <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 24, transform: `translateX(${(1 - s) * 400}px)`, opacity: s }}>
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                  <rect x="4" y="4" width="56" height="56" rx="12" fill={ACCENT} stroke={BLACK} strokeWidth="5" />
+                  <path d="M16 34 L28 46 L48 20" fill="none" stroke={WHITE} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <p style={{ ...headline(44, BLACK), textAlign: 'left' }}>{t}</p>
+              </div>
+            );
+          })}
         </div>
         <div style={{ transform: `scale(${cta})` }}>
-          <p style={headline(52, ACCENT)}>Don't cut it</p>
-          <p style={{ ...headline(40, BLACK), marginTop: 14 }}>Follow for daily money moves</p>
+          <p style={headline(48, ACCENT)}>Follow for daily money moves</p>
         </div>
       </AbsoluteFill>
     </FadeScene>
