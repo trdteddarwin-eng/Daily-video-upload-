@@ -1,13 +1,13 @@
 {
   "tiktok": {
-    "caption": "You pay in full, but your score still looks maxed out. Blame the statement date. Here's the fix.",
-    "hashtags": ["#finance", "#money", "#creditscore", "#creditcards", "#personalfinance", "#moneytips", "#financetok", "#credithack"]
+    "caption": "The 50/30/20 budget was written in 2005. If your rent is 40% of your pay, it's broken. Flip it.",
+    "hashtags": ["#finance", "#money", "#budgeting", "#503020", "#personalfinance", "#moneytips", "#financetok", "#savings"]
   },
   "youtube_short": {
-    "title": "Pay Before the Statement Date, Boost Your Score",
-    "title_alternatives": ["Why Paying in Full Isn't Boosting Your Score", "The Credit Card Timing Trick Nobody Mentions"],
-    "description": "Card issuers usually report your balance on the statement date, not the due date. That means paying in full can still show high utilization to the credit bureaus. Amounts owed make up about 30% of your FICO score, and keeping utilization under 10% tends to help the most. Pay your balance down a couple days before the statement closes, then still pay in full by the due date. Follow for a daily money move. #finance #money #creditscore",
-    "tags": ["credit score", "credit utilization", "statement date", "credit cards", "personal finance", "money tips", "finance"]
+    "title": "Why the 50/30/20 Budget Rule Is Broken",
+    "title_alternatives": ["50/30/20 Doesn't Work If Rent Is 40%", "Flip Your Budget: Pay Yourself First"],
+    "description": "The 50/30/20 rule was popularized in 2005, and for many renters, housing alone now eats well past the 50% needs bucket. On a $5,000 take-home, needs can hit $3,500, and savings becomes whatever is left, which is usually nothing. Flip the order: move savings out on payday, even 10 percent, then live on the rest. Set up an automatic transfer today and raise it by 1 percent every few months. Follow for a daily money move. #finance #money #budgeting",
+    "tags": ["50/30/20 rule", "budgeting", "pay yourself first", "rent", "personal finance", "money tips", "finance"]
   },
-  "hook_line": "PAYING IN FULL ISN'T ENOUGH"
+  "hook_line": "THE 50/30/20 RULE IS BROKEN"
 }
