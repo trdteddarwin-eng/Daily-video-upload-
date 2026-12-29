@@ -1,13 +1,13 @@
 {
   "tiktok": {
-    "caption": "Your $10,000 in checking feels safe, but inflation quietly takes $2,900 in 10 years. Here's the fix.",
-    "hashtags": ["#finance", "#money", "#inflation", "#savings", "#highyieldsavings", "#personalfinance", "#moneytips", "#financetok"]
+    "caption": "Paid every two weeks? You get 26 checks, not 24. That's $4,000 most people accidentally spend.",
+    "hashtags": ["#finance", "#money", "#paycheck", "#budgeting", "#savings", "#personalfinance", "#moneytips", "#financetok"]
   },
   "youtube_short": {
-    "title": "Your $10K Cash Is Losing $2,900 a Decade",
-    "title_alternatives": ["Why Cash in Checking Isn't Actually Safe", "Inflation Is Eating Your Savings Right Now"],
-    "description": "At 3.5% inflation, $10,000 in cash only buys about $9,019 of stuff after three years and about $7,089 after ten. Big banks often pay around 0.01%, which is roughly a dollar a year. High-yield savings accounts pay closer to 4%, around $400 a year on the same money. Moving your cash takes about ten minutes. Follow for a daily money move. #finance #money #inflation",
-    "tags": ["inflation", "high yield savings", "savings account", "cash", "personal finance", "money tips", "finance"]
+    "title": "Biweekly Pay Hides 2 Free Paychecks",
+    "title_alternatives": ["You Get 26 Paychecks, Not 24", "The Extra Paycheck Nobody Budgets For"],
+    "description": "If you're paid every two weeks, you get 26 paychecks a year, not 24. Twice a year, a month has three paydays. On a $2,000 take-home, that's $4,000 that most people let vanish into normal spending. Budget off 24 checks and send the extras to savings. Follow for a daily money move. #finance #money #budgeting",
+    "tags": ["biweekly pay", "paycheck", "budgeting", "savings", "personal finance", "money tips", "finance"]
   },
-  "hook_line": "YOUR CASH IS MELTING"
+  "hook_line": "YOU GET 2 FREE PAYCHECKS"
 }

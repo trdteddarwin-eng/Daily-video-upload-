@@ -1,7 +1,7 @@
 {
-  "title": "Your $10,000 Cash Pile Quietly Loses $2,900 in 10 Years",
-  "hook": "You've got $10,000 sitting in checking and feeling safe, but it's shrinking right now and you can't see it.",
-  "angle": "Cash feels risk-free, but inflation is a guaranteed, invisible loss. The fix is a ten-minute move to a high-yield account.",
-  "audience": "Anyone keeping savings in a big-bank checking or savings account",
-  "key_numbers": ["3.5% inflation", "$10,000 buys $9,019 after 3 years", "$10,000 buys $7,089 after 10 years", "0.01% big-bank rate vs ~4% high-yield"]
+  "title": "Biweekly Pay Hides 2 Free Paychecks — $4,000 Wasted",
+  "hook": "You get paid every two weeks, so your budget thinks you earn twelve checks a year. You actually get twenty-six.",
+  "angle": "Biweekly pay means 26 checks, not 24, so two months a year you get a third paycheck. Most people let it vanish into normal spending.",
+  "audience": "Salaried and hourly workers paid every two weeks who budget by the month",
+  "key_numbers": ["26 paychecks a year vs 24", "2 three-paycheck months", "$2,000 check = $4,000 extra", "$4,000 at 4% = $160 a year"]
 }
