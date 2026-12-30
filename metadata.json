@@ -1,13 +1,13 @@
 {
   "tiktok": {
-    "caption": "Paid every two weeks? You get 26 checks, not 24. That's $4,000 most people accidentally spend.",
-    "hashtags": ["#finance", "#money", "#paycheck", "#budgeting", "#savings", "#personalfinance", "#moneytips", "#financetok"]
+    "caption": "That $149 protection plan on a $499 TV? You're paying 30% extra for a bet the store almost always wins.",
+    "hashtags": ["#finance", "#money", "#extendedwarranty", "#budgeting", "#savings", "#personalfinance", "#moneytips", "#financetok"]
   },
   "youtube_short": {
-    "title": "Biweekly Pay Hides 2 Free Paychecks",
-    "title_alternatives": ["You Get 26 Paychecks, Not 24", "The Extra Paycheck Nobody Budgets For"],
-    "description": "If you're paid every two weeks, you get 26 paychecks a year, not 24. Twice a year, a month has three paydays. On a $2,000 take-home, that's $4,000 that most people let vanish into normal spending. Budget off 24 checks and send the extras to savings. Follow for a daily money move. #finance #money #budgeting",
-    "tags": ["biweekly pay", "paycheck", "budgeting", "savings", "personal finance", "money tips", "finance"]
+    "title": "Why Extended Warranties Are a Bad Bet",
+    "title_alternatives": ["Say No to the $149 Protection Plan", "The Checkout Upsell That Costs You 30%"],
+    "description": "A $149 plan on a $499 TV is almost 30% extra, and your product already has a free manufacturer warranty, often doubled by your credit card. Skip the plan, drop $20 a month into a repair jar, and keep whatever you don't use. Follow for a daily money move. #finance #money #warranty",
+    "tags": ["extended warranty", "protection plan", "budgeting", "savings", "personal finance", "money tips", "finance"]
   },
-  "hook_line": "YOU GET 2 FREE PAYCHECKS"
+  "hook_line": "THE $149 CHECKOUT TRAP"
 }
