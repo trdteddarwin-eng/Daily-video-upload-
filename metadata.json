@@ -1,13 +1,13 @@
 {
   "tiktok": {
-    "caption": "That $149 protection plan on a $499 TV? You're paying 30% extra for a bet the store almost always wins.",
-    "hashtags": ["#finance", "#money", "#extendedwarranty", "#budgeting", "#savings", "#personalfinance", "#moneytips", "#financetok"]
+    "caption": "Got a windfall and 'easing in' to the market? Vanguard says investing it all at once won 68% of the time.",
+    "hashtags": ["#finance", "#money", "#investing", "#lumpsum", "#dollarcostaveraging", "#personalfinance", "#moneytips", "#financetok"]
   },
   "youtube_short": {
-    "title": "Why Extended Warranties Are a Bad Bet",
-    "title_alternatives": ["Say No to the $149 Protection Plan", "The Checkout Upsell That Costs You 30%"],
-    "description": "A $149 plan on a $499 TV is almost 30% extra, and your product already has a free manufacturer warranty, often doubled by your credit card. Skip the plan, drop $20 a month into a repair jar, and keep whatever you don't use. Follow for a daily money move. #finance #money #warranty",
-    "tags": ["extended warranty", "protection plan", "budgeting", "savings", "personal finance", "money tips", "finance"]
+    "title": "Easing Into the Market? You Lose 68% of the Time",
+    "title_alternatives": ["Lump Sum vs Dollar-Cost Averaging", "What to Do With a $50K Windfall"],
+    "description": "Vanguard found that investing a lump sum all at once beat spreading it over 12 months about 68% of the time, because cash on the sidelines earns almost nothing. If you can't stomach it, split it over three months instead of twelve. Follow for a daily money move. #finance #investing #money",
+    "tags": ["lump sum investing", "dollar cost averaging", "windfall", "investing", "personal finance", "money tips", "finance"]
   },
-  "hook_line": "THE $149 CHECKOUT TRAP"
+  "hook_line": "EASING IN COSTS YOU 68% OF THE TIME"
 }
