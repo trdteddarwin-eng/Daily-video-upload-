@@ -1,13 +1,13 @@
 {
   "tiktok": {
-    "caption": "Your $4.35 coffee hides a 65 cent gift to your future self. Round up 4 purchases a day and it's ~$69K in 30 years.",
-    "hashtags": ["#finance", "#money", "#roundups", "#investing", "#compoundinterest", "#personalfinance", "#moneytips", "#financetok"]
+    "caption": "Your $3,000 tax refund isn't a gift. It's a free loan to the IRS, and they paid you 0% interest.",
+    "hashtags": ["#finance", "#money", "#taxrefund", "#w4", "#personalfinance", "#investing", "#moneytips", "#financetok"]
   },
   "youtube_short": {
-    "title": "Spare Change Can Become $69,000 (Here's How)",
-    "title_alternatives": ["The 65 Cent Trick Nobody Uses", "Round-Ups: $2 a Day Into $69K"],
-    "description": "Round up four purchases a day by about 50 cents and you stash roughly $730 a year without feeling it. Invested at a 7% average return for 30 years, that grows to around $69,000, and only $21,900 of it is your own money. Turn on round-ups in your app and send them to an index fund. Follow for a daily money move. #finance #investing #money",
-    "tags": ["round ups", "spare change investing", "compound interest", "investing for beginners", "personal finance", "money tips", "finance"]
+    "title": "Your Tax Refund Is a Free Loan to the IRS",
+    "title_alternatives": ["Stop Celebrating Your $3,000 Refund", "The IRS Pays You 0% to Hold Your Money"],
+    "description": "A $3,000 refund means you overpaid about $250 every month, and the IRS paid you zero interest to hold it. Put that same $250 a month into an index fund at a 7% average return and it grows to roughly $43,000 in ten years. Fix it with a new W-4 this week, and aim to land close to zero at tax time. Follow for a daily money move. #finance #taxes #money",
+    "tags": ["tax refund", "w-4", "withholding", "personal finance", "investing", "money tips", "finance"]
   },
-  "hook_line": "YOUR SPARE CHANGE = $69,000"
+  "hook_line": "YOUR REFUND IS A FREE LOAN TO THE IRS"
 }

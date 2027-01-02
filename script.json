@@ -1,8 +1,38 @@
 [
-  {"scene":1,"narration":"Your coffee costs four thirty-five. Now picture paying five bucks and stashing the missing sixty-five cents. Tiny, right? Stick with me, because that's where this gets wild.","visual":"Cartoon coffee cup beside a receipt reading $4.35 that rounds up to $5.00, with a 65 cent coin flying into a jar.","accent_color":"green"},
-  {"scene":2,"narration":"Number one: the math. Round up about four purchases a day, fifty cents each, and that's two bucks a day. Seven hundred thirty dollars a year, without thinking.","visual":"Calendar with coins dropping in, counter climbing to $730.","accent_color":"green"},
-  {"scene":3,"narration":"Number two: invest it. Seven hundred thirty a year at seven percent for thirty years becomes about sixty-nine thousand dollars. So how does spare change do that?","visual":"Growing money tree / line chart rising to $69,000 with a seedling pot.","accent_color":"green"},
-  {"scene":4,"narration":"Number three: compounding. You only put in twenty-one thousand nine hundred. The other forty-seven grand is free money your money made. Now, how do you actually set it up?","visual":"Stacked bar: your deposits $21,900 vs growth $47K, with a small person pointing.","accent_color":"green"},
-  {"scene":5,"narration":"Easy. Turn on round-ups in your banking or investing app, and point them at an index fund, not a savings jar. You'll never feel it. Promise.","visual":"Phone with a round-up toggle switching on, a credit card swiping, coins flowing to an index fund.","accent_color":"green"},
-  {"scene":6,"narration":"So next time you swipe, remember: sixty-five cents is never just sixty-five cents. Start the round-ups today, and follow for a daily money move.","visual":"Big coin with checkmark, piggy bank filling, CTA text.","accent_color":"green"}
+  {
+    "scene": 1,
+    "narration": "Everybody loves a big tax refund. But here's the thing, that three thousand dollar check isn't a gift. It's your own money coming back late, so let's break it down.",
+    "visual": "Dark background. A big check made out for $3,000 springs in, with a green 'REFUND' stamp and a question mark floating above it.",
+    "accent_color": "green"
+  },
+  {
+    "scene": 2,
+    "narration": "Number one, your employer withheld too much all year. Three thousand dollars is about two hundred fifty bucks every single month, just sitting in the government's pocket.",
+    "visual": "Light background. A paycheck with a bite taken out, twelve calendar tiles filling in one by one with $250 each, counter climbing to $3,000.",
+    "accent_color": "green"
+  },
+  {
+    "scene": 3,
+    "narration": "Number two, the IRS pays you zero percent interest for holding it. A plain savings account at four and a half percent would've handed you about a hundred thirty-five dollars.",
+    "visual": "Dark background. A government building with columns receives a money bag; a big 0% sign pulses. A piggy bank next to it shows +$135.",
+    "accent_color": "green"
+  },
+  {
+    "scene": 4,
+    "narration": "Now watch this. Keep that two hundred fifty a month and invest it at seven percent, and after ten years you're sitting on roughly forty-three thousand dollars.",
+    "visual": "Light background. A piggy bank with coins dropping in, and ten growing bars for years 1 to 10, counter rising to $43,000.",
+    "accent_color": "green"
+  },
+  {
+    "scene": 5,
+    "narration": "Number three, the fix takes ten minutes. Hand your employer a new W-4, bump up your allowances or deductions, and your paycheck gets bigger starting next month.",
+    "visual": "Dark background. A W-4 form slides in, a pencil fills a checkbox, and a paycheck beside it grows from $2,000 to $2,250.",
+    "accent_color": "green"
+  },
+  {
+    "scene": 6,
+    "narration": "Just don't overdo it, aim to owe or get back close to zero. Keep your money working for you, not the IRS, and follow for more.",
+    "visual": "Light background. A balance scale at level with $0 on display, a house and piggy bank on one side, and a green check mark.",
+    "accent_color": "green"
+  }
 ]
